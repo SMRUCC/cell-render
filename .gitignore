@@ -18,6 +18,7 @@ mono_crash.*
 
 assembly/
 test/workspace_2024_ecoli/vcell_sim/
+data/phypat+PGL
 
 # Build results
 [Dd]ebug/
