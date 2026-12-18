@@ -93,7 +93,7 @@ const modelling_cellgraph = function(src, outputdir = NULL,
     let workdir_root = outputdir || dirname(src);
     let args = list(
         src        = normalizePath(src),
-        localdb    = localdb || normalizePath(@datadir),
+        localdb    = resolve_seq_data(localdb),
         up_len     = up_len,
         diamond    = unlist(diamond),
         n_threads  = n_threads,
@@ -131,3 +131,17 @@ const modelling_cellgraph = function(src, outputdir = NULL,
     invisible(NULL);
 }
 
+const resolve_seq_data = function(localdb) {
+    const seq_data = c("KO.fasta",
+        "Pfam-A.fas",
+        "TF.fasta",
+        "ec_numbers.fasta",
+        "subcellular.fasta");
+    localdb <- localdb || normalizePath(@datadir);
+
+    if (!all(sapply(`${localdb}/${seq_data}`, path -> file.exists(path)))) {
+        localdb <- "/opt/data/";
+    }
+
+    return(localdb);
+}
