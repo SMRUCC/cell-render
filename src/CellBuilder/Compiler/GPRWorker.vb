@@ -53,7 +53,8 @@ Public Class GPRWorker
                     .name = enzyme.EC,
                     .parameters = pars
                 },
-                .parameter = args
+                .parameter = args,
+                .source = "biocad_registry"
             }
         Next
     End Function
