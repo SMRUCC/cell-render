@@ -47,11 +47,12 @@
 #' @export
 const batch_diamond = function(source_dir, result_dir, 
                                diamond = Sys.which("diamond"), 
-                               n_threads = 32) {
+                               n_threads = 32, 
+                               data_dir = "/opt/data") {
     let current_dir = getwd();
     # use the ec_numbers.fasta as reference db
     # which is inside the data dir of current R package
-    let local_db = file.path(@datadir, "ec_numbers.fasta");
+    let local_db = file.path(data_dir, "ec_numbers.fasta");
 
     setwd(blastp_dir);        
     system2(diamond, c("makedb","--in", local_db, "--db", "ec_number"), shell=TRUE);

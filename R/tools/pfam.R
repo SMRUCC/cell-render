@@ -63,9 +63,10 @@ imports "proteinKit" from "seqtoolkit";
 #' @export
 const pfam_diamond = function(proteins, workdir = "./", diamond = Sys.which("diamond"), 
                                 n_threads = 24, 
-                                subj = c("sseqid","stitle")) {
+                                subj = c("sseqid","stitle"), 
+                                localdb = "/opt/data") {
 
-    let pfam = file.path(@datadir, "Pfam-A.fas");
+    let pfam = file.path(localdb, "Pfam-A.fas");
     let ws = getwd();
     let protein_id = basename(proteins);
     let m8_file = `${protein_id}.tsv`;
