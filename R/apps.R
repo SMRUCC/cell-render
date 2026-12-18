@@ -57,8 +57,9 @@ const annotation_workflow = function() {
     # step2. tfbs_motif_scanning - run TFBS motif site scanning on the TSS upstream region
     # step3. make_diamond_hits - run diamond blastp search for the protein sequence
     # step5. make_terms - run blastp result scoreing and assigned protein ontology term
-    # step6. make_TRN - create transcription regulation network based on the TFBS site scaned from the TSS upstream region and TF blastp result 
-    # step7. build_project - compile the TRN and metabolic network as virtual cell model
+    # step6. make_go_annotation - assign GO terms from pfam domain annotation result
+    # step7. make_TRN - create transcription regulation network based on the TFBS site scaned from the TSS upstream region and TF blastp result 
+    # step8. build_project - compile the TRN and metabolic network as virtual cell model
 
     # steps for make genbank annotation project
     WorkflowRender::hook(CellRender::make_genbank_proj);
@@ -66,6 +67,7 @@ const annotation_workflow = function() {
     # blastp search and then make annotation terms
     WorkflowRender::hook(CellRender::make_diamond_hits);
     WorkflowRender::hook(CellRender::make_terms);
+    WorkflowRender::hook(CellRender::make_go_annotation);
     WorkflowRender::hook(CellRender::make_TRN);
 
     # steps for create virtual cell model from genbank annotation project file

@@ -94,6 +94,9 @@ const sequential_batch = function(src, outputdir = "./", args = list()) {
         writeLines(jsonlite::toJSON(traits ), con = file.path( model_proj,"metaTraits.json" ));
         write.csv(as.data.frame(traits ), file = file.path(model_proj, "metaTraits.csv"));
 
+        # assign the Pfam based GO terms into the project session
+        annotate_pfam_go(proj_file, protein_pfam, get_config("pfam2go"));
+
         let save_xml = file.path(model_dir, "model.xml");
 
         if (gems_library_mode) {

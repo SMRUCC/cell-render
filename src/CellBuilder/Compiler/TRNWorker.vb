@@ -72,7 +72,8 @@ Public Class TRNWorker
                     .name = If(ec?.proteinName, protein_id),
                     .peptide_chains = {translate_id},
                     .protein_id = protein_id,
-                    .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm")
+                    .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm"),
+                    .goTerms = gene.GO
                 })
             Else
                 Select Case gene.type
@@ -91,7 +92,8 @@ Public Class TRNWorker
                             .name = If(ec?.proteinName, protein_id),
                             .peptide_chains = {translate_id},
                             .protein_id = protein_id,
-                            .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm")
+                            .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm"),
+                            .goTerms = gene.GO
                         })
                     Case "rRNA"
                         Dim rRNA = Strings.Trim(gene.commonName) _

@@ -87,6 +87,7 @@ const modelling_cellgraph = function(src, outputdir = NULL,
                                      gems_library_mode = TRUE,
                                      batch_mode = c("batch","sequential"),
                                      n_threads = 32, 
+                                     pfam2go = NULL,
                                      debug = c()) {
 
     let batch_process as boolean = dir.exists(src); 
@@ -112,7 +113,8 @@ const modelling_cellgraph = function(src, outputdir = NULL,
         gems_library_mode = gems_library_mode,
         enzyme_fuzzy = enzyme_fuzzy,
         batch_mode = batch_mode,
-        workdir_root = workdir_root
+        workdir_root = workdir_root,
+        pfam2go = pfam2go
     );
 
     WorkflowRender::init_context(workdir_root );

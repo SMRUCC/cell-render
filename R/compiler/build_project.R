@@ -76,13 +76,29 @@ const build_project = function(app, context) {
 
             message(`run build virtualcell model of '${basename(model_dir)}'!`);
 
+            if (!workflow::has_go_annotation(project::load(proj_file))) {
+                let pfam_csv = locate_model_pfam_csv(basename(model_dir));
+                if (!is.null(pfam_csv)) {
+                    annotate_pfam_go(proj_file, pfam_csv, get_config("pfam2go"));
+                }
+            }
+
             proj_file |> compile_model(
                 save_model = save_xml, registry = registry);
         }
 
         message("finished run batch workflow for make virtual cell models!");
     } else {
-        get_config("proj_file") |> compile_model(
+        let proj_file = get_config("proj_file");
+
+        if (!workflow::has_go_annotation(project::load(proj_file))) {
+            let pfam_csv = locate_model_pfam_csv(NULL);
+            if (!is.null(pfam_csv)) {
+                annotate_pfam_go(proj_file, pfam_csv, get_config("pfam2go"));
+            }
+        }
+
+        proj_file |> compile_model(
             save_model = get_config("model_file"), 
             registry = registry, 
             # set vcell name only workspace in single genbank project mode
