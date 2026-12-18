@@ -1,0 +1,36 @@
+﻿{
+  "captures": {
+    "&proj_file": "[\"G:/cell-render/test/go_annotation_test/release/NZ_AP012544/builder.gcproj\"]",
+    "has_go_annotation": "true",
+    "model.xml.go_terms": "14813"
+  },
+  "failureCount": 0,
+  "records": [
+    {
+      "time": "2026-12-19T00:19:45.455",
+      "kind": "Mark",
+      "level": "infom",
+      "expression": null,
+      "message": "has_go_annotation = true",
+      "sourceFile": "G:\\GCModeller\\src\\R-sharp\\studio\\Rsharp_kit\\devkit\\debugAudit.vb",
+      "line": 405,
+      "member": "mark",
+      "threadId": 4,
+      "elapsedMs": 0,
+      "succeeded": true
+    },
+    {
+      "time": "2026-12-19T00:22:44.358",
+      "kind": "Mark",
+      "level": "infom",
+      "expression": null,
+      "message": "model.xml.go_terms = 14813",
+      "sourceFile": "G:\\GCModeller\\src\\R-sharp\\studio\\Rsharp_kit\\devkit\\debugAudit.vb",
+      "line": 405,
+      "member": "mark",
+      "threadId": 4,
+      "elapsedMs": 0,
+      "succeeded": true
+    }
+  ]
+}

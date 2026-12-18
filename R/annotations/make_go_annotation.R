@@ -25,6 +25,7 @@ const resolve_pfam2go_file = function() {
     let candidates = c(
         file.path(@datadir, "pfam2go.txt"),
         file.path(@datadir, "pfam", "pfam2go.txt"),
+        file.path(@datadir, "..", "..", "GCModeller", "data", "pfam", "pfam2go.txt"),
         "G:/GCModeller/data/pfam/pfam2go.txt"
     );
 
@@ -50,7 +51,8 @@ const find_existing_file = function(files) {
 #' Assign GO Terms from Pfam Annotation Result to a GenBank Project
 #'
 #' Reads the \code{Pfam.csv} domain annotation table, converts the Pfam domains
-#' into GO terms via the \code{go.annotation::pfam2go} workflow, and saves the
+#' into GO terms via the \code{workflow::set_pfam_go} API (which uses the
+#' \code{PfamAssign} / \code{pfam2go} core annotation workflow), and saves the
 #' GO term IDs into the project gene table (\code{GO} field).
 #'
 #' @param proj_file Character. The file path of the GenBank project

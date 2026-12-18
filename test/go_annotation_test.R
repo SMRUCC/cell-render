@@ -3,8 +3,8 @@
 #
 # 目的：验证在 cell-render 注释流程中基于 Pfam.csv 完成 GO 注释，并写入
 #       虚拟细胞模型 XML 的 protein.goTerms 字段。
-#   - annotate_pfam_go 读取 Pfam.csv，调用 go.annotation::pfam2go，
-#     再通过 workflow::set_go_annotation 写入项目 GeneTable.GO
+#   - annotate_pfam_go 读取 Pfam.csv，调用 workflow::set_pfam_go
+#     （内部使用 PfamAssign 与 pfam2go 映射）写入项目 GeneTable.GO
 #   - make_go_annotation 作为 WorkflowRender app 模块执行
 #   - compile_model 将 GeneTable.GO 写入模型 XML 的 protein/goTerms
 #

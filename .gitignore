@@ -384,3 +384,4 @@ data/molecules.jsonl
 *.meme
 data/subcellular.json
 data/Pfam-A.fas
+test/go_annotation_test/output/model.xml

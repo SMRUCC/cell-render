@@ -1,0 +1,6 @@
+[cell-render pfam GO annotation test]
+[PASS] step 1: workflow context initialized
+[PASS] step 2: make_go_annotation wrote GO terms into project
+[PASS] step 3: compiled VirtualCell XML model
+[PASS] step 4: wrote 14813 protein GO terms into model.xml
+[PASS] all checks passed
