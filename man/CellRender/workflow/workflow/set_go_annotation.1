@@ -1,0 +1,38 @@
+.\" man page create by R# package system.
+.TH WORKFLOW 1 2000-1月 "set_go_annotation" "set_go_annotation"
+.SH NAME
+set_go_annotation \- assign the GO annotation terms into the genbank annotation project.
+.SH SYNOPSIS
+\fIset_go_annotation(\fBproj\fR as <generic> GenBankProject, 
+\fBannotations\fR as <generic> AnnotationClusters, 
+[\fB<Environment>\fR]);\fR
+.SH DESCRIPTION
+.PP
+assign the GO annotation terms into the genbank annotation project.
+.PP
+.SH OPTIONS
+.PP
+\fBproj\fB \fR\- 
+ the genbank annotation project object.
+. 
+.PP
+.PP
+\fBannotations\fB \fR\- 
+ the GO annotation result which is produced by the pfam2go annotation workflow
+ ([ProteinAnnotation](cref:T:SMRUCC.genomics.Data.GeneOntology.Annotation.ProteinAnnotation) list for each protein).
+. 
+.PP
+.PP
+\fBenv\fB \fR\- the R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+the genbank annotation project object which contains the GO annotation result
+ in its gene table.
+.PP
+.SH SEE ALSO
+workflow
+.SH FILES
+.PP
+CellRender.dll
+.PP

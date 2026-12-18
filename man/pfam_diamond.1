@@ -1,16 +1,18 @@
-﻿.TH PFAM_DIAMOND 1 2026-11月 "internal" "Run Pfam Domain Analysis Using DIAMOND BLASTP"
+﻿.TH PFAM_DIAMOND 1 2026-12月 "internal" "Run Pfam Domain Analysis Using DIAMOND BLASTP"
 .SH NAME
 pfam_diamond \- pfam_diamond(proteins,
     <i>workdir</i> = <span style='color: brown;'><strong>'./'</strong></span>,
     <i>diamond</i> = 'Sys.which'('diamond'),
     <i>n.threads</i> = <span style='color: green;'>24</span>,
-    <i>subj</i> = 'c'('sseqid', 'stitle'))
+    <i>subj</i> = 'c'('sseqid', 'stitle'),
+    <i>localdb</i> = <span style='color: brown;'><strong>'/opt/data'</strong></span>)
 .SH SYNOPSIS
 \fIpfam_diamond(proteins,
     <i>workdir</i> = <span style='color: brown;'><strong>'./'</strong></span>,
     <i>diamond</i> = 'Sys.which'('diamond'),
     <i>n.threads</i> = <span style='color: green;'>24</span>,
-    <i>subj</i> = 'c'('sseqid', 'stitle'))\fR
+    <i>subj</i> = 'c'('sseqid', 'stitle'),
+    <i>localdb</i> = <span style='color: brown;'><strong>'/opt/data'</strong></span>)\fR
 .SH DESCRIPTION
 .PP
 Performs protein domain annotation by running DIAMOND BLASTP search
@@ -40,6 +42,9 @@ Defaults to \code{Sys.which("diamond")}.
 .PP
 .PP
 \fBsubj\fB \fR\- 'c'('sseqid', 'stitle'). 
+.PP
+.PP
+\fBlocaldb\fB \fR\- '/opt/data'. 
 .PP
 .SH VALUE
 .PP

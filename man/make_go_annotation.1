@@ -1,0 +1,33 @@
+﻿.TH MAKE_GO_ANNOTATION 1 2026-12月 "" "Annotate GO Terms from Pfam Domain Results"
+.SH NAME
+make_go_annotation \- make_go_annotation(app, context)
+.SH SYNOPSIS
+\fImake_go_annotation(app, context)\fR
+.SH DESCRIPTION
+.PP
+Workflow module that writes the Pfam based GO annotation result into the
+GenBank project session files. In batch mode, every model directory listed
+by \code{list_batch_models()} is processed. In single model mode, the
+project configured by \code{proj_file} is processed.
+.PP
+.SH OPTIONS
+.PP
+\fBapp\fB \fR\- . The application object passed by the workflow engine.
+.PP
+.PP
+\fBcontext\fB \fR\- . The execution context passed by the workflow engine.
+.PP
+.SH VALUE
+.PP
+\code{invisible(NULL)}.
+.PP
+.SH SEE ALSO
+\code{\link{annotate_pfam_go}}, \code{\link{make_genbank_proj}},
+\code{\link{make_diamond_hits}}, \code{\link{make_terms}},
+\code{\link{build_project}}
+.SH FILES
+.PP
+SMRUCC/R#.declare_function.make_go_annotation at make_go_annotation.R:line 134
+.PP
+.SH COPYRIGHT
+Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

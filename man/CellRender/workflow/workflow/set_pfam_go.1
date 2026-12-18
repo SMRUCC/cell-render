@@ -1,0 +1,37 @@
+.\" man page create by R# package system.
+.TH WORKFLOW 1 2000-1月 "set_pfam_go" "set_pfam_go"
+.SH NAME
+set_pfam_go \- assign the GO annotation terms to the genbank annotation project based on
+.SH SYNOPSIS
+\fIset_pfam_go(\fBproj\fR as <generic> GenBankProject, 
+\fBpfam_csv\fR as string, 
+\fBpfam2go\fR as string, 
+[\fB<Environment>\fR]);\fR
+.SH DESCRIPTION
+.PP
+assign the GO annotation terms to the genbank annotation project based on
+ the pfam domain annotation table and the pfam2go mapping file.
+.PP
+.SH OPTIONS
+.PP
+\fBproj\fB \fR\- the genbank annotation project object.. 
+.PP
+.PP
+\fBpfam_csv\fB \fR\- the file path of the Pfam.csv domain annotation table.. 
+.PP
+.PP
+\fBpfam2go\fB \fR\- the file path of the pfam2go.txt mapping file.. 
+.PP
+.PP
+\fBenv\fB \fR\- the R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+the updated genbank annotation project object.
+.PP
+.SH SEE ALSO
+workflow
+.SH FILES
+.PP
+CellRender.dll
+.PP

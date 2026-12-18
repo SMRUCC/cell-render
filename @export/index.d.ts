@@ -14,13 +14,18 @@ declare namespace CellRender {
    */
    function analysis(embedding_file: any, knn?: any, workdir?: any): object;
    /**
+     * @param pfam2go default value Is ``null``.
+   */
+   function annotate_pfam_go(proj_file: any, pfam_csv: any, pfam2go?: any): object;
+   /**
    */
    function annotation_workflow(): object;
    /**
      * @param diamond default value Is ``Call "Sys.which"("diamond")``.
      * @param n_threads default value Is ``32``.
+     * @param data_dir default value Is ``/opt/data``.
    */
-   function batch_diamond(source_dir: any, result_dir: any, diamond?: any, n_threads?: any): object;
+   function batch_diamond(source_dir: any, result_dir: any, diamond?: any, n_threads?: any, data_dir?: any): object;
    /**
    */
    function build_project(app: any, context: any): object;
@@ -61,6 +66,9 @@ declare namespace CellRender {
    */
    function extract_genomes(src: any, outputdir: any): object;
    /**
+   */
+   function find_existing_file(files: any): object;
+   /**
      * @param outputdir default value Is ``./``.
    */
    function genome_scatter_viz(data: any, outputdir?: any): object;
@@ -68,6 +76,10 @@ declare namespace CellRender {
      * @param tqdm_list default value Is ``false``.
    */
    function list_batch_models(tqdm_list?: any): object;
+   /**
+     * @param model_id default value Is ``null``.
+   */
+   function locate_model_pfam_csv(model_id?: any): object;
    /**
      * @param outputdir default value Is ``./``.
    */
@@ -92,13 +104,17 @@ declare namespace CellRender {
    function make_genbank_proj_file(src: any, release_dir: any, workdir?: any, batch_process?: any): object;
    /**
    */
+   function make_go_annotation(app: any, context: any): object;
+   /**
+   */
    function make_terms(app: any, context: any): object;
    /**
    */
    function make_TRN(app: any, context: any): object;
    /**
+     * @param localdb default value Is ``/opt/metaTraits``.
    */
-   function metaTraits(diamond: any): object;
+   function metaTraits(diamond: any, localdb?: any): object;
    /**
    */
    function model_accession_id(replicons: any): object;
@@ -118,9 +134,10 @@ declare namespace CellRender {
      * @param gems_library_mode default value Is ``true``.
      * @param batch_mode default value Is ``Call "c"("batch", "sequential")``.
      * @param n_threads default value Is ``32``.
+     * @param pfam2go default value Is ``null``.
      * @param debug default value Is ``Call "c"()``.
    */
-   function modelling_cellgraph(src: any, outputdir?: any, name?: any, up_len?: any, localdb?: any, diamond?: any, domain?: any, builds?: any, enable_blastp_cache?: any, enzyme_fuzzy?: any, gems_library_mode?: any, batch_mode?: any, n_threads?: any, debug?: any): object;
+   function modelling_cellgraph(src: any, outputdir?: any, name?: any, up_len?: any, localdb?: any, diamond?: any, domain?: any, builds?: any, enable_blastp_cache?: any, enzyme_fuzzy?: any, gems_library_mode?: any, batch_mode?: any, n_threads?: any, pfam2go?: any, debug?: any): object;
    /**
    */
    function pairwise_builder(proj_dir: any): object;
@@ -135,8 +152,15 @@ declare namespace CellRender {
      * @param diamond default value Is ``Call "Sys.which"("diamond")``.
      * @param n_threads default value Is ``24``.
      * @param subj default value Is ``Call "c"("sseqid", "stitle")``.
+     * @param localdb default value Is ``/opt/data``.
    */
-   function pfam_diamond(proteins: any, workdir?: any, diamond?: any, n_threads?: any, subj?: any): object;
+   function pfam_diamond(proteins: any, workdir?: any, diamond?: any, n_threads?: any, subj?: any, localdb?: any): object;
+   /**
+   */
+   function resolve_pfam2go_file(): object;
+   /**
+   */
+   function resolve_seq_data(localdb: any): object;
    /**
      * @param n_threads default value Is ``8``.
      * @param motif_pvalcut default value Is ``1E-06``.

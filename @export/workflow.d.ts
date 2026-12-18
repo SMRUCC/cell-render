@@ -24,6 +24,14 @@ declare namespace workflow {
    */
    function gene_table(proj: object): object;
    /**
+    * check whether the genbank annotation project contains any GO annotation result.
+    * 
+    * 
+     * @param proj the genbank annotation project object.
+     * @return returns TRUE if any gene has GO terms annotated.
+   */
+   function has_go_annotation(proj: object): boolean;
+   /**
      * @param enzyme_fuzzy default value Is ``false``.
    */
    function open_datapool(dir: string, enzyme_fuzzy?: boolean): object;
@@ -43,9 +51,37 @@ declare namespace workflow {
    */
    function set_blastp_result(blastp_hits: any, proj: object, group: string, env?: object): any;
    /**
+    * assign the GO annotation terms into the genbank annotation project.
+    * 
+    * 
+     * @param proj the genbank annotation project object.
+     * @param annotations the GO annotation result which is produced by the pfam2go annotation workflow
+     *  ([ProteinAnnotation](cref:T:SMRUCC.genomics.Data.GeneOntology.Annotation.ProteinAnnotation) list for each protein).
+     * @param env the R# runtime environment object.
+     * 
+     * + default value Is ``null``.
+     * @return the genbank annotation project object which contains the GO annotation result
+     *  in its gene table.
+   */
+   function set_go_annotation(proj: object, annotations: object, env?: object): any;
+   /**
      * @param env default value Is ``null``.
    */
    function set_kegg_pathways(repo: object, maps: any, reactions: any, env?: object): any;
+   /**
+    * assign the GO annotation terms to the genbank annotation project based on
+    *  the pfam domain annotation table and the pfam2go mapping file.
+    * 
+    * 
+     * @param proj the genbank annotation project object.
+     * @param pfam_csv the file path of the Pfam.csv domain annotation table.
+     * @param pfam2go the file path of the pfam2go.txt mapping file.
+     * @param env the R# runtime environment object.
+     * 
+     * + default value Is ``null``.
+     * @return the updated genbank annotation project object.
+   */
+   function set_pfam_go(proj: object, pfam_csv: string, pfam2go: string, env?: object): any;
    /**
     * set TFBS site scan match data
     * 

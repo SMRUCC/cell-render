@@ -1,12 +1,14 @@
-﻿.TH BATCH_DIAMOND 1 2026-11月 "internal" "Batch DIAMOND BLASTP Search Against Enzyme Database"
+﻿.TH BATCH_DIAMOND 1 2026-12月 "internal" "Batch DIAMOND BLASTP Search Against Enzyme Database"
 .SH NAME
 batch_diamond \- batch_diamond(source.dir, result.dir,
     <i>diamond</i> = 'Sys.which'('diamond'),
-    <i>n.threads</i> = <span style='color: green;'>32</span>)
+    <i>n.threads</i> = <span style='color: green;'>32</span>,
+    <i>data.dir</i> = <span style='color: brown;'><strong>'/opt/data'</strong></span>)
 .SH SYNOPSIS
 \fIbatch_diamond(source.dir, result.dir,
     <i>diamond</i> = 'Sys.which'('diamond'),
-    <i>n.threads</i> = <span style='color: green;'>32</span>)\fR
+    <i>n.threads</i> = <span style='color: green;'>32</span>,
+    <i>data.dir</i> = <span style='color: brown;'><strong>'/opt/data'</strong></span>)\fR
 .SH DESCRIPTION
 .PP
 A helper function that formats a local EC number reference database and
@@ -26,6 +28,9 @@ executable. Defaults to \code{Sys.which("diamond")}.
 .PP
 .PP
 \fBn.threads\fB \fR\- 32. 
+.PP
+.PP
+\fBdata.dir\fB \fR\- '/opt/data'. 
 .PP
 .SH VALUE
 .PP

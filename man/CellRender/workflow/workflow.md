@@ -2,6 +2,9 @@
 
 annotation workflow
 
++ [set_go_annotation](workflow/set_go_annotation.1) assign the GO annotation terms into the genbank annotation project.
++ [set_pfam_go](workflow/set_pfam_go.1) assign the GO annotation terms to the genbank annotation project based on
++ [has_go_annotation](workflow/has_go_annotation.1) check whether the genbank annotation project contains any GO annotation result.
 + [gene_table](workflow/gene_table.1) extract the gene table from the project model.
 + [tss_upstream](workflow/tss_upstream.1) extract of the tss upstream location site sequence data
 + [save_proteins](workflow/save_proteins.1) extract of the protein fasta sequence data to file

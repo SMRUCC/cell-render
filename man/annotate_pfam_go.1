@@ -1,0 +1,37 @@
+﻿.TH ANNOTATE_PFAM_GO 1 2026-12月 "" "Assign GO Terms from Pfam Annotation Result to a GenBank Project"
+.SH NAME
+annotate_pfam_go \- annotate_pfam_go(proj.file, pfam.csv,
+    <i>pfam2go</i> = <span style='color: blue !important;'>NULL</span>)
+.SH SYNOPSIS
+\fIannotate_pfam_go(proj.file, pfam.csv,
+    <i>pfam2go</i> = <span style='color: blue !important;'>NULL</span>)\fR
+.SH DESCRIPTION
+.PP
+Reads the \code{Pfam.csv} domain annotation table, converts the Pfam domains
+into GO terms via the \code{workflow::set_pfam_go} API (which uses the
+\code{PfamAssign} / \code{pfam2go} core annotation workflow), and saves the
+GO term IDs into the project gene table (\code{GO} field).
+.PP
+.SH OPTIONS
+.PP
+\fBproj.file\fB \fR\- . 
+.PP
+.PP
+\fBpfam.csv\fB \fR\- . 
+.PP
+.PP
+\fBpfam2go\fB \fR\- NULL. Character or \code{NULL}. The file path of the
+\code{pfam2go.txt} mapping file. When \code{NULL} (default), the mapping
+file is resolved automatically via \code{resolve_pfam2go_file()}.
+.PP
+.SH VALUE
+.PP
+\code{invisible(NULL)}. The updated project is written back to
+\code{proj_file}.
+.PP
+.SH FILES
+.PP
+SMRUCC/R#.declare_function.annotate_pfam_go at make_go_annotation.R:line 68
+.PP
+.SH COPYRIGHT
+Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026
