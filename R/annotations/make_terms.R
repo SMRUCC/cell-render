@@ -57,11 +57,14 @@ const make_terms = function(app, context) {
     let workdir_root = get_config("workdir_root");
 
     if (batch_process) {
+        let traitar = metaTraits::load.trait_models(repo = "/opt/metaTraits");
+
         for(let model_dir in tqdm(list_batch_models())) {
             let proj_file = file.path(model_dir, "builder.gcproj");
             let model_id = basename(model_dir);
             let blastp_dir = file.path(diamond_workdir, model_id );
-            let traits = metaTraits(workfile(`make_genbank_proj://${model_id}/proteins.tsv`));
+            let traits = metaTraits(workfile(`make_genbank_proj://${model_id}/proteins.tsv`), 
+                traitar = traitar);
 
             proj_file |> make_blastp_term(
                 traits = traits,
