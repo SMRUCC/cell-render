@@ -34,15 +34,19 @@ Public Class GPRWorker
     End Property
 
     Sub New(proj As GenBankProject, registry As IDataRegistry,
-            Optional kineticsOptions As KineticsPredictionOptions = Nothing)
+            Optional kineticsOptions As KineticsPredictionOptions = Nothing,
+            Optional gprOptions As GPRParameters = Nothing)
+
         Me.proj = proj
         Me.registry = registry
 
-        Dim pathways As GPRLink.Pathway() = registry.GetPathways.Select(Function(m) New GPRLink.Pathway(m)).ToArray
+        Dim pathways As GPRLink.Pathway() = registry.GetPathways _
+            .Select(Function(m) New GPRLink.Pathway(m)) _
+            .ToArray
 
         Call "make GPR assignment linker!".info
 
-        Me.worker = New MetabolicAssociator(New GPRParameters, proj.gene_table, pathways)
+        Me.worker = New MetabolicAssociator(If(gprOptions, New GPRParameters), proj.gene_table, pathways)
         Me.geneIndex = proj.gene_table _
             .GroupBy(Function(a) a.locus_id) _
             .ToDictionary(Function(a) a.Key,

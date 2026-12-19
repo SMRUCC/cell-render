@@ -5,6 +5,7 @@ Imports Microsoft.VisualBasic.CommandLine.Reflection
 Imports Microsoft.VisualBasic.Scripting.MetaData
 Imports SMRUCC.genomics.Assembly.NCBI.GenBank
 Imports SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage.v2
+Imports SMRUCC.genomics.GCModeller.CompilerServices.GPRLink
 Imports SMRUCC.Rsharp.Runtime
 Imports SMRUCC.Rsharp.Runtime.Components
 Imports SMRUCC.Rsharp.Runtime.Internal.[Object]
@@ -103,7 +104,9 @@ Module ProjectBuilder
                           Optional catapro_models As String = Nothing,
                           Optional prot_t5 As String = Nothing,
                           Optional molt5 As String = Nothing,
+                          Optional gpr As GPRParameters = Nothing,
                           Optional env As Environment = Nothing) As VirtualCell
+
         Dim kinetics As KineticsPredictionOptions = Nothing
 
         If Not String.IsNullOrWhiteSpace(kcat_light_model) Then
@@ -123,7 +126,7 @@ Module ProjectBuilder
             }
         End If
 
-        Dim compiler As New Compiler(proj, datapool, defaultName:=vcell_name, kinetics:=kinetics)
+        Dim compiler As New Compiler(proj, datapool, defaultName:=vcell_name, kinetics:=kinetics, gprOptions:=gpr)
         Dim args As CommandLine = CommandLine.Parse($"--build --name ""{vcell_name}""")
         Dim model As VirtualCell = compiler.Compile(args)
 

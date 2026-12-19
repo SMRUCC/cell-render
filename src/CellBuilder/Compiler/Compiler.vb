@@ -6,6 +6,7 @@ Imports Microsoft.VisualBasic.Text.Xml.Models
 Imports SMRUCC.genomics.Analysis.SequenceTools.SequencePatterns
 Imports SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage.v2
 Imports SMRUCC.genomics.GCModeller.CompilerServices
+Imports SMRUCC.genomics.GCModeller.CompilerServices.GPRLink
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model
 Imports SMRUCC.genomics.Interops.NCBI.Extensions.Pipeline
 
@@ -18,11 +19,15 @@ Public Class Compiler : Inherits Compiler(Of VirtualCell)
 
     Public Property enzyme_cutoff As Double = 450
     Public Property kinetics As KineticsPredictionOptions
+    Public Property GPR As GPRParameters
 
     Sub New(proj As GenBankProject, registry As IDataRegistry, Optional defaultName As String = Nothing,
-            Optional kinetics As KineticsPredictionOptions = Nothing)
+            Optional kinetics As KineticsPredictionOptions = Nothing,
+            Optional gprOptions As GPRParameters = Nothing)
+
         Dim annoSet As AnnotationSet = proj.annotations
 
+        Me.GPR = gprOptions
         Me.defaultName = defaultName
         Me.registry = registry
         Me.kinetics = kinetics
@@ -95,7 +100,7 @@ Public Class Compiler : Inherits Compiler(Of VirtualCell)
                           Function(a)
                               Return a.First
                           End Function)
-        Dim gpr As New GPRWorker(proj, registry, kinetics) With {
+        Dim gpr As New GPRWorker(proj, registry, kinetics, gprOptions:=Me.GPR) With {
             .enzyme_cutoff = enzyme_cutoff
         }
 
