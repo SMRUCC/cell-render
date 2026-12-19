@@ -3,15 +3,16 @@
 #
 # 目的：验证 R/tools/biosafety.R 中新增的两个 R# 函数：
 #   1. biosafety_assess_strain(strain_dir, report_file = NULL)
-#      读取单个菌株结果文件夹中的 metaTraits.csv 与 VFDB.csv，
-#      基于 biosafety level 注释与毒力因子类别完成生物安全性评估，
-#      并在该菌株文件夹中生成 biosafety_report.md。
+#      读取单个菌株结果文件夹中的 metaTraits.csv、VFDB.csv 与 enzymes.csv，
+#      从 builder.gcproj 获取物种学名；先剔除同时被注释为毒力因子与代谢酶的
+#      重叠基因对应的 VFDB 记录，再基于 biosafety level 注释与剩余有效毒力因子
+#      类别完成生物安全性评估，并在该菌株文件夹中生成 biosafety_report.md。
 #   2. biosafety_overview(release_dir, report_file = NULL)
 #      依次调用 biosafety_assess_strain 评估 release 下的每个菌株，
-#      并在 release 目录生成 biosafety_overview.md 总览报告。
+#      汇总物种学名与各项评估指标，并在 release 目录生成 biosafety_overview.md 总览报告。
 #
 # 涉及的 API：
-#   read.csv / which / nrow / unique / sum / strsplit / sprintf /
+#   read.csv / which / nrow / unique / match / sum / strsplit / sprintf /
 #   writeLines / list.dirs / file.exists
 #   CellRender::biosafety_assess_strain
 #   CellRender::biosafety_overview
@@ -41,15 +42,23 @@ print(strain_result);
 
 DebugAudit::capture(strain_result);
 DebugAudit::mark("strain.id", strain_result$strain_id);
+DebugAudit::mark("strain.scientific_name", strain_result$scientific_name);
 DebugAudit::mark("strain.bsl", strain_result$bsl_label);
 DebugAudit::mark("strain.decision", strain_result$decision);
 DebugAudit::mark("strain.high_risk_hits", strain_result$high_risk_hits);
 
 DebugAudit::check(strain_result$strain_id == "AP007281", "strain id should be AP007281");
+DebugAudit::check(!is.null(strain_result$scientific_name) && strain_result$scientific_name != "未知" && strain_result$scientific_name != "", "AP007281 should have a scientific name loaded from builder.gcproj");
 DebugAudit::check(strain_result$bsl_label == "level 1", "AP007281 should be predicted as level 1");
-DebugAudit::check(strain_result$vf_total == 724, "AP007281 VFDB.csv should contain 724 records");
-DebugAudit::check(strain_result$vf_unique == 287, "AP007281 should contain 287 unique VF ids");
-DebugAudit::check(strain_result$decision == "需复核", "AP007281 should require review because high-risk VF categories are present");
+DebugAudit::check(strain_result$enzyme_genes == 940, "AP007281 enzymes.csv should contain 940 unique enzyme genes");
+DebugAudit::check(strain_result$vf_raw_total == 724, "AP007281 VFDB.csv should contain 724 raw records");
+DebugAudit::check(strain_result$overlap_genes == 212, "AP007281 should have 212 genes overlapping between VFDB and enzymes");
+DebugAudit::check(strain_result$overlap_vf_rows == 622, "AP007281 should remove 622 overlapping VFDB records");
+DebugAudit::check(strain_result$vf_total == 102, "AP007281 should retain 102 non-overlapping VFDB records");
+DebugAudit::check(strain_result$vf_genes == 48, "AP007281 should retain 48 VF genes after overlap filtering");
+DebugAudit::check(strain_result$vf_unique == 88, "AP007281 should retain 88 unique VF ids after overlap filtering");
+DebugAudit::check(strain_result$high_risk_hits == 19, "AP007281 should retain 19 high-risk VF hits after overlap filtering");
+DebugAudit::check(strain_result$decision == "需复核", "AP007281 should require review because high-risk VF categories are still present after filtering");
 
 let strain_report = strain_result$report_file;
 DebugAudit::check(file.exists(strain_report), "strain biosafety report file should exist");
@@ -63,8 +72,14 @@ print(sprintf("strain report lines: %d", as.integer(length(strain_lines))));
 DebugAudit::mark("strain.report.lines", length(strain_lines));
 DebugAudit::check(length(strain_lines) > 30, "strain report should contain detailed markdown content");
 DebugAudit::check(sum(grep(strain_lines, "菌株生物安全性评估报告：AP007281", fixed = TRUE)) > 0, "strain report title should contain strain id");
+DebugAudit::check(sum(grep(strain_lines, sprintf("| 物种学名 | %s |", strain_result$scientific_name), fixed = TRUE)) > 0, "strain report should contain scientific name row");
 DebugAudit::check(sum(grep(strain_lines, "Biosafety level", fixed = TRUE)) > 0, "strain report should document biosafety level assessment");
+DebugAudit::check(sum(grep(strain_lines, "毒力因子与代谢酶注释重叠性过滤", fixed = TRUE)) > 0, "strain report should contain overlap filtering section");
+DebugAudit::check(sum(grep(strain_lines, "| 与代谢酶重叠的基因数（被剔除） | 212 |", fixed = TRUE)) > 0, "strain report should contain overlap gene count 212");
+DebugAudit::check(sum(grep(strain_lines, "| 因重叠剔除的 VFDB 命中记录数 | 622 |", fixed = TRUE)) > 0, "strain report should contain removed VFDB row count 622");
+DebugAudit::check(sum(grep(strain_lines, "| 剔除重叠后保留的 VFDB 命中记录数 | 102 |", fixed = TRUE)) > 0, "strain report should contain retained VFDB row count 102");
 DebugAudit::check(sum(grep(strain_lines, "Exotoxin", fixed = TRUE)) > 0, "strain report should list Exotoxin category");
+DebugAudit::check(sum(grep(strain_lines, "| Exotoxin | 高风险 | 7 |", fixed = TRUE)) > 0, "strain report should list filtered Exotoxin count 7");
 DebugAudit::check(sum(grep(strain_lines, "level 1", fixed = TRUE)) > 0, "strain report should contain predicted level 1");
 DebugAudit::check(sum(grep(strain_lines, "需复核", fixed = TRUE)) > 0, "strain report should contain review decision");
 
@@ -102,6 +117,11 @@ DebugAudit::check(length(overview_lines) > 25, "overview report should contain d
 DebugAudit::check(sum(grep(overview_lines, "# 菌群生物安全性总览报告", fixed = TRUE)) > 0, "overview report title should exist");
 DebugAudit::check(sum(grep(overview_lines, "各菌株生物安全性评估汇总", fixed = TRUE)) > 0, "overview report should contain summary table section");
 DebugAudit::check(sum(grep(overview_lines, "共评估 6 株菌株：通过 0 株，需复核 6 株，不通过 0 株，无法判定 0 株", fixed = TRUE)) > 0, "overview report should contain aggregate screening counts");
+let expected_overview_row = sprintf(
+    "| AP007281 | %s | level 1 | 0.8101 | 15.44%% | 724 | 622 | 102 | 88 | 19 | 需复核 | 需关注（潜在风险） |",
+    strain_result$scientific_name
+);
+DebugAudit::check(sum(grep(overview_lines, expected_overview_row, fixed = TRUE)) > 0, "overview report should contain filtered AP007281 summary row with scientific name");
 
 for (let sid in expected_strains) {
     let one_report = file.path(release_dir, sid, "biosafety_report.md");
@@ -125,7 +145,7 @@ for (let sid in expected_strains) {
         generated = as.integer(generated + 1);
     }
     let one_lines = readLines(one_report);
-    if (sum(grep(one_lines, "Exotoxin", fixed = TRUE)) > 0) {
+    if (sum(grep(one_lines, "毒力因子与代谢酶注释重叠性过滤", fixed = TRUE)) > 0 && sum(grep(one_lines, "Exotoxin", fixed = TRUE)) > 0) {
         high_risk_category_present = c(high_risk_category_present, sid);
     }
 }
