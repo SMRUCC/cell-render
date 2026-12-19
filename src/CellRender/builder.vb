@@ -25,11 +25,20 @@ Module ProjectBuilder
     End Function
 
     ''' <summary>
-    ''' 
+    ''' Creates a new GenBank annotation project from GenBank assembly files or objects.
     ''' </summary>
-    ''' <param name="replicons">a vector of the ncbi genbank object of the genome replicons</param>
-    ''' <param name="env"></param>
-    ''' <returns></returns>
+    ''' <param name="replicons">
+    ''' A collection or stream of NCBI GenBank assembly files or parsed replicon objects.
+    ''' </param>
+    ''' <param name="strict">
+    ''' When <c>True</c>, invalid input entries cause an error; when <c>False</c>,
+    ''' parsing proceeds in a permissive mode. Defaults to <c>True</c>.
+    ''' </param>
+    ''' <param name="env">The R# runtime environment object.</param>
+    ''' <returns>
+    ''' A new <see cref="GenBankProject"/> instance, or an R# error message when the
+    ''' input stream cannot be parsed.
+    ''' </returns>
     <ExportAPI("new")>
     <RApiReturn(GetType(GenBankProject))>
     Public Function create(<RRawVectorArgument> replicons As Object,
@@ -45,6 +54,18 @@ Module ProjectBuilder
         Return New ProjectCreator().FromGenBank(pull, strict:=strict)
     End Function
 
+    ''' <summary>
+    ''' Saves a GenBank annotation project to a compressed project file.
+    ''' </summary>
+    ''' <param name="proj">The GenBank annotation project object to save.</param>
+    ''' <param name="file">
+    ''' A file path or writable stream that receives the zipped project data.
+    ''' </param>
+    ''' <param name="env">The R# runtime environment object.</param>
+    ''' <returns>
+    ''' <c>Nothing</c> on success, or an R# error message when the output stream
+    ''' cannot be opened.
+    ''' </returns>
     <ExportAPI("save")>
     Public Function save(proj As GenBankProject, file As Object, Optional env As Environment = Nothing) As Object
         Dim is_file As Boolean = False
@@ -73,6 +94,15 @@ Module ProjectBuilder
         Return Nothing
     End Function
 
+    ''' <summary>
+    ''' Loads a GenBank annotation project from a compressed project file or stream.
+    ''' </summary>
+    ''' <param name="file">A file path or readable stream containing the zipped project data.</param>
+    ''' <param name="env">The R# runtime environment object.</param>
+    ''' <returns>
+    ''' The loaded <see cref="GenBankProject"/> instance, or an R# error message when
+    ''' the input stream cannot be opened.
+    ''' </returns>
     <ExportAPI("load")>
     Public Function load(<RRawVectorArgument> file As Object, Optional env As Environment = Nothing) As Object
         Dim is_file As Boolean = False
@@ -85,18 +115,45 @@ Module ProjectBuilder
         End If
     End Function
 
+    ''' <summary>
+    ''' Gets the scientific name of the organism represented by a GenBank project.
+    ''' </summary>
+    ''' <param name="proj">The GenBank annotation project object.</param>
+    ''' <returns>The scientific name stored in the project taxonomy information.</returns>
     <ExportAPI("scientific_name")>
     Public Function taxonomy_name(proj As GenBankProject) As String
         Return proj.taxonomy.scientificName
     End Function
 
     ''' <summary>
-    ''' build the genbank project as a virtual cell model 
+    ''' Compiles a GenBank annotation project into a virtual cell model.
     ''' </summary>
-    ''' <param name="proj"></param>
-    ''' <param name="datapool"></param>
-    ''' <param name="vcell_name"></param>
-    ''' <returns></returns>
+    ''' <param name="proj">The GenBank annotation project object to compile.</param>
+    ''' <param name="datapool">
+    ''' The reference data repository providing cached metabolic network and pathway data.
+    ''' </param>
+    ''' <param name="vcell_name">
+    ''' An optional name for the generated virtual cell model.
+    ''' </param>
+    ''' <param name="kcat_light_model">
+    ''' Optional LightKcat model directory for predicting missing kinetic parameters.
+    ''' </param>
+    ''' <param name="catapro_models">
+    ''' Optional CataPro model directory for predicting missing kinetic parameters.
+    ''' Requires <paramref name="prot_t5"/> and <paramref name="molt5"/>.
+    ''' </param>
+    ''' <param name="prot_t5">Optional ProtT5 encoder directory used by the CataPro backend.</param>
+    ''' <param name="molt5">Optional MolT5 encoder directory used by the CataPro backend.</param>
+    ''' <param name="gpr">
+    ''' Optional GPR association scoring parameters. A default <see cref="GPRParameters"/>
+    ''' instance is used when omitted.
+    ''' </param>
+    ''' <param name="env">The R# runtime environment object.</param>
+    ''' <returns>The compiled <see cref="VirtualCell"/> model.</returns>
+    ''' <remarks>
+    ''' Kinetic parameter prediction is enabled only when a prediction model is supplied.
+    ''' When both model types are provided, LightKcat takes precedence over CataPro.
+    ''' </remarks>
     <ExportAPI("build")>
     Public Function build(proj As GenBankProject, datapool As DataRepository,
                           Optional vcell_name As String = Nothing,

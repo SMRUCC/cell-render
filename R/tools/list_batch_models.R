@@ -4,6 +4,9 @@
 #' configured in the current workflow session. Each subdirectory represents
 #' a separate virtual cell model that was created during batch processing.
 #'
+#' @param tqdm_list Logical. If \code{TRUE}, returns a named list suitable for
+#'   progress bar iteration. Defaults to \code{FALSE}.
+#'
 #' @return A character vector of directory paths, one per model. Returns an
 #'   empty vector if no model directories exist.
 #'

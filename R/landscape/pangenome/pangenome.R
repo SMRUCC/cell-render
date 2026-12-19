@@ -17,9 +17,9 @@ imports "annotation.terms" from "seqtoolkit";
 #'   executable. Defaults to \code{Sys.which("diamond")}.
 #' @param n_threads An integer specifying the number of CPU threads to use
 #'   for DIAMOND BLASTP searches. Defaults to 32.
-#' @param identities_cut An integer specifying the percent identity cutoff
-#'   for filtering DIAMOND BLASTP hits. Hits below this threshold are
-#'   discarded. Defaults to 30.
+#' @param skip_blastp Logical. If \code{TRUE}, skips genome extraction and the
+#'   DIAMOND BLASTP search and reuses existing results in \code{result_dir}.
+#'   Defaults to \code{FALSE}.
 #'
 #' @return \code{invisible(NULL)}. This function is called for its side effects:
 #'   \itemize{

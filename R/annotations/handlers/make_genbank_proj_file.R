@@ -16,7 +16,8 @@
 #'   files are written directly to the provided directories without
 #'   subdirectory nesting.
 #'
-#' @return \code{invisible(NULL)}. This function is called for its side effects:
+#' @return Character. The path to the directory containing the generated project
+#'   file (\code{builder.gcproj}). This function is called for its side effects:
 #'   \itemize{
 #'     \item Creates a \code{builder.gcproj} project file in the release directory
 #'       (under a model-ID subdirectory in batch mode).

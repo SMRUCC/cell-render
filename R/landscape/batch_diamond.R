@@ -12,6 +12,8 @@
 #'   executable. Defaults to \code{Sys.which("diamond")}.
 #' @param n_threads An integer specifying the number of CPU threads to allocate
 #'   to DIAMOND. Defaults to 32.
+#' @param data_dir Character. Directory containing the reference sequence data,
+#'   including \code{ec_numbers.fasta}. Defaults to \code{"/opt/data"}.
 #'
 #' @details
 #' This function temporarily changes the working directory to \code{result_dir}

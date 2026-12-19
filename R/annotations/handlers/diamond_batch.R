@@ -1,4 +1,28 @@
-
+#' Run Batch DIAMOND BLASTP Searches for All Models
+#'
+#' Iterates over every model directory in the batch workflow, runs Pfam domain
+#' analysis and DIAMOND BLASTP searches against the EC number, subcellular
+#' localization, transcription factor, KO, and virulence factor reference
+#' databases, and writes the resulting m8 files into per-model directories
+#' under \code{temp_dir}.
+#'
+#' @param diamond_blastp A function returned by \code{\link{diamond_interop}}
+#'   that runs a DIAMOND BLASTP search for a named database.
+#' @param diamond Character. Path to the DIAMOND executable.
+#' @param temp_dir Character. Root working directory where per-model DIAMOND
+#'   result directories are created.
+#'
+#' @return \code{invisible(NULL)}. Called for its side effects of writing the
+#'   \code{.m8} alignment result files and optionally cached \code{Pfam.csv}.
+#'
+#' @details
+#' When \code{enable_blastp_cache} is \code{TRUE}, existing result files larger
+#' than 4 KB are reused and the corresponding searches are skipped.
+#'
+#' @seealso \code{\link{make_diamond_hits}}, \code{\link{pfam_diamond}},
+#'   \code{\link{diamond_interop}}
+#'
+#' @export
 const diamond_batch = function(diamond_blastp, diamond, temp_dir) {
     let source_dir = WorkflowRender::workspace("make_genbank_proj");
     let enable_blastp_cache = as.logical(get_config("enable_blastp_cache"));

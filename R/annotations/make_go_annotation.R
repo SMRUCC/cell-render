@@ -37,6 +37,13 @@ const resolve_pfam2go_file = function() {
     stop("the pfam2go mapping file was not found, please configure the 'pfam2go' option!");
 }
 
+#' Select the First Existing File from Candidates
+#'
+#' @param files Character vector of candidate file paths.
+#'
+#' @return The first existing file path, or \code{NULL} when none exists.
+#'
+#' @keywords internal
 const find_existing_file = function(files) {
     for(let path in files) {
         if (file.exists(path)) {
@@ -85,6 +92,19 @@ const annotate_pfam_go = function(proj_file, pfam_csv, pfam2go = NULL) {
     invisible(NULL);
 }
 
+#' Locate the Pfam Annotation Table for a Model
+#'
+#' Searches the \code{make_genbank_proj} workspace and workflow temporary
+#' directories for the \code{Pfam.csv} file associated with a model.
+#'
+#' @param model_id Character model identifier, or \code{NULL} to search for the
+#'   single-model workspace \code{Pfam.csv}.
+#'
+#' @return Character file path to \code{Pfam.csv}, or \code{NULL} if not found.
+#'
+#' @seealso \code{\link{make_go_annotation}}, \code{\link{annotate_pfam_go}}
+#'
+#' @keywords internal
 const locate_model_pfam_csv = function(model_id = NULL) {
     let genbank_ws = WorkflowRender::workspace("make_genbank_proj");
     let tmp_root = get_config("workdir_root");

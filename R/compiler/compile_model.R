@@ -15,6 +15,14 @@
 #'   generated virtual cell. If \code{NULL} (default), the naming defaults to
 #'   the project's internal settings. This parameter is typically utilized only
 #'   in single-project mode.
+#' @param kcat_light_model Character, optional. Directory of the LightKcat model
+#'   used for missing kinetic parameter prediction.
+#' @param catapro_models Character, optional. Directory of the CataPro models.
+#'   Requires both \code{prot_t5} and \code{molt5}.
+#' @param prot_t5 Character, optional. Directory of the ProtT5 encoder used by
+#'   the CataPro backend.
+#' @param molt5 Character, optional. Directory of the MolT5 encoder used by
+#'   the CataPro backend.
 #'
 #' @return Writes an XML file to the specified \code{save_model} path and
 #'   returns \code{invisible(NULL)}.

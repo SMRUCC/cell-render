@@ -1,3 +1,24 @@
+#' Run the Virtual Cell Modelling Workflow Sequentially for Multiple GenBank Files
+#'
+#' Processes every GenBank source file in the configured source directory one
+#' after another: initializes each project, extracts sequences, runs DIAMOND
+#' BLASTP annotation and Pfam-based GO annotation, computes metaTraits, and
+#' compiles the final virtual cell model. This mode uses less memory than the
+#' parallel batch workflow.
+#'
+#' @param src Character. Path to the directory containing GenBank source files,
+#'   or a single GenBank file path.
+#' @param outputdir Character. Root directory for workflow temporary files,
+#'   release projects, and generated models. Defaults to \code{"./"}.
+#' @param args Optional list of additional workflow configuration values.
+#'
+#' @return \code{invisible(NULL)}. Called for its side effects of writing project
+#'   files, annotation tables, and model XML files.
+#'
+#' @seealso \code{\link{modelling_cellgraph}}, \code{\link{make_genbank_proj_file}},
+#'   \code{\link{make_blastp_term}}, \code{\link{compile_model}}
+#'
+#' @export
 const sequential_batch = function(src, outputdir = "./", args = list()) {
     let workdir = file.path(outputdir, "tmp");
     let release_dir = get_config("release");    

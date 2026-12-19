@@ -19,6 +19,13 @@ imports "proteinKit" from "seqtoolkit";
 #'   intermediate files will be created. Defaults to \code{"./"}.
 #' @param diamond Character. The file path to the DIAMOND executable.
 #'   Defaults to \code{Sys.which("diamond")}.
+#' @param n_threads Integer. Number of threads passed to DIAMOND BLASTP.
+#'   Defaults to 24.
+#' @param subj Character vector specifying the subject title field(s) to
+#'   include in the DIAMOND output format. Defaults to
+#'   \code{c("sseqid", "stitle")}.
+#' @param localdb Character. Directory containing the \code{Pfam-A.fas}
+#'   reference database. Defaults to \code{"/opt/data"}.
 #'
 #' @return \code{invisible(NULL)}. This function is called for its side effects
 #'   of writing the following file:

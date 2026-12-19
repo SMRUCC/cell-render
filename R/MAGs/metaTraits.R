@@ -1,7 +1,21 @@
 imports "metaTraits" from "annotationKit";
 
-#' run workflow of metaTraits for make phenotype traits annotation
-#' 
+#' Predict Phenotypic Traits from Pfam Domain Hits
+#'
+#' Reads DIAMOND BLASTP results, extracts Pfam protein domains, loads trait
+#' models from a Traitar repository, and predicts phenotypic trait scores.
+#'
+#' @param diamond Character. Path to the DIAMOND BLASTP m8 result file.
+#' @param traitar Character or loaded trait model object. Path to the Traitar
+#'   model repository, or an already loaded model collection. Defaults to
+#'   \code{"/opt/metaTraits"}.
+#'
+#' @return A phenotype traits prediction result returned by
+#'   \code{metaTraits::phenotype_result}.
+#'
+#' @seealso \code{\link{make_blastp_term}}
+#'
+#' @export
 const metaTraits = function(diamond, traitar = "/opt/metaTraits") {
     let pfam = read_m8(diamond) |> proteinKit::analysis_domains();
 

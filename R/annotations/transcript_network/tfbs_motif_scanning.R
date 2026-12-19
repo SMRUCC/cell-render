@@ -99,6 +99,26 @@ const tfbs_motif_scanning = function(app, context) {
     }
 }
 
+#' Run Batch TFBS Motif Scanning for All Models
+#'
+#' Scans the TSS upstream sequences of every model in the batch workflow for
+#' transcription factor binding site motifs using the supplied motif database.
+#' Results are written as \code{tfbs_motifs.csv} inside the
+#' \code{tfbs_motif_scanning} workflow workspace, and models with existing
+#' output files are skipped.
+#'
+#' @param motifs_db Character. Directory containing the reference motif models.
+#' @param n_threads Integer. Number of threads used for motif scanning. Defaults
+#'   to 8.
+#' @param motif_pvalcut Numeric. P-value cutoff for motif site matches. Defaults
+#'   to \code{1e-6}.
+#'
+#' @return \code{invisible(NULL)}. Called for its side effects of writing
+#'   per-model \code{tfbs_motifs.csv} files.
+#'
+#' @seealso \code{\link{tfbs_motif_scanning}}, \code{\link{make_TRN}}
+#'
+#' @export
 const scan_tfbs_batch = function(motifs_db, n_threads = 8, motif_pvalcut = 1e-6) {
     let source_dir = WorkflowRender::workspace("make_genbank_proj");
     let workdir = WorkflowRender::workspace("tfbs_motif_scanning");

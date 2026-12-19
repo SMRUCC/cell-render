@@ -158,20 +158,23 @@ Module workflow
     End Function
 
     ''' <summary>
-    ''' extract the gene table from the project model.
+    ''' Extracts the gene annotation table from a GenBank annotation project.
     ''' </summary>
-    ''' <param name="proj"></param>
-    ''' <returns></returns>
+    ''' <param name="proj">The GenBank annotation project object.</param>
+    ''' <returns>An array of <see cref="GeneTable"/> records for all genes in the project.</returns>
     <ExportAPI("gene_table")>
     Public Function gene_table(proj As GenBankProject) As GeneTable()
         Return proj.gene_table
     End Function
 
     ''' <summary>
-    ''' extract of the tss upstream location site sequence data
+    ''' Extracts the transcription start site (TSS) upstream region sequences.
     ''' </summary>
-    ''' <param name="proj"></param>
-    ''' <returns></returns>
+    ''' <param name="proj">The GenBank annotation project object.</param>
+    ''' <returns>
+    ''' An array of <see cref="FastaSeq"/> objects representing the TSS upstream
+    ''' region sequences for all genes in the project.
+    ''' </returns>
     <ExportAPI("tss_upstream")>
     <RApiReturn(GetType(FastaSeq))>
     Public Function tss_upstream(proj As GenBankProject) As Object
@@ -181,12 +184,15 @@ Module workflow
     End Function
 
     ''' <summary>
-    ''' extract of the protein fasta sequence data to file
+    ''' Exports the protein sequences of a GenBank project as FASTA data.
     ''' </summary>
-    ''' <param name="proj"></param>
-    ''' <param name="file"></param>
-    ''' <param name="env"></param>
-    ''' <returns></returns>
+    ''' <param name="proj">The GenBank annotation project object.</param>
+    ''' <param name="file">A file path or writable stream that receives the protein FASTA data.</param>
+    ''' <param name="env">The R# runtime environment object.</param>
+    ''' <returns>
+    ''' <c>Nothing</c> on success, or an R# error message when the output stream
+    ''' cannot be opened.
+    ''' </returns>
     <ExportAPI("save_proteins")>
     Public Function save_proteins(proj As GenBankProject, file As Object, Optional env As Environment = Nothing) As Object
         Dim s = SMRUCC.Rsharp.GetFileStream(file, FileAccess.Write, env)
@@ -201,10 +207,13 @@ Module workflow
     End Function
 
     ''' <summary>
-    ''' get enzyme annotation result table from the project model
+    ''' Gets the enzyme annotation records from a GenBank project.
     ''' </summary>
-    ''' <param name="proj"></param>
-    ''' <returns></returns>
+    ''' <param name="proj">The GenBank annotation project object.</param>
+    ''' <returns>
+    ''' An array of <see cref="ECNumberAnnotation"/> records, or <c>Nothing</c> when
+    ''' the project or its annotation set is empty.
+    ''' </returns>
     <ExportAPI("enzyme_table")>
     Public Function enzyme_table(proj As GenBankProject) As ECNumberAnnotation()
         If proj Is Nothing OrElse proj.annotations Is Nothing Then
@@ -214,6 +223,14 @@ Module workflow
         End If
     End Function
 
+    ''' <summary>
+    ''' Gets the virulence factor (VF) annotation records from a GenBank project.
+    ''' </summary>
+    ''' <param name="proj">The GenBank annotation project object.</param>
+    ''' <returns>
+    ''' An array of <see cref="VFAnnotation"/> records, or <c>Nothing</c> when the
+    ''' project or its annotation set is empty.
+    ''' </returns>
     <ExportAPI("vf_table")>
     Public Function vf_table(proj As GenBankProject) As VFAnnotation()
         If proj Is Nothing OrElse proj.annotations Is Nothing Then
@@ -223,6 +240,27 @@ Module workflow
         End If
     End Function
 
+    ''' <summary>
+    ''' Assigns parsed BLASTP hit collections to an annotation group in the project.
+    ''' </summary>
+    ''' <param name="blastp_hits">
+    ''' A collection or stream of parsed <see cref="HitCollection"/> objects produced
+    ''' by DIAMOND BLASTP and grouped by query gene.
+    ''' </param>
+    ''' <param name="proj">The GenBank annotation project object to update.</param>
+    ''' <param name="group">
+    ''' The target annotation group. Supported values are <c>ec_number</c>,
+    ''' <c>subcellular_location</c>, <c>transcript_factor</c>, <c>ko</c>, and <c>vf</c>.
+    ''' </param>
+    ''' <param name="vfdb">
+    ''' Optional virulence factor database records used when <paramref name="group"/>
+    ''' is <c>vf</c>.
+    ''' </param>
+    ''' <param name="env">The R# runtime environment object.</param>
+    ''' <returns>
+    ''' <c>Nothing</c> on success, or an R# error message when the input stream is
+    ''' invalid or <paramref name="group"/> is unsupported.
+    ''' </returns>
     <ExportAPI("set_blastp_result")>
     Public Function set_blastp_result(<RRawVectorArgument> blastp_hits As Object, proj As GenBankProject, group As String,
                                       <RRawVectorArgument(GetType(VFDBInfo))>
@@ -265,12 +303,16 @@ Module workflow
     End Function
 
     ''' <summary>
-    ''' 
+    ''' Stores predicted phenotypic trait results in the project annotation set.
     ''' </summary>
-    ''' <param name="proj"></param>
-    ''' <param name="traits">the phenotype annotation <see cref="ReportJSON"/> result data.</param>
-    ''' <param name="env"></param>
-    ''' <returns></returns>
+    ''' <param name="proj">The GenBank annotation project object to update.</param>
+    ''' <param name="traits">
+    ''' A collection or stream of phenotype prediction records (<see cref="ReportJSON"/>).
+    ''' </param>
+    ''' <param name="env">The R# runtime environment object.</param>
+    ''' <returns>
+    ''' The updated project object, or an R# error message when the input stream is invalid.
+    ''' </returns>
     <ExportAPI("set_traits")>
     Public Function set_traits(proj As GenBankProject, <RRawVectorArgument> traits As Object, Optional env As Environment = Nothing) As Object
         Dim phenotypes As PipeIterator(Of ReportJSON) = pipeline.Stream(Of ReportJSON)(traits, env)
@@ -287,12 +329,16 @@ Module workflow
     End Function
 
     ''' <summary>
-    ''' set TFBS site scan match data
+    ''' Stores transcription factor binding site (TFBS) motif scan matches in the project.
     ''' </summary>
-    ''' <param name="proj"></param>
-    ''' <param name="tfbs"></param>
-    ''' <param name="env"></param>
-    ''' <returns></returns>
+    ''' <param name="proj">The GenBank annotation project object to update.</param>
+    ''' <param name="tfbs">
+    ''' A collection or stream of <see cref="MotifMatch"/> records grouped by motif title.
+    ''' </param>
+    ''' <param name="env">The R# runtime environment object.</param>
+    ''' <returns>
+    ''' The updated project object, or an R# error message when the input stream is invalid.
+    ''' </returns>
     <ExportAPI("set_tfbs")>
     Public Function set_tfbs(proj As GenBankProject, <RRawVectorArgument> tfbs As Object, Optional env As Environment = Nothing) As Object
         Dim pull As pipeline = pipeline.TryCreatePipeline(Of MotifMatch)(tfbs, env)
@@ -314,11 +360,36 @@ Module workflow
         Return proj
     End Function
 
+    ''' <summary>
+    ''' Opens a local reference data repository used to build virtual cell models.
+    ''' </summary>
+    ''' <param name="dir">
+    ''' The directory containing the cached metabolic network and compound data.
+    ''' </param>
+    ''' <param name="enzyme_fuzzy">
+    ''' Enables fuzzy EC number matching in reaction lookups when <c>True</c>.
+    ''' </param>
+    ''' <returns>A configured <see cref="DataRepository"/> instance.</returns>
     <ExportAPI("open_datapool")>
     Public Function open_datapool(dir As String, Optional enzyme_fuzzy As Boolean = False) As DataRepository
         Return New DataRepository(dir).SetOptions(New QueryOptions With {.EnzymeFuzzyMatch = enzyme_fuzzy, .EnzymeMaxFuzzyLevel = 4})
     End Function
 
+    ''' <summary>
+    ''' Attaches processed KEGG pathway and reaction data to the reference data repository.
+    ''' </summary>
+    ''' <param name="repo">The target reference data repository.</param>
+    ''' <param name="maps">A collection or stream of KEGG pathway map objects.</param>
+    ''' <param name="reactions">A collection or stream of KEGG reaction objects.</param>
+    ''' <param name="env">The R# runtime environment object.</param>
+    ''' <returns>
+    ''' The repository with pathway data attached, or an R# error message when the
+    ''' input stream is invalid.
+    ''' </returns>
+    ''' <remarks>
+    ''' Generic pathway maps (map01100, map01110, and map01120) are filtered out before
+    ''' the KEGG pathway data is converted into GPR association reference pathways.
+    ''' </remarks>
     <ExportAPI("set_kegg_pathways")>
     Public Function set_kegg_pathways(repo As DataRepository,
                                       <RRawVectorArgument(GetType(Map))> maps As Object,

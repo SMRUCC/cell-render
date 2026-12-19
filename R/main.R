@@ -141,6 +141,13 @@ const modelling_cellgraph = function(src, outputdir = NULL,
     invisible(NULL);
 }
 
+#' Normalize a Model Directory Path
+#'
+#' @param path Character path, or \code{NULL}.
+#'
+#' @return The normalized path, or \code{NULL} when \code{path} is \code{NULL}.
+#'
+#' @keywords internal
 const normalize_model_dir = function(path) {
     if (is.null(path)) {
         return(NULL);
@@ -149,6 +156,21 @@ const normalize_model_dir = function(path) {
     return(normalizePath(path));
 }
 
+#' Resolve the Reference Sequence Database Directory
+#'
+#' Checks whether the candidate directory contains the required reference
+#' FASTA files (\code{KO.fasta}, \code{Pfam-A.fas}, \code{TF.fasta},
+#' \code{ec_numbers.fasta}, and \code{subcellular.fasta}). If any file is
+#' missing, the function falls back to the default \code{/opt/data/} path.
+#'
+#' @param localdb Character path to the candidate reference data directory,
+#'   or \code{NULL} to use the package data directory.
+#'
+#' @return Character path to the resolved reference sequence data directory.
+#'
+#' @seealso \code{\link{modelling_cellgraph}}
+#'
+#' @keywords internal
 const resolve_seq_data = function(localdb) {
     const seq_data = c("KO.fasta",
         "Pfam-A.fas",

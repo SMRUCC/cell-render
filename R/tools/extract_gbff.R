@@ -19,9 +19,12 @@ imports "annotation.genomics" from "seqtoolkit";
 #' @param workdir A character string specifying the working directory where
 #'   all extracted files will be saved. Defaults to \code{"./"}.
 #' @param upstream_size An integer specifying the number of base pairs
-#'   upstream of the TSS to extract. Defaults to 300.
+#'   upstream of the TSS to extract. Defaults to 150.
+#' @param tag_genbank_accid Logical. If \code{TRUE}, tags the generated FASTA
+#'   headers with the GenBank accession ID instead of the original FASTA header.
+#'   Defaults to \code{FALSE}.
 #' @param verbose Logical. If \code{TRUE}, prints additional debug
-#'   information including the upstream locus titles. Defaults to \code{FALSE}.
+#'   information including the upstream locus titles. Defaults to \code{TRUE}.
 #'
 #' @return \code{invisible(NULL)}. This function is called for its side effects
 #'   of writing the following files to \code{workdir}:

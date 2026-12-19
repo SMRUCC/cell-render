@@ -21,6 +21,8 @@
 #'   \item \code{ec_numbers.fasta}
 #'   \item \code{subcellular.fasta}
 #'   \item \code{TF.fasta}
+#'   \item \code{KO.fasta}
+#'   \item \code{VFDB_setB_pro.fas}
 #' }
 #' It utilizes \code{system2} to invoke the \code{diamond makedb} command.
 #'

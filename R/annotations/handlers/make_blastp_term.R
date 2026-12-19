@@ -17,6 +17,8 @@
 #'
 #' @param proj_file Character. The file path to the GenBank annotation project
 #'   file (\code{.gcproj}) into which the parsed terms will be written.
+#' @param traits The phenotypic trait prediction result produced by
+#'   \code{\link{metaTraits}}.
 #' @param model_dir Character. The directory path containing the DIAMOND BLASTP
 #'   output files (\code{ec_number.m8}, \code{subcellular.m8},
 #'   \code{transcript_factor.m8}).
@@ -59,6 +61,14 @@ const make_blastp_term = function(proj_file, traits, model_dir) {
     let proj = project::load(proj_file);
     let vfdb = load.csv(file.path(@datadir, "VFs.csv"), type = "vfdb");
 
+    #' Write a BLASTP Hit Stream into the Project Annotation Session
+    #'
+    #' @param blastp_result A data frame or stream of parsed DIAMOND BLASTP hits.
+    #' @param key Character. The annotation group key passed to
+    #'   \code{set_blastp_result}.
+    #'
+    #' @return \code{invisible(NULL)}. Called for its side effect of updating the
+    #'   project annotation session.
     let write_proj_session = function(blastp_result, key) {
         # write the blastp annotation terms result
         # into the current project session
