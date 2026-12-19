@@ -7,6 +7,7 @@ Imports SMRUCC.genomics.Analysis.SequenceTools.SequencePatterns
 Imports SMRUCC.genomics.ComponentModel.Annotation
 Imports SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage.v2
 Imports GPRLinkAssociator = SMRUCC.genomics.GCModeller.CompilerServices.GPRLink.MetabolicAssociator
+Imports GPRLinkParameters = SMRUCC.genomics.GCModeller.CompilerServices.GPRLink.GPRParameters
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model.Cellular
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model.Cellular.Vector
@@ -235,8 +236,8 @@ Public Class TRNWorker
                     .ToArray
             End If
 
-            Dim predicted = GPRLinkAssociator.IdentifyPotentialOperons(
-                candidates, compiler.gprOptions.Parameters.MaxOperonDistance)
+            Dim maxOperonDistance As Integer = (New GPRLinkParameters).MaxOperonDistance
+            Dim predicted = GPRLinkAssociator.IdentifyPotentialOperons(candidates, maxOperonDistance)
 
             For Each group In predicted
                 Dim members As gene() = group _

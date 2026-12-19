@@ -53,7 +53,6 @@ const build_project = function(app, context) {
     let catapro_models = get_config("catapro_models");
     let prot_t5 = get_config("prot_t5");
     let molt5 = get_config("molt5");
-    let enable_gpr = as.logical(get_config("enable_gpr"));
     let registry = workflow::open_datapool(
         dir = get_config("localdb"), 
         enzyme_fuzzy = enzyme_fuzzy
@@ -93,8 +92,7 @@ const build_project = function(app, context) {
                 kcat_light_model = kcat_light_model,
                 catapro_models = catapro_models,
                 prot_t5 = prot_t5,
-                molt5 = molt5,
-                enable_gpr = enable_gpr);
+                molt5 = molt5);
         }
 
         message("finished run batch workflow for make virtual cell models!");
@@ -116,8 +114,7 @@ const build_project = function(app, context) {
             kcat_light_model = kcat_light_model,
             catapro_models = catapro_models,
             prot_t5 = prot_t5,
-            molt5 = molt5,
-            enable_gpr = enable_gpr
+            molt5 = molt5
         );
     }
 
