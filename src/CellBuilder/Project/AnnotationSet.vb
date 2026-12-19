@@ -1,4 +1,5 @@
-﻿Imports SMRUCC.genomics.Analysis.metaTraits.Traitar
+﻿Imports SMRUCC.genomics.Analysis.Metagenome.MetaFunction.VFDB
+Imports SMRUCC.genomics.Analysis.metaTraits.Traitar
 Imports SMRUCC.genomics.Analysis.SequenceTools.SequencePatterns
 Imports SMRUCC.genomics.Interops.NCBI.Extensions.LocalBLAST.Application.BBH
 Imports SMRUCC.genomics.Interops.NCBI.Extensions.Pipeline
@@ -36,6 +37,7 @@ Public Class AnnotationSet
     Public Property membrane_proteins As RankTerm()
 
     Public Property ko As RankTerm()
+    Public Property vf As VFAnnotation()
 
     Public Property traits As ReportJSON()
 
