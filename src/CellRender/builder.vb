@@ -103,8 +103,10 @@ Module ProjectBuilder
                           Optional catapro_models As String = Nothing,
                           Optional prot_t5 As String = Nothing,
                           Optional molt5 As String = Nothing,
+                          Optional enable_gpr As Boolean = False,
                           Optional env As Environment = Nothing) As VirtualCell
         Dim kinetics As KineticsPredictionOptions = Nothing
+        Dim gpr As New GPRAssociationOptions With {.Enabled = enable_gpr}
 
         If Not String.IsNullOrWhiteSpace(kcat_light_model) Then
             kinetics = New KineticsPredictionOptions With {
@@ -123,7 +125,7 @@ Module ProjectBuilder
             }
         End If
 
-        Dim compiler As New Compiler(proj, datapool, defaultName:=vcell_name, kinetics:=kinetics)
+        Dim compiler As New Compiler(proj, datapool, defaultName:=vcell_name, kinetics:=kinetics, gprOptions:=gpr)
         Dim args As CommandLine = CommandLine.Parse($"--build --name ""{vcell_name}""")
         Dim model As VirtualCell = compiler.Compile(args)
 

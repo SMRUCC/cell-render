@@ -49,7 +49,7 @@
 #' @export
 const compile_model = function(proj_file, save_model, registry, vcell_name = NULL,
                                kcat_light_model = NULL, catapro_models = NULL,
-                               prot_t5 = NULL, molt5 = NULL) {
+                               prot_t5 = NULL, molt5 = NULL, enable_gpr = FALSE) {
     let proj = project::load(proj_file);
     let vcell = proj |> build(
         datapool   = registry, 
@@ -57,7 +57,8 @@ const compile_model = function(proj_file, save_model, registry, vcell_name = NUL
         kcat_light_model = kcat_light_model,
         catapro_models = catapro_models,
         prot_t5 = prot_t5,
-        molt5 = molt5
+        molt5 = molt5,
+        enable_gpr = enable_gpr
     );
 
     # write the virtual cell model into a xml file

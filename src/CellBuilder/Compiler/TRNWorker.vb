@@ -6,6 +6,7 @@ Imports Microsoft.VisualBasic.Text.Xml.Models
 Imports SMRUCC.genomics.Analysis.SequenceTools.SequencePatterns
 Imports SMRUCC.genomics.ComponentModel.Annotation
 Imports SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage.v2
+Imports GPRLinkAssociator = SMRUCC.genomics.GCModeller.CompilerServices.GPRLink.MetabolicAssociator
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model.Cellular
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model.Cellular.Vector
@@ -189,6 +190,7 @@ Public Class TRNWorker
                                   Return a.First
                               End Function)
             Dim operons As New List(Of TranscriptUnit)
+            Dim coveredGenes As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
 
             For Each op As AnnotatedOperon In annoSet.operons.SafeQuery
                 Dim geneList = op.Genes _
@@ -205,19 +207,66 @@ Public Class TRNWorker
                         .note = op.Type.Description,
                         .genes = geneList.ToArray
                     })
+
+                    For Each member As gene In geneList
+                        Call coveredGenes.Add(member.locus_tag)
+                    Next
                 End If
             Next
 
             Call $"get {operons.Count} operons was annotated in genome replicon model(id={replicon_group.rid})!".info
 
-            Dim operon_genes As Index(Of String) = operons _
-                .Select(Function(op) op.genes) _
-                .IteratesALL _
-                .Select(Function(gene) gene.locus_tag) _
-                .Indexing
+            ' 数据库没有操纵子注释时，不再把每个基因都单独划为一个操纵子；
+            ' 使用 GPR 模块提供的物理位置分析推断潜在操纵子，未被任何分组覆盖的基因才回退为单基因转录单元。
+            Dim candidates As GeneTable() = compiler.proj.gene_table _
+                .Where(Function(t) t.replicon_accessionID = replicon_group.rid AndAlso geneSet.ContainsKey(t.locus_id)) _
+                .OrderBy(Function(t) t.left) _
+                .ToArray
+
+            If candidates.Length = 0 Then
+                candidates = geneSet.Values _
+                    .Select(Function(g) New GeneTable With {
+                        .locus_id = g.locus_tag,
+                        .left = g.left,
+                        .right = g.right,
+                        .strand = g.strand
+                    }) _
+                    .OrderBy(Function(t) t.left) _
+                    .ToArray
+            End If
+
+            Dim predicted = GPRLinkAssociator.IdentifyPotentialOperons(
+                candidates, compiler.gprOptions.Parameters.MaxOperonDistance)
+
+            For Each group In predicted
+                Dim members As gene() = group _
+                    .Select(Function(i) candidates(i).locus_id) _
+                    .Where(Function(id) geneSet.ContainsKey(id)) _
+                    .Select(Function(id) geneSet(id)) _
+                    .Distinct() _
+                    .ToArray
+
+                If members.Length < 2 Then Continue For
+
+                Dim firstId As String = members.First.locus_tag
+                Dim lastId As String = members.Last.locus_tag
+
+                Call operons.Add(New TranscriptUnit With {
+                    .id = $"TU-{firstId}-{lastId}",
+                    .name = $"potential operon: {firstId} - {lastId}",
+                    .note = "predicted from genomic proximity",
+                    .genes = members
+                })
+
+                For Each member As gene In members
+                    Call coveredGenes.Add(member.locus_tag)
+                Next
+            Next
+
+            Call $"predicted {predicted.Count} potential operons in genome replicon model(id={replicon_group.rid})!".info
 
             For Each gene As gene In geneSet.Values
-                If Not gene.locus_tag Like operon_genes Then
+                If Not coveredGenes.Contains(gene.locus_tag) Then
                     Call operons.Add(New TranscriptUnit(gene))
                 End If
             Next

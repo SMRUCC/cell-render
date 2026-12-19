@@ -16,9 +16,26 @@ Imports SMRUCC.genomics.GCModeller.ModellingEngine.Dynamics.Kinetics
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model
 Imports SMRUCC.genomics.Interops.NCBI.Extensions.Pipeline
 
+''' <summary>
+''' Optional configuration for the gene-protein-reaction association module.
+''' </summary>
+Public Class GPRAssociationOptions
+
+    ''' <summary>
+    ''' Whether the MetabolicAssociator evidence pipeline is applied during model compilation.
+    ''' </summary>
+    Public Property Enabled As Boolean = False
+    ''' <summary>
+    ''' Scoring parameters shared with the potential operon prediction.
+    ''' </summary>
+    Public Property Parameters As GPRParameters = New GPRParameters()
+
+End Class
+
 Public Class GPRWorker
 
     ReadOnly worker As MetabolicAssociator
+    ReadOnly gprOptions As GPRAssociationOptions
     ReadOnly proj As GenBankProject
     ReadOnly registry As IDataRegistry
     ReadOnly geneIndex As Dictionary(Of String, GeneTable)
@@ -33,14 +50,22 @@ Public Class GPRWorker
         End Get
     End Property
 
-    Sub New(proj As GenBankProject, registry As IDataRegistry, Optional kineticsOptions As KineticsPredictionOptions = Nothing)
-        Dim pathways As GPRLink.Pathway() = registry.GetPathways.Select(Function(m) New GPRLink.Pathway(m)).ToArray
-
-        Call "make GPR assignment linker!".info
-
+    Sub New(proj As GenBankProject, registry As IDataRegistry,
+            Optional kineticsOptions As KineticsPredictionOptions = Nothing,
+            Optional gprOptions As GPRAssociationOptions = Nothing)
         Me.proj = proj
         Me.registry = registry
-        Me.worker = New MetabolicAssociator(New GPRParameters, proj.gene_table, pathways)
+        Me.gprOptions = If(gprOptions, New GPRAssociationOptions())
+
+        If Me.gprOptions.Enabled Then
+            Dim pathways As GPRLink.Pathway() = registry.GetPathways.Select(Function(m) New GPRLink.Pathway(m)).ToArray
+
+            Call "make GPR assignment linker!".info
+
+            Me.worker = New MetabolicAssociator(Me.gprOptions.Parameters, proj.gene_table, pathways)
+        Else
+            Call "GPR association module is disabled; use EC based reaction links only".debug
+        End If
         Me.geneIndex = proj.gene_table _
             .GroupBy(Function(a) a.locus_id) _
             .ToDictionary(Function(a) a.Key,
@@ -270,13 +295,33 @@ Public Class GPRWorker
                                 transporter As Dictionary(Of String, RankTerm),
                                 membraneTransport As List(Of (ECNumberAnnotation, String, String())),
                                 network As Dictionary(Of String, WebJSON.Reaction),
-                                ec_numbers As Dictionary(Of String, List(Of String))) As v2.Enzyme
+                                ec_numbers As Dictionary(Of String, List(Of String)),
+                                Optional scores As Dictionary(Of String, GeneAssociation) = Nothing) As v2.Enzyme
 
         Dim ec_number As String = enzyme.EC
         Dim list = registry.GetAssociatedReactions(enzyme, simple:=False)
-        ' Dim GPR_set As Index(Of String) = If(scores.ContainsKey(enzyme.gene_id), scores(enzyme.gene_id).TopGPRLinks, New String() {})
 
-        If list.IsNullOrEmpty Then ' OrElse GPR_set.Count = 0 Then
+        If scores IsNot Nothing Then
+            Dim association As GeneAssociation = Nothing
+
+            If scores.TryGetValue(enzyme.gene_id, association) Then
+                Dim gpr_set As Index(Of String) = association.Reactions.Values _
+                    .Where(Function(r) Not r.Unmapped AndAlso Not String.IsNullOrEmpty(r.Id)) _
+                    .Select(Function(r) r.Id) _
+                    .ToArray
+
+                ' 只有在 GPR 算法确实给出关联结果时才收紧候选反应集合；
+                ' 没有关联结果的基因继续沿用 EC 直接匹配，避免因证据缺失而丢掉整个酶模型。
+                If gpr_set.Count > 0 Then
+                    list = list _
+                        .Where(Function(r) r.Key Like gpr_set OrElse
+                                           r.Value.db_xrefs.SafeQuery.Any(Function(id) id Like gpr_set)) _
+                        .ToDictionary(Function(r) r.Key, Function(r) r.Value)
+                End If
+            End If
+        End If
+
+        If list.IsNullOrEmpty Then
             Call missing_enzyme.Add(ec_number)
             Return Nothing
         Else
@@ -332,7 +377,18 @@ Public Class GPRWorker
     End Function
 
     Public Function CreateMetabolismNetwork(genes As Dictionary(Of String, gene)) As MetabolismStructure
-        ' Dim scores As Dictionary(Of String, GeneAssociation) = worker.AssociateGenesToReactions.ToDictionary(Function(gene) gene.GeneId)
+        Dim scores As Dictionary(Of String, GeneAssociation) = Nothing
+
+        If worker IsNot Nothing Then
+            scores = worker.AssociateGenesToReactions() _
+                .Where(Function(a) a IsNot Nothing AndAlso a.Reactions.Count > 0) _
+                .ToDictionary(Function(a) a.GeneId, Function(a) a)
+
+            Call $"GPR association module enabled: {scores.Count} genes linked to {scores.Values.Sum(Function(a) a.Reactions.Count)} reactions".info
+        Else
+            Call "GPR association module is disabled; use EC based reaction links only".debug
+        End If
+
         Dim annoSet As AnnotationSet = proj.annotations
         Dim enzymes As Dictionary(Of String, ECNumberAnnotation) = annoSet.ec_numbers
         Dim network As New Dictionary(Of String, WebJSON.Reaction)
@@ -359,7 +415,7 @@ Public Class GPRWorker
                                                                           Where e.Score > enzyme_cutoff, bar:=bar)
             Call bar.SetLabel(enzyme.ToString)
 
-            If (model = LinkEnzyme(enzyme, missing_enzyme, transporter, membraneTransport, network, ec_numbers)) IsNot Nothing Then
+            If (model = LinkEnzyme(enzyme, missing_enzyme, transporter, membraneTransport, network, ec_numbers, scores)) IsNot Nothing Then
                 Call enzymeModels.Add(model)
             End If
         Next
@@ -373,7 +429,7 @@ Public Class GPRWorker
                 For Each ec_number As String In gap_fill.Value
                     Dim enzyme As New ECNumberAnnotation With {.gene_id = gap_fill.Key, .EC = ec_number}
 
-                    If (model = LinkEnzyme(enzyme, missing_enzyme, transporter, membraneTransport, network, ec_numbers)) IsNot Nothing Then
+                    If (model = LinkEnzyme(enzyme, missing_enzyme, transporter, membraneTransport, network, ec_numbers, scores)) IsNot Nothing Then
                         Call enzymeModels.Add(model)
                     End If
                 Next

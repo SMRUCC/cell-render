@@ -18,14 +18,17 @@ Public Class Compiler : Inherits Compiler(Of VirtualCell)
 
     Public Property enzyme_cutoff As Double = 450
     Public Property kinetics As KineticsPredictionOptions
+    Public Property gprOptions As GPRAssociationOptions = New GPRAssociationOptions()
 
     Sub New(proj As GenBankProject, registry As IDataRegistry, Optional defaultName As String = Nothing,
-            Optional kinetics As KineticsPredictionOptions = Nothing)
+            Optional kinetics As KineticsPredictionOptions = Nothing,
+            Optional gprOptions As GPRAssociationOptions = Nothing)
         Dim annoSet As AnnotationSet = proj.annotations
 
         Me.defaultName = defaultName
         Me.registry = registry
         Me.kinetics = kinetics
+        Me.gprOptions = If(gprOptions, New GPRAssociationOptions())
         Me.motifSites = annoSet.tfbs_hits.Values _
             .IteratesALL _
             .Where(Function(a) a.pvalue < 0.05) _
@@ -95,7 +98,7 @@ Public Class Compiler : Inherits Compiler(Of VirtualCell)
                           Function(a)
                               Return a.First
                           End Function)
-        Dim gpr As New GPRWorker(proj, registry, kinetics) With {
+        Dim gpr As New GPRWorker(proj, registry, kinetics, gprOptions) With {
             .enzyme_cutoff = enzyme_cutoff
         }
 
