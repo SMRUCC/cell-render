@@ -1,0 +1,5 @@
+[cell-render biosafety assessment test]
+[PASS] step 1: biosafety_assess_strain generated N:/GMNDesigner/Acetoin/models_test-20261219_predict/release/AP007281/biosafety_report.md
+[PASS] step 2: biosafety_overview generated N:/GMNDesigner/Acetoin/models_test-20261219_predict/release/biosafety_overview.md
+[PASS] step 3: generated 6 per-strain biosafety reports
+[PASS] all checks passed

@@ -19,7 +19,10 @@ imports "metaTraits" from "annotationKit";
 const metaTraits = function(diamond, traitar = "/opt/metaTraits") {
     let pfam = read_m8(diamond) |> proteinKit::analysis_domains();
 
+    print("make metaTrait phenotype traits prediction.");
+
     if (is.character(traitar)) {
+        print("load metaTrait model from model repository");
         traitar <- metaTraits::load.trait_models(repo = traitar);
     }
     
