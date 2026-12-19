@@ -37,8 +37,12 @@ declare namespace CellRender {
    function clr_diamond(q: any, s: any): object;
    /**
      * @param vcell_name default value Is ``null``.
+     * @param kcat_light_model default value Is ``null``.
+     * @param catapro_models default value Is ``null``.
+     * @param prot_t5 default value Is ``null``.
+     * @param molt5 default value Is ``null``.
    */
-   function compile_model(proj_file: any, save_model: any, registry: any, vcell_name?: any): object;
+   function compile_model(proj_file: any, save_model: any, registry: any, vcell_name?: any, kcat_light_model?: any, catapro_models?: any, prot_t5?: any, molt5?: any): object;
    /**
    */
    function diamond_batch(diamond_blastp: any, diamond: any, temp_dir: any): object;
@@ -135,9 +139,16 @@ declare namespace CellRender {
      * @param batch_mode default value Is ``Call "c"("batch", "sequential")``.
      * @param n_threads default value Is ``32``.
      * @param pfam2go default value Is ``null``.
+     * @param kcat_light_model default value Is ``null``.
+     * @param catapro_models default value Is ``null``.
+     * @param prot_t5 default value Is ``null``.
+     * @param molt5 default value Is ``null``.
      * @param debug default value Is ``Call "c"()``.
    */
-   function modelling_cellgraph(src: any, outputdir?: any, name?: any, up_len?: any, localdb?: any, diamond?: any, domain?: any, builds?: any, enable_blastp_cache?: any, enzyme_fuzzy?: any, gems_library_mode?: any, batch_mode?: any, n_threads?: any, pfam2go?: any, debug?: any): object;
+   function modelling_cellgraph(src: any, outputdir?: any, name?: any, up_len?: any, localdb?: any, diamond?: any, domain?: any, builds?: any, enable_blastp_cache?: any, enzyme_fuzzy?: any, gems_library_mode?: any, batch_mode?: any, n_threads?: any, pfam2go?: any, kcat_light_model?: any, catapro_models?: any, prot_t5?: any, molt5?: any, debug?: any): object;
+   /**
+   */
+   function normalize_model_dir(path: any): object;
    /**
    */
    function pairwise_builder(proj_dir: any): object;

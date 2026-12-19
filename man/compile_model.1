@@ -1,10 +1,18 @@
 ﻿.TH COMPILE_MODEL 1 2026-12月 "internal" "Compile Project File into Virtual Cell Model XML"
 .SH NAME
 compile_model \- compile_model(proj.file, save.model, registry,
-    <i>vcell.name</i> = <span style='color: blue !important;'>NULL</span>)
+    <i>vcell.name</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>kcat.light.model</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>catapro.models</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>prot.t5</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>molt5</i> = <span style='color: blue !important;'>NULL</span>)
 .SH SYNOPSIS
 \fIcompile_model(proj.file, save.model, registry,
-    <i>vcell.name</i> = <span style='color: blue !important;'>NULL</span>)\fR
+    <i>vcell.name</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>kcat.light.model</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>catapro.models</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>prot.t5</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>molt5</i> = <span style='color: blue !important;'>NULL</span>)\fR
 .SH DESCRIPTION
 .PP
 Core processing function that loads a GenBank annotation project, constructs
@@ -25,6 +33,18 @@ network.
 .PP
 .PP
 \fBvcell.name\fB \fR\- NULL. 
+.PP
+.PP
+\fBkcat.light.model\fB \fR\- NULL. 
+.PP
+.PP
+\fBcatapro.models\fB \fR\- NULL. 
+.PP
+.PP
+\fBprot.t5\fB \fR\- NULL. 
+.PP
+.PP
+\fBmolt5\fB \fR\- NULL. 
 .PP
 .SH VALUE
 .PP

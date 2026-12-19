@@ -17,8 +17,18 @@ declare namespace project {
      * @param vcell_name -
      * 
      * + default value Is ``null``.
+     * @param kcat_light_model 
+     * + default value Is ``null``.
+     * @param catapro_models 
+     * + default value Is ``null``.
+     * @param prot_t5 
+     * + default value Is ``null``.
+     * @param molt5 
+     * + default value Is ``null``.
+     * @param env 
+     * + default value Is ``null``.
    */
-   function build(proj: object, datapool: object, vcell_name?: string): object;
+   function build(proj: object, datapool: object, vcell_name?: string, kcat_light_model?: string, catapro_models?: string, prot_t5?: string, molt5?: string, env?: object): object;
    /**
      * @param env default value Is ``null``.
    */
