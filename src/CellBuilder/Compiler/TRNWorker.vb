@@ -77,7 +77,8 @@ Public Class TRNWorker
                     .protein_id = protein_id,
                     .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm"),
                     .goTerms = gene.GO,
-                    .koTerm = gene.KO
+                    .koTerm = gene.KO,
+                    .vfid = gene.db_xrefs.TryGetValue("vfdb")
                 })
             Else
                 Select Case gene.type
@@ -98,7 +99,8 @@ Public Class TRNWorker
                             .protein_id = protein_id,
                             .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm"),
                             .goTerms = gene.GO,
-                            .koTerm = gene.KO
+                            .koTerm = gene.KO,
+                            .vfid = gene.db_xrefs.TryGetValue("vfdb")
                         })
                     Case "rRNA"
                         Dim rRNA = Strings.Trim(gene.commonName) _
