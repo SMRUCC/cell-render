@@ -1,0 +1,54 @@
+﻿.TH BIOSAFETY_ASSESS_STRAIN 1 2026-12月 "" "Assess the Biosafety of a Single Annotated Strain"
+.SH NAME
+biosafety_assess_strain \- biosafety_assess_strain(strain.dir,
+    <i>report.file</i> = <span style='color: blue !important;'>NULL</span>)
+.SH SYNOPSIS
+\fIbiosafety_assess_strain(strain.dir,
+    <i>report.file</i> = <span style='color: blue !important;'>NULL</span>)\fR
+.SH DESCRIPTION
+.PP
+Reads the \code{metaTraits.csv} phenotype annotation table and the
+\code{VFDB.csv} virulence factor annotation table from a strain result
+folder under the workflow \code{release} directory, evaluates the biosafety
+of the strain from its predicted \code{biosafety level} and virulence factor
+categories, and writes a Markdown assessment report into the same strain
+folder.
+.PP
+.SH OPTIONS
+.PP
+\fBstrain.dir\fB \fR\- . 
+.PP
+.PP
+\fBreport.file\fB \fR\- NULL. 
+.PP
+.SH VALUE
+.PP
+A \code{list} summarizing the assessment result, including the
+predicted biosafety level, confidence, probability of a higher biosafety
+level, virulence factor counts, risk level, screening decision and the
+generated report path. The Markdown report is also written to
+\code{report_file}.
+.PP
+.SH DETAILS
+.PP
+The assessment combines two sources of evidence:
+\itemize{
+\item \strong{Biosafety level}: the predicted \code{biosafety level} row
+in \code{metaTraits.csv}, together with its confidence and the
+probability mass of higher biosafety levels parsed from the model
+\code{votes} vector.
+\item \strong{Virulence factors}: the VFDB annotation categories in
+\code{VFDB.csv}. \code{Exotoxin}, \code{Effector delivery system},
+\code{Invasion} and \code{Immune modulation} are treated as high-risk
+virulence factor categories for food and drug functional strain
+screening.
+}
+.PP
+.SH SEE ALSO
+\code{\link{biosafety_overview}}
+.SH FILES
+.PP
+SMRUCC/R#.declare_function.biosafety_assess_strain at biosafety.R:line 39
+.PP
+.SH COPYRIGHT
+Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

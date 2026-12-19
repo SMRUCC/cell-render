@@ -27,6 +27,14 @@ declare namespace CellRender {
    */
    function batch_diamond(source_dir: any, result_dir: any, diamond?: any, n_threads?: any, data_dir?: any): object;
    /**
+     * @param report_file default value Is ``null``.
+   */
+   function biosafety_assess_strain(strain_dir: any, report_file?: any): object;
+   /**
+     * @param report_file default value Is ``null``.
+   */
+   function biosafety_overview(release_dir: any, report_file?: any): object;
+   /**
    */
    function build_project(app: any, context: any): object;
    /**

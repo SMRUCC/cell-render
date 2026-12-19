@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Assess the Biosafety of a Single Annotated Strain</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <table style="width: 100%;">
+            <tr>
+                <td>biosafety_assess_strain {CellRender}</td>
+                <td style="text-align: right;">R Documentation</td>
+            </tr>
+        </table>
+
+        <h2>Assess the Biosafety of a Single Annotated Strain</h2>
+
+        <h3>Description</h3>
+
+        <p>Reads the \code{metaTraits.csv} phenotype annotation table and the \code{VFDB.csv} virulence factor annotation table from a strain result folder under the workflow \code{release} directory, evaluates the biosafety of the strain from its predicted \code{biosafety level} and virulence factor categories, and writes a Markdown assessment report into the same strain folder.</p>
+
+        <h3>Usage</h3>
+
+        <div style="width: 100%; padding-left: 3%; color: black;">
+            <pre><code class='language-R' style="color: black; font-weight:normal;"><strong>biosafety_assess_strain</strong>(<i>strain.dir</i>,
+    <i>report.file</i> = <span style='color: blue !important;'>NULL</span>);</code></pre>
+        </div>
+
+        <h3>Arguments</h3>
+
+        <table>
+            
+<dt>strain.dir</dt>
+<dd><p><p>Character. Path to a single strain result folder inside the \code{release} directory. The folder must contain \code{metaTraits.csv} and \code{VFDB.csv}.</p></p></dd>
+
+
+<dt>report.file</dt>
+<dd><p><p>Character or \code{NULL}. Output Markdown report path. Defaults to \code{file.path(strain_dir, "biosafety_report.md")}.</p></p></dd>
+
+        </table>
+
+
+        <h3 style="display: block;">Details</h3>
+
+        <p>The assessment combines two sources of evidence: \itemize{ \item \strong{Biosafety level}: the predicted \code{biosafety level} row in \code{metaTraits.csv}, together with its confidence and the probability mass of higher biosafety levels parsed from the model \code{votes} vector. \item \strong{Virulence factors}: the VFDB annotation categories in \code{VFDB.csv}. \code{Exotoxin}, \code{Effector delivery system}, \code{Invasion} and \code{Immune modulation} are treated as high-risk virulence factor categories for food and drug functional strain screening. }</p>
+
+        <h3 style="display: block">Authors</h3>
+
+        xieguigang &lt;xie.guigang@gcmodeller.org>
+
+        <h3>Value</h3>
+
+        <p>A \code{list} summarizing the assessment result, including the predicted biosafety level, confidence, probability of a higher biosafety level, virulence factor counts, risk level, screening decision and the generated report path. The Markdown report is also written to \code{report_file}.</p>
+
+        <h3 style="display: none;">Examples</h3>
+
+        
+
+        <hr />
+        <div style="text-align: center;">[Package <em>CellRender</em> version 1.0.148 <a
+                href="../CellRender.html">Index</a>]
+        </div>
+    </div>
+</body>
+
+<script type="text/javascript" src="../../_assets/R_syntax.js"></script>
+<script type="text/javascript" src="../../_assets/highlights.js"></script>
+<script type="text/javascript">r_highlights("example_r");</script>
+
+</html>
