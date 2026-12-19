@@ -120,7 +120,12 @@ Public Module SetBlastResult
             .MakeVFAnnotation(vfdb) _
             .ToArray
 
-        Dim vfIndex = proj.annotations.vf.ToDictionary(Function(a) a.query_id)
+        Dim vfIndex As Dictionary(Of String, VFAnnotation) = proj.annotations.vf _
+            .GroupBy(Function(a) a.query_id) _
+            .ToDictionary(Function(a) a.Key,
+                          Function(a)
+                              Return a.First
+                          End Function)
 
         For Each gene As GeneTable In proj.gene_table
             If gene.db_xrefs Is Nothing Then
