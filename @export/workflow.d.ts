@@ -47,9 +47,10 @@ declare namespace workflow {
    */
    function save_proteins(proj: object, file: any, env?: object): any;
    /**
+     * @param vfdb default value Is ``null``.
      * @param env default value Is ``null``.
    */
-   function set_blastp_result(blastp_hits: any, proj: object, group: string, env?: object): any;
+   function set_blastp_result(blastp_hits: any, proj: object, group: string, vfdb?: any, env?: object): any;
    /**
     * assign the GO annotation terms into the genbank annotation project.
     * 
@@ -110,4 +111,7 @@ declare namespace workflow {
      * @param proj -
    */
    function tss_upstream(proj: object): object;
+   /**
+   */
+   function vf_table(proj: object): object;
 }
