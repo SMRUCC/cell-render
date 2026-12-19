@@ -63,20 +63,24 @@ const make_terms = function(app, context) {
             let proj_file = file.path(model_dir, "builder.gcproj");
             let model_id = basename(model_dir);
             let blastp_dir = file.path(diamond_workdir, model_id );
-            let traits = metaTraits(workfile(`make_genbank_proj://${model_id}/proteins.tsv`), 
-                traitar = traitar);
 
-            proj_file |> make_blastp_term(
-                traits = traits,
-                model_dir = blastp_dir
-            );
+            proj_file |> make_blastp_term(model_dir = blastp_dir);
 
-            let tax_name = project::load(proj_file) |> scientific_name();
-            let filename = normalizeFileName(tax_name, FALSE,maxchars = 64);
+            if (!file.exists(file.path( release_dir, model_id,"metaTraits.json" ))) {
+                let traits = metaTraits(
+                    workfile(`make_genbank_proj://${model_id}/proteins.tsv`), 
+                    traitar = traitar);
+                let proj = project::load(proj_file);
+                let tax_name = proj |> scientific_name();
+                let filename = normalizeFileName(tax_name, FALSE,maxchars = 64);
 
-            writeLines(jsonlite::toJSON(traits ), con = file.path( release_dir, model_id,"metaTraits.json" ));
-            write.csv(as.data.frame(traits ), file = file.path(release_dir, model_id, "metaTraits.csv"));
-            write.csv(as.data.frame(traits ), file = file.path(workdir_root, "metaTraits", `${filename }.csv`));
+                proj |> set_traits(traits);
+                proj |> project::save(file = proj_file);
+
+                writeLines(jsonlite::toJSON(traits ), con = file.path( release_dir, model_id,"metaTraits.json" ));
+                write.csv(as.data.frame(traits ), file = file.path(release_dir, model_id, "metaTraits.csv"));
+                write.csv(as.data.frame(traits ), file = file.path(workdir_root, "metaTraits", `${filename }.csv`));
+            }
 
             write.csv(gene_table(project::load(proj_file)), 
                 file = file.path(model_dir, "gene_table.csv"), 

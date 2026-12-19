@@ -111,8 +111,7 @@ const sequential_batch = function(src, outputdir = "./", args = list()) {
         let traits = metaTraits(file.path(model_dir, "proteins.tsv"));
 
         message("save blastp terms into model project!");
-        proj_file |> make_blastp_term(
-            traits = traits,
+        proj_file |> make_blastp_term(            
             model_dir = model_dir
         );
 
