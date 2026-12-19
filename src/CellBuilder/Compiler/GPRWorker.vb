@@ -442,7 +442,7 @@ Public Class GPRWorker
                 New Dictionary(Of String, WebJSON.Reaction)
             )
 
-            Call $"start next iteraction for expend metabolic network, pending {pending.Count} metabolites.".debug
+            ' Call $"start next iteraction for expend metabolic network, pending {pending.Count} metabolites.".debug
             Call cache.Add(mol_id, expansions.Values.ToArray)
 
             For Each r As WebJSON.Reaction In expansions.Values
