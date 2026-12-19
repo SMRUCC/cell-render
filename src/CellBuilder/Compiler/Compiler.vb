@@ -4,6 +4,7 @@ Imports Microsoft.VisualBasic.Linq
 Imports Microsoft.VisualBasic.MIME.application.json
 Imports Microsoft.VisualBasic.Text.Xml.Models
 Imports SMRUCC.genomics.Analysis.SequenceTools.SequencePatterns
+Imports SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage
 Imports SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage.v2
 Imports SMRUCC.genomics.GCModeller.CompilerServices
 Imports SMRUCC.genomics.GCModeller.CompilerServices.GPRLink
@@ -91,7 +92,7 @@ Public Class Compiler : Inherits Compiler(Of VirtualCell)
         Return 0
     End Function
 
-    Private Function CreateMetabolismNetwork(genome As Genome) As MetabolismStructure
+    Private Function CreateMetabolismNetwork(genome As v2.Genome) As MetabolismStructure
         Dim geneSet As Dictionary(Of String, gene) = genome.replicons _
             .Select(Function(r) r.GetGeneList) _
             .IteratesALL _
