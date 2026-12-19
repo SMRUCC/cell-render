@@ -2,8 +2,8 @@
 Imports Microsoft.VisualBasic.Linq
 Imports Microsoft.VisualBasic.Serialization.JSON
 Imports SMRUCC.genomics.ComponentModel.Annotation
-Imports SMRUCC.genomics.GCModeller.CompilerServices.GPRLink
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model
+Imports SMRUCC.genomics.MetabolicModel
 
 Public Class DataRepository : Implements IDataRegistry
 
@@ -13,7 +13,7 @@ Public Class DataRepository : Implements IDataRegistry
     ReadOnly cachedMolecules As Dictionary(Of String, WebJSON.Molecule)
     ReadOnly cachedExpansion As Dictionary(Of String, WebJSON.Reaction())
 
-    Dim cachedPathways As Pathway()
+    Dim cachedPathways As MetabolicPathway()
 #End Region
 
     Public ReadOnly Property HasOperonDataCache As Boolean
@@ -127,13 +127,13 @@ Public Class DataRepository : Implements IDataRegistry
         Return Me
     End Function
 
-    Public Function SetPathwayData(pathways As IEnumerable(Of Pathway)) As IDataRegistry
+    Public Function SetPathwayData(pathways As IEnumerable(Of MetabolicPathway)) As IDataRegistry
         Me.cachedPathways = pathways.ToArray
         Return Me
     End Function
 
     <MethodImpl(MethodImplOptions.AggressiveInlining)>
-    Public Function GetPathways() As IEnumerable(Of Pathway) Implements IDataRegistry.GetPathways
+    Public Function GetPathways() As IEnumerable(Of MetabolicPathway) Implements IDataRegistry.GetPathways
         Return cachedPathways
     End Function
 End Class

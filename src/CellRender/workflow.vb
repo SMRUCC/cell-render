@@ -16,6 +16,7 @@ Imports SMRUCC.genomics.ComponentModel.Annotation
 Imports SMRUCC.genomics.Data.GeneOntology.Annotation
 Imports SMRUCC.genomics.Data.GeneOntology.Annotation.xref2go
 Imports SMRUCC.genomics.GCModeller.CompilerServices
+Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model
 Imports SMRUCC.genomics.Interops.NCBI.Extensions
 Imports SMRUCC.genomics.Interops.NCBI.Extensions.Tasks.Models
 Imports SMRUCC.genomics.ProteinModel
@@ -297,8 +298,8 @@ Module workflow
                                       <RRawVectorArgument(GetType(Reaction))> reactions As Object,
                                       Optional env As Environment = Nothing) As Object
 
-        Dim pullMaps As pipeline = pipeline.TryCreatePipeline(Of Map)(maps, env)
-        Dim pullReactions As pipeline = pipeline.TryCreatePipeline(Of Reaction)(reactions, env)
+        Dim pullMaps As PipeIterator(Of Map) = pipeline.Stream(Of Map)(maps, env)
+        Dim pullReactions As PipeIterator(Of Reaction) = pipeline.Stream(Of Reaction)(reactions, env)
 
         If pullMaps.isError Then
             Return pullMaps.getError
@@ -313,12 +314,9 @@ Module workflow
         }
 
         Dim cleanMaps As IEnumerable(Of Map) = From map As Map
-                                               In pullMaps.populates(Of Map)(env)
+                                               In pullMaps
                                                Where Not map.EntryId Like filterMaps
 
-        Return repo.SetPathwayData(GPRLink.Pathway.FromKEGGPathways(
-            pathways:=cleanMaps,
-            reactions:=pullReactions.populates(Of Reaction)(env))
-        )
+        Return repo.SetPathwayData(GPRLink.Pathway.FromKEGGPathways(pathways:=cleanMaps, reactions:=pullReactions))
     End Function
 End Module

@@ -34,7 +34,7 @@ Public Class GPRWorker
     End Property
 
     Sub New(proj As GenBankProject, registry As IDataRegistry, Optional kineticsOptions As KineticsPredictionOptions = Nothing)
-        Dim pathways As GPRLink.Pathway() = registry.GetPathways.ToArray
+        Dim pathways As GPRLink.Pathway() = registry.GetPathways.Select(Function(m) New GPRLink.Pathway(m)).ToArray
 
         Call "make GPR assignment linker!".info
 
