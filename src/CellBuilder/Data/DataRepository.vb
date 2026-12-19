@@ -91,8 +91,8 @@ Public Class DataRepository : Implements IDataRegistry
     End Function
 
     <MethodImpl(MethodImplOptions.AggressiveInlining)>
-    Public Function GetMoleculeDataByID(id As UInteger) As WebJSON.Molecule Implements IDataRegistry.GetMoleculeDataByID
-        Return cachedMolecules.TryGetValue(id.ToString, [default]:=cachedMolecules.TryGetValue("BioCAD" & id.ToString.PadLeft(11, "0"c)))
+    Public Function GetMoleculeDataByID(id As String) As WebJSON.Molecule Implements IDataRegistry.GetMoleculeDataByID
+        Return cachedMolecules.TryGetValue(id, [default]:=cachedMolecules.TryGetValue("BioCAD" & id.ToString.PadLeft(11, "0"c)))
     End Function
 
     Public Function GetAssociatedReactions(enzyme As IEnzymeObject, Optional simple As Boolean = False) As Dictionary(Of String, WebJSON.Reaction) Implements IDataRegistry.GetAssociatedReactions
