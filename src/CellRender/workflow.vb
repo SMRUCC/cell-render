@@ -214,6 +214,15 @@ Module workflow
         End If
     End Function
 
+    <ExportAPI("vf_table")>
+    Public Function vf_table(proj As GenBankProject) As VFAnnotation()
+        If proj Is Nothing OrElse proj.annotations Is Nothing Then
+            Return Nothing
+        Else
+            Return proj.annotations.vf.ToArray
+        End If
+    End Function
+
     <ExportAPI("set_blastp_result")>
     Public Function set_blastp_result(<RRawVectorArgument> blastp_hits As Object, proj As GenBankProject, group As String,
                                       <RRawVectorArgument(GetType(VFDBInfo))>

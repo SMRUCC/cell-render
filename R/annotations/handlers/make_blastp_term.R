@@ -57,13 +57,14 @@ const make_blastp_term = function(proj_file, traits, model_dir) {
     let ko_list = read_m8(file.path(model_dir, "ko.m8"));
     let vf_list = read_m8(file.path(model_dir, "vf.m8"));
     let proj = project::load(proj_file);
+    let vfdb = load.csv(file.path(@datadir, "VFs.csv"), type = "vfdb");
 
     let write_proj_session = function(blastp_result, key) {
         # write the blastp annotation terms result
         # into the current project session
         blastp_result
         |> diamond_hitgroups 
-        |> set_blastp_result(proj, key)
+        |> set_blastp_result(proj, key, vfdb = vfdb)
         ;
     }
 
