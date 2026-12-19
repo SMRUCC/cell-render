@@ -104,4 +104,9 @@ Public Module SetBlastResult
             End If
         Next
     End Sub
+
+    <Extension>
+    Public Sub SetVFHits(proj As GenBankProject, protein_hits As HitCollection())
+
+    End Sub
 End Module

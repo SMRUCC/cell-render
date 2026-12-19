@@ -229,6 +229,7 @@ Module workflow
             Case "subcellular_location" : Call proj.SetSubcellularLocation(protein_hits)
             Case "transcript_factor" : Call proj.SetTranscriptFactors(protein_hits)
             Case "ko" : Call proj.SetKEGG(protein_hits)
+            Case "vf" : Call proj.SetVFHits(protein_hits)
 
             Case Else
                 Return RInternal.debug.stop($"unknown annotation group of '{group}'", env)

@@ -21,6 +21,7 @@ Public Class AnnotationSet
     Public Property transporter As HitCollection()
     Public Property tf_hits As HitCollection()
     Public Property ko_hits As HitCollection()
+    Public Property vf_hits As HitCollection()
 #End Region
 
     Public Property operons As AnnotatedOperon()

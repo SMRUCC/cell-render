@@ -22,6 +22,7 @@ const diamond_batch = function(diamond_blastp, diamond, temp_dir) {
         let cc_out = file.path(model_dir, "subcellular.m8");
         let tf_out = file.path(model_dir, "transcript_factor.m8");
         let ko_out = file.path(model_dir, "ko.m8");
+        let vf_out = file.path(model_dir, "vf.m8");
 
         if (file.size(protein_pfam) < check_size) {
             # no cache data
@@ -38,7 +39,8 @@ const diamond_batch = function(diamond_blastp, diamond, temp_dir) {
             let check_cache =  (file.size(ec_out) > check_size) 
                             && (file.size(cc_out) > check_size) 
                             && (file.size(tf_out) > check_size) 
-                            && (file.size(ko_out) > check_size)
+                            && (file.size(ko_out) > check_size) 
+                            && (file.size(vf_out) > check_size)
             ;
 
             if (check_cache) {
@@ -51,6 +53,7 @@ const diamond_batch = function(diamond_blastp, diamond, temp_dir) {
         diamond_blastp("subcellular", proteins, output = cc_out);
         diamond_blastp("transcript_factor",proteins, output = tf_out);
         diamond_blastp("ko",proteins, output = ko_out);
+        diamond_blastp("vf", proteins, output = vf_out);
 
         message(`[${model_id}] diamond blastp search job done!`);
     }

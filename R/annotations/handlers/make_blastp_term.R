@@ -55,6 +55,7 @@ const make_blastp_term = function(proj_file, traits, model_dir) {
     let subcellular = read_m8(file.path(model_dir, "subcellular.m8"));
     let tf_list = read_m8(file.path(model_dir, "transcript_factor.m8"));
     let ko_list = read_m8(file.path(model_dir, "ko.m8"));
+    let vf_list = read_m8(file.path(model_dir, "vf.m8"));
     let proj = project::load(proj_file);
 
     let write_proj_session = function(blastp_result, key) {
@@ -75,12 +76,18 @@ const make_blastp_term = function(proj_file, traits, model_dir) {
     # tf list term hits for build the gene expression transcription regulation network
     write_proj_session(tf_list, "transcript_factor");
     write_proj_session(ko_list, "ko");
+    write_proj_session(vf_list, "vf");
 
     let enzymes = enzyme_table(proj);
     let enzyme_file = file.path(dirname(proj_file), "enzymes.csv");
+    let vf_file = file.path(dirname(proj_file), "VFDB.csv");
+
+    vf_list = vf_table(proj);
 
     # export enzyme annotation table file
     write.csv(enzymes, file = enzyme_file, silent = TRUE);
+    write.csv(vf_list, file = vf_file, silent = TRUE);
+
     # save project file
     project::save(proj, file = proj_file);
 }
