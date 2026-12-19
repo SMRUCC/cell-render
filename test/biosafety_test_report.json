@@ -1,11 +1,12 @@
 ﻿{
   "captures": {
-    "&strain_result": "{\"strain_id\":[\"AP007281\"],\"bsl_label\":[\"level 1\"],\"bsl_confidence\":[\"0.8100999704098218\"],\"p_ge2\":0.1544242190689198,\"bsl_risk\":\"\\u4F4E\\u98CE\\u9669\\uFF08BSL-1\\uFF09\",\"enzyme_genes\":[\"940\"],\"vf_raw_total\":[\"724\"],\"vf_raw_genes\":[260],\"overlap_genes\":[212],\"overlap_vf_rows\":[622],\"vf_total\":[\"102\"],\"vf_genes\":[48],\"vf_unique\":[88],\"high_risk_hits\":[19],\"high_risk_text\":[\"Exotoxin (7)\\u3001Effector delivery system (5)\\u3001Invasion (1)\\u3001Immune modulation (6)\"],\"risk_level\":\"\\u9700\\u5173\\u6CE8\\uFF08\\u6F5C\\u...",
+    "&strain_result": "{\"strain_id\":[\"AP007281\"],\"scientific_name\":[\"Limosilactobacillus reuteri subsp. reuteri JCM 1112\"],\"bsl_label\":[\"level 1\"],\"bsl_confidence\":[\"0.8100999704098218\"],\"p_ge2\":0.1544242190689198,\"bsl_risk\":\"\\u4F4E\\u98CE\\u9669\\uFF08BSL-1\\uFF09\",\"enzyme_genes\":[\"940\"],\"vf_raw_total\":[\"724\"],\"vf_raw_genes\":[260],\"overlap_genes\":[212],\"overlap_vf_rows\":[622],\"vf_total\":[\"102\"],\"vf_genes\":[48],\"vf_unique\":[88],\"high_risk_hits\":[19],\"high_risk_text\":[\"Exotoxin (7)\\u3001Effector delivery system (5)\\u3001Invasion (1)\\u...",
     "strain.id": "\"AP007281\"",
+    "strain.scientific_name": "\"Limosilactobacillus reuteri subsp. reuteri JCM 1112\"",
     "strain.bsl": "\"level 1\"",
     "strain.decision": "\"\\u9700\\u590D\\u6838\"",
     "strain.high_risk_hits": "19",
-    "strain.report.lines": "84",
+    "strain.report.lines": "85",
     "&overview_result": "{\"release_dir\":[\"N:/GMNDesigner/Acetoin/models_test-20261219_predict/release\"],\"report_file\":\"N:/GMNDesigner/Acetoin/models_test-20261219_predict/release/biosafety_overview.md\",\"strains\":[6],\"passed\":[\"0\"],\"reviewed\":[6],\"failed\":[\"0\"],\"unknown\":[\"0\"],\"skipped\":[]}",
     "overview.strains": "6",
     "overview.reviewed": "6",
@@ -17,7 +18,7 @@
   "failureCount": 0,
   "records": [
     {
-      "time": "2026-12-20T04:42:09.703",
+      "time": "2026-12-20T04:47:08.270",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
@@ -30,7 +31,20 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:09.704",
+      "time": "2026-12-20T04:47:08.271",
+      "kind": "Mark",
+      "level": "infom",
+      "expression": null,
+      "message": "strain.scientific_name = \"Limosilactobacillus reuteri subsp. reuteri JCM 1112\"",
+      "sourceFile": "G:\\GCModeller\\src\\R-sharp\\studio\\Rsharp_kit\\devkit\\debugAudit.vb",
+      "line": 405,
+      "member": "mark",
+      "threadId": 4,
+      "elapsedMs": 0,
+      "succeeded": true
+    },
+    {
+      "time": "2026-12-20T04:47:08.271",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
@@ -43,7 +57,7 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:09.704",
+      "time": "2026-12-20T04:47:08.271",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
@@ -56,7 +70,7 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:09.704",
+      "time": "2026-12-20T04:47:08.271",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
@@ -69,11 +83,11 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:09.722",
+      "time": "2026-12-20T04:47:08.292",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
-      "message": "strain.report.lines = 84",
+      "message": "strain.report.lines = 85",
       "sourceFile": "G:\\GCModeller\\src\\R-sharp\\studio\\Rsharp_kit\\devkit\\debugAudit.vb",
       "line": 405,
       "member": "mark",
@@ -82,7 +96,7 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:13.101",
+      "time": "2026-12-20T04:47:20.263",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
@@ -95,7 +109,7 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:13.101",
+      "time": "2026-12-20T04:47:20.264",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
@@ -108,7 +122,7 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:13.101",
+      "time": "2026-12-20T04:47:20.264",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
@@ -121,7 +135,7 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:13.116",
+      "time": "2026-12-20T04:47:20.282",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
@@ -134,7 +148,7 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:13.314",
+      "time": "2026-12-20T04:47:20.508",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
@@ -147,7 +161,7 @@
       "succeeded": true
     },
     {
-      "time": "2026-12-20T04:42:13.314",
+      "time": "2026-12-20T04:47:20.508",
       "kind": "Mark",
       "level": "infom",
       "expression": null,
