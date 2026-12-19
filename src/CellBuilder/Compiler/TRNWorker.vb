@@ -152,7 +152,11 @@ Public Class TRNWorker
                 .amino_acid = residues,
                 .nucleotide_base = bases,
                 .protein_id = If(residues Is Nothing, Nothing, {residues.name}),
-                .goTerms = gene.GO
+                .goTerms = gene.GO,
+                .koTerm = gene.KO,
+                .characterization = gene.function,
+                .name = gene.geneName,
+                .synonyms = {gene.locus_id}
             }
 
             Yield (gene.replicon_accessionID, model)
