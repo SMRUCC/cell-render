@@ -47,11 +47,17 @@
 #'
 #' @keywords internal
 #' @export
-const compile_model = function(proj_file, save_model, registry, vcell_name = NULL) {
+const compile_model = function(proj_file, save_model, registry, vcell_name = NULL,
+                               kcat_light_model = NULL, catapro_models = NULL,
+                               prot_t5 = NULL, molt5 = NULL) {
     let proj = project::load(proj_file);
     let vcell = proj |> build(
         datapool   = registry, 
-        vcell_name = vcell_name
+        vcell_name = vcell_name,
+        kcat_light_model = kcat_light_model,
+        catapro_models = catapro_models,
+        prot_t5 = prot_t5,
+        molt5 = molt5
     );
 
     # write the virtual cell model into a xml file

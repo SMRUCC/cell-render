@@ -1,4 +1,5 @@
-﻿Imports Microsoft.VisualBasic.ApplicationServices.Terminal.ProgressBar.Tqdm
+﻿Imports System.Threading
+Imports Microsoft.VisualBasic.ApplicationServices.Terminal.ProgressBar.Tqdm
 Imports Microsoft.VisualBasic.ComponentModel.Collection
 Imports Microsoft.VisualBasic.Language
 Imports Microsoft.VisualBasic.Linq
@@ -11,6 +12,7 @@ Imports SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage
 Imports SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage.v2
 Imports SMRUCC.genomics.GCModeller.CompilerServices
 Imports SMRUCC.genomics.GCModeller.CompilerServices.GPRLink
+Imports SMRUCC.genomics.GCModeller.ModellingEngine.Dynamics.Kinetics
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model
 Imports SMRUCC.genomics.Interops.NCBI.Extensions.Pipeline
 
@@ -20,10 +22,18 @@ Public Class GPRWorker
     ReadOnly proj As GenBankProject
     ReadOnly registry As IDataRegistry
     ReadOnly geneIndex As Dictionary(Of String, GeneTable)
+    ReadOnly kinetics As EnzymeKineticsPredictor
+    Dim predictedCatalysis As Integer = 0
+    Dim unpredictedCatalysis As Integer = 0
 
     Public Property enzyme_cutoff As Double = 450
+    Public ReadOnly Property PredictedCatalysisCount As Integer
+        Get
+            Return predictedCatalysis
+        End Get
+    End Property
 
-    Sub New(proj As GenBankProject, registry As IDataRegistry)
+    Sub New(proj As GenBankProject, registry As IDataRegistry, Optional kineticsOptions As KineticsPredictionOptions = Nothing)
         Dim pathways As GPRLink.Pathway() = registry.GetPathways.ToArray
 
         Me.proj = proj
@@ -35,9 +45,14 @@ Public Class GPRWorker
                           Function(a)
                               Return a.First
                           End Function)
+
+        If kineticsOptions IsNot Nothing AndAlso kineticsOptions.Enabled Then
+            Me.kinetics = New EnzymeKineticsPredictor(kineticsOptions)
+        End If
     End Sub
 
-    Private Iterator Function BuildLaws(reaction As WebJSON.Reaction, enzyme As ECNumberAnnotation, modelProteinId As String) As IEnumerable(Of Catalysis)
+    Private Iterator Function BuildLaws(reaction As WebJSON.Reaction, enzyme As ECNumberAnnotation,
+                                        modelProteinId As String, sequence As String) As IEnumerable(Of Catalysis)
         For Each law As WebJSON.LawData In reaction.law.SafeQuery
             Dim pars As String() = law.params.Keys.ToArray
             Dim args As KineticsParameter() = law.params _
@@ -46,18 +61,165 @@ Public Class GPRWorker
                         End Function) _
                 .ToArray
 
+            Dim characters As String = law.character
+            Dim source As String = "biocad_registry"
+            Dim kmMissing As Boolean = False
+            Dim kcatMissing As Boolean = False
+
+            If lawNeedsPrediction(law.params, kmMissing, kcatMissing) Then
+                Dim prediction As KineticsPredictionResult = Nothing
+
+                If kinetics IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(sequence) Then
+                    Dim smiles As String = resolveSubstrateSmiles(reaction, law)
+                    If Not String.IsNullOrWhiteSpace(smiles) Then
+                        prediction = kinetics.Predict(sequence, smiles)
+                    End If
+                End If
+
+                If prediction IsNot Nothing AndAlso applyPrediction(args, prediction, kcatMissing, kmMissing) Then
+                    characters = (New EnzymeCharacteristics()).ToBase64String()
+                    source = kinetics.SourceName
+                    Call Interlocked.Increment(predictedCatalysis)
+                ElseIf kinetics IsNot Nothing Then
+                    Call Interlocked.Increment(unpredictedCatalysis)
+                End If
+            End If
+
             Yield New Catalysis With {
                 .reaction = reaction.guid,
-                .characters = law.character,
+                .characters = characters,
                 .formula = New FunctionElement With {
                     .lambda = law.lambda,
                     .name = enzyme.EC,
                     .parameters = pars
                 },
                 .parameter = args,
-                .source = "biocad_registry"
+                .source = source
             }
         Next
+    End Function
+
+    Private Shared Function tryGetKineticValue(params As Dictionary(Of String, String), name As String, ByRef value As Double) As Boolean
+        value = 0
+        If params Is Nothing OrElse Not params.ContainsKey(name) Then Return False
+        Dim text As String = params(name)
+        If String.IsNullOrWhiteSpace(text) Then Return False
+        If Not Double.TryParse(text.Trim(), Globalization.NumberStyles.Float, Globalization.CultureInfo.InvariantCulture, value) Then Return False
+        Return Not Double.IsNaN(value) AndAlso Not Double.IsInfinity(value)
+    End Function
+
+    Private Shared Function lawNeedsPrediction(params As Dictionary(Of String, String), ByRef kmMissing As Boolean, ByRef kcatMissing As Boolean) As Boolean
+        kmMissing = False
+        kcatMissing = False
+        If params Is Nothing OrElse params.Count = 0 Then Return False
+
+        Dim kmValue As Double = 0, vmaxValue As Double = 0, kcatValue As Double = 0
+        Dim hasKm As Boolean = params.ContainsKey("Km")
+        Dim hasVmax As Boolean = params.ContainsKey("Vmax")
+        Dim hasKcat As Boolean = params.ContainsKey("kcat")
+        Dim kmValid As Boolean = tryGetKineticValue(params, "Km", kmValue)
+        Dim vmaxValid As Boolean = tryGetKineticValue(params, "Vmax", vmaxValue)
+        Dim kcatValid As Boolean = tryGetKineticValue(params, "kcat", kcatValue)
+
+        ' the local BioCAD cache uses Km=1 and Vmax=100 as placeholders for unknown catalytic parameters
+        If hasKm AndAlso hasVmax AndAlso kmValid AndAlso vmaxValid AndAlso
+           Not hasKcat AndAlso Math.Abs(kmValue - 1.0) < 0.000001 AndAlso Math.Abs(vmaxValue - 100.0) < 0.000001 Then
+            kmMissing = True
+            kcatMissing = True
+            Return True
+        End If
+
+        If hasKm AndAlso (Not kmValid OrElse kmValue <= 0) Then kmMissing = True
+        If hasVmax AndAlso (Not vmaxValid OrElse vmaxValue <= 0) Then kcatMissing = True
+        If hasKcat AndAlso (Not kcatValid OrElse kcatValue <= 0) Then kcatMissing = True
+        Return kmMissing OrElse kcatMissing
+    End Function
+
+    Private Shared Function applyPrediction(args As KineticsParameter(), prediction As KineticsPredictionResult,
+                                           kcatMissing As Boolean, kmMissing As Boolean) As Boolean
+        Dim updated As Boolean = False
+        For Each p As KineticsParameter In args.SafeQuery
+            Select Case If(p.name, "").Trim().ToLowerInvariant()
+                Case "km"
+                    If kmMissing Then
+                        p.value = prediction.Km
+                        updated = True
+                    End If
+                Case "vmax", "kcat"
+                    If kcatMissing Then
+                        p.value = prediction.Kcat
+                        updated = True
+                    End If
+                Case "kcat_km", "kcatkm", "kcat_over_km", "kcat/km"
+                    If kcatMissing OrElse kmMissing Then
+                        p.value = prediction.Kcat / prediction.Km
+                        updated = True
+                    End If
+            End Select
+        Next
+        Return updated
+    End Function
+
+    Private Function resolveProteinSequence(gene_id As String) As String
+        If proj.proteins.IsNullOrEmpty OrElse String.IsNullOrWhiteSpace(gene_id) Then Return Nothing
+
+        Dim sequence As String = Nothing
+        If proj.proteins.TryGetValue(gene_id, sequence) AndAlso Not String.IsNullOrWhiteSpace(sequence) Then
+            Return sequence
+        End If
+
+        Dim gene As GeneTable = Nothing
+        If geneIndex IsNot Nothing AndAlso geneIndex.TryGetValue(gene_id, gene) AndAlso gene IsNot Nothing Then
+            Dim keys As New List(Of String)
+            If Not String.IsNullOrWhiteSpace(gene.locus_id) Then
+                Call keys.Add(gene.locus_id)
+                Call keys.Add(gene.locus_id & "_translate")
+            End If
+            If Not String.IsNullOrWhiteSpace(gene.ProteinId) Then
+                Call keys.Add(gene.ProteinId)
+                Call keys.Add(gene.ProteinId & "_translate")
+            End If
+            For Each key As String In keys
+                If proj.proteins.TryGetValue(key, sequence) AndAlso Not String.IsNullOrWhiteSpace(sequence) Then
+                    Return sequence
+                End If
+            Next
+        End If
+
+        Return Nothing
+    End Function
+
+    Private Function resolveSubstrateSmiles(reaction As WebJSON.Reaction, law As WebJSON.LawData) As String
+        Dim candidates As New List(Of String)
+
+        If law.metabolite_id IsNot Nothing Then
+            Call candidates.AddRange(law.metabolite_id.Where(Function(id) Not String.IsNullOrWhiteSpace(id)))
+        End If
+        If law.params IsNot Nothing Then
+            For Each value As String In law.params.Values
+                If Not String.IsNullOrWhiteSpace(value) AndAlso value.IndexOf("BioCAD", StringComparison.OrdinalIgnoreCase) >= 0 Then
+                    Call candidates.Add(value)
+                End If
+            Next
+        End If
+        If reaction IsNot Nothing AndAlso reaction.left IsNot Nothing Then
+            For Each substrate As WebJSON.Substrate In reaction.left
+                If substrate.molecule_id > 0 Then Call candidates.Add(substrate.molecule_id.ToString())
+            Next
+        End If
+
+        For Each raw As String In candidates
+            Dim id As UInteger = 0
+            Dim digits As String = New String(raw.Where(Function(c) Char.IsDigit(c)).ToArray())
+            If UInteger.TryParse(digits, id) Then
+                Dim molecule As WebJSON.Molecule = registry.GetMoleculeDataByID(id)
+                If molecule IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(molecule.smiles) Then
+                    Return molecule.smiles.Trim()
+                End If
+            End If
+        Next
+
+        Return Nothing
     End Function
 
     Private Function FormatCompoundId(id As UInteger) As String
@@ -131,13 +293,14 @@ Public Class GPRWorker
         Dim gene As GeneTable = geneIndex(enzyme.gene_id)
         Dim translate_id As String = If(gene.ProteinId, gene.locus_id & "_translate")
         Dim modelProteinId As String = "Protein[" & translate_id & "]"
+        Dim sequence As String = resolveProteinSequence(enzyme.gene_id)
         Dim model As New Enzyme With {
             .ECNumber = enzyme.EC,
             .proteinID = modelProteinId,
             .catalysis = list.Values _
                  .Select(Function(reaction)
-                             ' just use its EC number for build kinetics law, the detailed kinetic parameters will be filled by the enzyme modeler
-                             Return BuildLaws(reaction, enzyme, modelProteinId)
+                             ' use its EC number for build kinetics law; missing database parameters are predicted by kcatlight/catapro
+                             Return BuildLaws(reaction, enzyme, modelProteinId, sequence)
                          End Function) _
                  .IteratesALL _
                  .GroupBy(Function(a) a.GetJson.MD5) _
@@ -217,6 +380,10 @@ Public Class GPRWorker
 
         If missing_enzyme.Any Then
             Call $"missing {missing_enzyme.Distinct.Count} metabolic network inside registry which is associated with enzymes: {missing_enzyme.Distinct.JoinBy(", ")}!".warning
+        End If
+
+        If kinetics IsNot Nothing Then
+            Call $"enzyme kinetics prediction ({kinetics.SourceName}): {predictedCatalysis} catalysis parameters predicted, {unpredictedCatalysis} unresolved".info
         End If
 
         Call $"load {network.Count} enzymatic reactions!".debug

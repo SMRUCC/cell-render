@@ -49,6 +49,10 @@
 const build_project = function(app, context) {
     let batch_process = as.logical(get_config("batch_process"));
     let enzyme_fuzzy = as.logical(get_config("enzyme_fuzzy"));
+    let kcat_light_model = get_config("kcat_light_model");
+    let catapro_models = get_config("catapro_models");
+    let prot_t5 = get_config("prot_t5");
+    let molt5 = get_config("molt5");
     let registry = workflow::open_datapool(
         dir = get_config("localdb"), 
         enzyme_fuzzy = enzyme_fuzzy
@@ -84,7 +88,11 @@ const build_project = function(app, context) {
             }
 
             proj_file |> compile_model(
-                save_model = save_xml, registry = registry);
+                save_model = save_xml, registry = registry,
+                kcat_light_model = kcat_light_model,
+                catapro_models = catapro_models,
+                prot_t5 = prot_t5,
+                molt5 = molt5);
         }
 
         message("finished run batch workflow for make virtual cell models!");
@@ -102,7 +110,11 @@ const build_project = function(app, context) {
             save_model = get_config("model_file"), 
             registry = registry, 
             # set vcell name only workspace in single genbank project mode
-            vcell_name = get_config("vcell_name")   
+            vcell_name = get_config("vcell_name"),
+            kcat_light_model = kcat_light_model,
+            catapro_models = catapro_models,
+            prot_t5 = prot_t5,
+            molt5 = molt5
         );
     }
 

@@ -88,6 +88,10 @@ const modelling_cellgraph = function(src, outputdir = NULL,
                                      batch_mode = c("batch","sequential"),
                                      n_threads = 32, 
                                      pfam2go = NULL,
+                                     kcat_light_model = NULL,
+                                     catapro_models = NULL,
+                                     prot_t5 = NULL,
+                                     molt5 = NULL,
                                      debug = c()) {
 
     let batch_process as boolean = dir.exists(src); 
@@ -114,7 +118,11 @@ const modelling_cellgraph = function(src, outputdir = NULL,
         enzyme_fuzzy = enzyme_fuzzy,
         batch_mode = batch_mode,
         workdir_root = workdir_root,
-        pfam2go = pfam2go
+        pfam2go = pfam2go,
+        kcat_light_model = normalize_model_dir(kcat_light_model),
+        catapro_models = normalize_model_dir(catapro_models),
+        prot_t5 = normalize_model_dir(prot_t5),
+        molt5 = normalize_model_dir(molt5)
     );
 
     WorkflowRender::init_context(workdir_root );
@@ -131,6 +139,14 @@ const modelling_cellgraph = function(src, outputdir = NULL,
     }
 
     invisible(NULL);
+}
+
+const normalize_model_dir = function(path) {
+    if (is.null(path)) {
+        return(NULL);
+    }
+
+    return(normalizePath(path));
 }
 
 const resolve_seq_data = function(localdb) {

@@ -97,8 +97,33 @@ Module ProjectBuilder
     ''' <param name="vcell_name"></param>
     ''' <returns></returns>
     <ExportAPI("build")>
-    Public Function build(proj As GenBankProject, datapool As DataRepository, Optional vcell_name As String = Nothing) As VirtualCell
-        Dim compiler As New Compiler(proj, datapool, defaultName:=vcell_name)
+    Public Function build(proj As GenBankProject, datapool As DataRepository,
+                          Optional vcell_name As String = Nothing,
+                          Optional kcat_light_model As String = Nothing,
+                          Optional catapro_models As String = Nothing,
+                          Optional prot_t5 As String = Nothing,
+                          Optional molt5 As String = Nothing,
+                          Optional env As Environment = Nothing) As VirtualCell
+        Dim kinetics As KineticsPredictionOptions = Nothing
+
+        If Not String.IsNullOrWhiteSpace(kcat_light_model) Then
+            kinetics = New KineticsPredictionOptions With {
+                .Backend = "kcatlight",
+                .ModelDir = kcat_light_model.Trim()
+            }
+        ElseIf Not String.IsNullOrWhiteSpace(catapro_models) Then
+            If String.IsNullOrWhiteSpace(prot_t5) OrElse String.IsNullOrWhiteSpace(molt5) Then
+                Throw New ArgumentException("CataPro kinetic parameter prediction requires both prot_t5 and molt5 encoder directories")
+            End If
+            kinetics = New KineticsPredictionOptions With {
+                .Backend = "catapro",
+                .ModelDir = catapro_models.Trim(),
+                .ProtT5 = prot_t5.Trim(),
+                .MolT5 = molt5.Trim()
+            }
+        End If
+
+        Dim compiler As New Compiler(proj, datapool, defaultName:=vcell_name, kinetics:=kinetics)
         Dim args As CommandLine = CommandLine.Parse($"--build --name ""{vcell_name}""")
         Dim model As VirtualCell = compiler.Compile(args)
 

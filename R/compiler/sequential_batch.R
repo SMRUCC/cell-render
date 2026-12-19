@@ -12,6 +12,10 @@ const sequential_batch = function(src, outputdir = "./", args = list()) {
     let gems_library_mode = as.logical(get_config("gems_library_mode"));
     let gemlib_dir = get_config("gem_libout");
     let enzyme_fuzzy = as.logical(get_config("enzyme_fuzzy"));
+    let kcat_light_model = get_config("kcat_light_model");
+    let catapro_models = get_config("catapro_models");
+    let prot_t5 = get_config("prot_t5");
+    let molt5 = get_config("molt5");
     let registry = workflow::open_datapool(
         dir = get_config("localdb"), 
         enzyme_fuzzy = enzyme_fuzzy
@@ -109,7 +113,11 @@ const sequential_batch = function(src, outputdir = "./", args = list()) {
         message(`run build virtualcell model of '${basename(model_dir)}'!`);
 
         proj_file |> compile_model(
-            save_model = save_xml, registry = registry);
+            save_model = save_xml, registry = registry,
+            kcat_light_model = kcat_light_model,
+            catapro_models = catapro_models,
+            prot_t5 = prot_t5,
+            molt5 = molt5);
 
         message("~ single model job done!");
     }
