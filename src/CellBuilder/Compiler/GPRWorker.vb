@@ -99,8 +99,7 @@ Public Class GPRWorker
                 },
                 .parameter = args,
                 .source = source,
-                .confidence = "low",
-                .gpr_score = 0
+                .gpr = GPRScore.low
             }
         Next
     End Function
@@ -296,7 +295,7 @@ Public Class GPRWorker
 
         If scores IsNot Nothing AndAlso scores.TryGetValue(enzyme.gene_id, association) AndAlso association IsNot Nothing Then
             highConfidence = association.Reactions.Values _
-                .Where(Function(r) Not r.Unmapped AndAlso r.ConfidenceLevel = "high") _
+                .Where(Function(r) Not r.Unmapped) _
                 .GroupBy(Function(r) r.Id, StringComparer.OrdinalIgnoreCase) _
                 .ToDictionary(Function(g) g.Key,
                               Function(g) g.First,
@@ -320,20 +319,20 @@ Public Class GPRWorker
         If highConfidence IsNot Nothing AndAlso highConfidence.Count > 0 Then
             For Each item As Catalysis In model.catalysis
                 Dim reaction As WebJSON.Reaction = Nothing
-                If Not list.TryGetValue(item.reaction, reaction) Then Continue For
-
                 Dim matched As ScoredReaction = Nothing
 
+                If Not list.TryGetValue(item.reaction, reaction) Then
+                    Continue For
+                End If
+
                 If highConfidence.TryGetValue(reaction.guid, matched) Then
-                    item.confidence = matched.ConfidenceLevel
-                    item.gpr_score = matched.Score
+                    item.gpr = New GPRScore With {.confidence = matched.ConfidenceLevel, .score = matched.Score}
                     Continue For
                 End If
 
                 For Each xref As String In reaction.db_xrefs.SafeQuery
                     If highConfidence.TryGetValue(xref, matched) Then
-                        item.confidence = matched.ConfidenceLevel
-                        item.gpr_score = matched.Score
+                        item.gpr = New GPRScore With {.confidence = matched.ConfidenceLevel, .score = matched.Score}
                         Exit For
                     End If
                 Next
@@ -344,7 +343,7 @@ Public Class GPRWorker
             Call membraneTransport.Add((enzyme, transporter(gene.locus_id).term, list.Keys.ToArray))
         End If
 
-        Call network.AddRange(From r
+        Call network.AddRange(From r As KeyValuePair(Of String, WebJSON.Reaction)
                               In list
                               Where r.Value.left _
                                   .JoinIterates(r.Value.right) _
@@ -417,7 +416,7 @@ Public Class GPRWorker
 
         Dim highConfidenceCatalysis As Integer = enzymeModels _
             .SelectMany(Function(e) If(e.catalysis, New Catalysis() {})) _
-            .Count(Function(c) String.Equals(c.confidence, "high", StringComparison.OrdinalIgnoreCase))
+            .Count(Function(c) String.Equals(c.gpr.confidence, "high", StringComparison.OrdinalIgnoreCase))
 
         Call $"GPR association: {highConfidenceCatalysis} catalysis records promoted to high confidence!".info
 
