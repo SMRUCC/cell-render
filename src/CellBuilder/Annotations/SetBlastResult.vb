@@ -119,5 +119,17 @@ Public Module SetBlastResult
             .IteratesALL _
             .MakeVFAnnotation(vfdb) _
             .ToArray
+
+        Dim vfIndex = proj.annotations.vf.ToDictionary(Function(a) a.query_id)
+
+        For Each gene As GeneTable In proj.gene_table
+            If gene.db_xrefs Is Nothing Then
+                gene.db_xrefs = New Dictionary(Of String, String)
+            End If
+
+            If vfIndex.ContainsKey(gene.locus_id) Then
+                gene.db_xrefs("vfdb") = vfIndex(gene.locus_id).vf_id
+            End If
+        Next
     End Sub
 End Module
