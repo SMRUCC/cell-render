@@ -40,7 +40,7 @@ Public Class GPRWorker
 
         Me.proj = proj
         Me.registry = registry
-        Me.worker = New MetabolicAssociator(New GPRParameters, proj.gene_table, pathways)
+        ' Me.worker = New MetabolicAssociator(New GPRParameters, proj.gene_table, pathways)
         Me.geneIndex = proj.gene_table _
             .GroupBy(Function(a) a.locus_id) _
             .ToDictionary(Function(a) a.Key,
