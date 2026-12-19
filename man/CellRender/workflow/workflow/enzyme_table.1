@@ -1,16 +1,21 @@
 .\" man page create by R# package system.
 .TH WORKFLOW 1 2000-1月 "enzyme_table" "enzyme_table"
 .SH NAME
-enzyme_table \- get enzyme annotation result table from the project model
+enzyme_table \- Gets the enzyme annotation records from a GenBank project.
 .SH SYNOPSIS
 \fIenzyme_table(\fBproj\fR as <generic> GenBankProject);\fR
 .SH DESCRIPTION
 .PP
-get enzyme annotation result table from the project model
+Gets the enzyme annotation records from a GenBank project.
 .PP
 .SH OPTIONS
 .PP
-\fBproj\fB \fR\- -. 
+\fBproj\fB \fR\- The GenBank annotation project object.. 
+.PP
+.SH VALUE
+.PP
+An array of [ECNumberAnnotation](cref:T:CellBuilder.ECNumberAnnotation) records, or `Nothing` when
+ the project or its annotation set is empty.
 .PP
 .SH SEE ALSO
 workflow

@@ -1,16 +1,21 @@
 .\" man page create by R# package system.
 .TH WORKFLOW 1 2000-1月 "tss_upstream" "tss_upstream"
 .SH NAME
-tss_upstream \- extract of the tss upstream location site sequence data
+tss_upstream \- Extracts the transcription start site (TSS) upstream region sequences.
 .SH SYNOPSIS
 \fItss_upstream(\fBproj\fR as <generic> GenBankProject);\fR
 .SH DESCRIPTION
 .PP
-extract of the tss upstream location site sequence data
+Extracts the transcription start site (TSS) upstream region sequences.
 .PP
 .SH OPTIONS
 .PP
-\fBproj\fB \fR\- -. 
+\fBproj\fB \fR\- The GenBank annotation project object.. 
+.PP
+.SH VALUE
+.PP
+An array of [FastaSeq](cref:T:SMRUCC.genomics.SequenceModel.FASTA.FastaSeq) objects representing the TSS upstream
+ region sequences for all genes in the project.
 .PP
 .SH SEE ALSO
 workflow

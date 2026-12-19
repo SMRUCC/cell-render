@@ -116,9 +116,9 @@ declare namespace CellRender {
    */
    function make_TRN(app: any, context: any): object;
    /**
-     * @param localdb default value Is ``/opt/metaTraits``.
+     * @param traitar default value Is ``/opt/metaTraits``.
    */
-   function metaTraits(diamond: any, localdb?: any): object;
+   function metaTraits(diamond: any, traitar?: any): object;
    /**
    */
    function model_accession_id(replicons: any): object;

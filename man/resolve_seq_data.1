@@ -1,15 +1,29 @@
-﻿.TH RESOLVE_SEQ_DATA 1 2026-12月 "" "resolve_seq_data"
+﻿.TH RESOLVE_SEQ_DATA 1 2026-12月 "internal" "Resolve the Reference Sequence Database Directory"
 .SH NAME
 resolve_seq_data \- resolve_seq_data(localdb)
 .SH SYNOPSIS
 \fIresolve_seq_data(localdb)\fR
+.SH DESCRIPTION
+.PP
+Checks whether the candidate directory contains the required reference
+FASTA files (\code{KO.fasta}, \code{Pfam-A.fas}, \code{TF.fasta},
+\code{ec_numbers.fasta}, and \code{subcellular.fasta}). If any file is
+missing, the function falls back to the default \code{/opt/data/} path.
+.PP
 .SH OPTIONS
 .PP
-\fBlocaldb\fB \fR\- . 
+\fBlocaldb\fB \fR\- . Character path to the candidate reference data directory,
+or \code{NULL} to use the package data directory.
 .PP
+.SH VALUE
+.PP
+Character path to the resolved reference sequence data directory.
+.PP
+.SH SEE ALSO
+\code{\link{modelling_cellgraph}}
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.resolve_seq_data at main.R:line 152
+SMRUCC/R#.declare_function.resolve_seq_data at main.R:line 174
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

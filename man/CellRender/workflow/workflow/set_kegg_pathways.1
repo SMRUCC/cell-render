@@ -1,12 +1,39 @@
 .\" man page create by R# package system.
 .TH WORKFLOW 1 2000-1月 "set_kegg_pathways" "set_kegg_pathways"
 .SH NAME
-set_kegg_pathways \- 
+set_kegg_pathways \- Attaches processed KEGG pathway and reaction data to the reference data repository.
 .SH SYNOPSIS
 \fIset_kegg_pathways(\fBrepo\fR as <generic> DataRepository, 
 \fBmaps\fR as any, 
 \fBreactions\fR as any, 
 [\fB<Environment>\fR]);\fR
+.SH DESCRIPTION
+.PP
+Attaches processed KEGG pathway and reaction data to the reference data repository.
+.PP
+.SH OPTIONS
+.PP
+\fBrepo\fB \fR\- The target reference data repository.. 
+.PP
+.PP
+\fBmaps\fB \fR\- A collection or stream of KEGG pathway map objects.. 
+.PP
+.PP
+\fBreactions\fB \fR\- A collection or stream of KEGG reaction objects.. 
+.PP
+.PP
+\fBenv\fB \fR\- The R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+The repository with pathway data attached, or an R# error message when the
+ input stream is invalid.
+.PP
+.SH DETAILS
+.PP
+Generic pathway maps (map01100, map01110, and map01120) are filtered out before
+ the KEGG pathway data is converted into GPR association reference pathways.
+.PP
 .SH SEE ALSO
 workflow
 .SH FILES

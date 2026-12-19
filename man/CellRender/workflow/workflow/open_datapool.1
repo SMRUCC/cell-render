@@ -1,10 +1,29 @@
 .\" man page create by R# package system.
 .TH WORKFLOW 1 2000-1月 "open_datapool" "open_datapool"
 .SH NAME
-open_datapool \- 
+open_datapool \- Opens a local reference data repository used to build virtual cell models.
 .SH SYNOPSIS
 \fIopen_datapool(\fBdir\fR as string, 
 \fBenzyme_fuzzy\fR as boolean = FALSE);\fR
+.SH DESCRIPTION
+.PP
+Opens a local reference data repository used to build virtual cell models.
+.PP
+.SH OPTIONS
+.PP
+\fBdir\fB \fR\- 
+ The directory containing the cached metabolic network and compound data.
+. 
+.PP
+.PP
+\fBenzyme_fuzzy\fB \fR\- 
+ Enables fuzzy EC number matching in reaction lookups when `True`.
+. 
+.PP
+.SH VALUE
+.PP
+A configured [DataRepository](cref:T:CellBuilder.DataRepository) instance.
+.PP
 .SH SEE ALSO
 workflow
 .SH FILES

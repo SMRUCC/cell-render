@@ -1,7 +1,7 @@
 .\" man page create by R# package system.
 .TH PROJECT 1 2000-1月 "build" "build"
 .SH NAME
-build \- build the genbank project as a virtual cell model
+build \- Compiles a GenBank annotation project into a virtual cell model.
 .SH SYNOPSIS
 \fIbuild(\fBproj\fR as <generic> GenBankProject, 
 \fBdatapool\fR as <generic> DataRepository, 
@@ -14,17 +14,56 @@ build \- build the genbank project as a virtual cell model
 [\fB<Environment>\fR]);\fR
 .SH DESCRIPTION
 .PP
-build the genbank project as a virtual cell model
+Compiles a GenBank annotation project into a virtual cell model.
 .PP
 .SH OPTIONS
 .PP
-\fBproj\fB \fR\- -. 
+\fBproj\fB \fR\- The GenBank annotation project object to compile.. 
 .PP
 .PP
-\fBdatapool\fB \fR\- -. 
+\fBdatapool\fB \fR\- 
+ The reference data repository providing cached metabolic network and pathway data.
+. 
 .PP
 .PP
-\fBvcell_name\fB \fR\- -. 
+\fBvcell_name\fB \fR\- 
+ An optional name for the generated virtual cell model.
+. 
+.PP
+.PP
+\fBkcat_light_model\fB \fR\- 
+ Optional LightKcat model directory for predicting missing kinetic parameters.
+. 
+.PP
+.PP
+\fBcatapro_models\fB \fR\- 
+ Optional CataPro model directory for predicting missing kinetic parameters.
+ Requires **prot_t5** and **molt5**.
+. 
+.PP
+.PP
+\fBprot_t5\fB \fR\- Optional ProtT5 encoder directory used by the CataPro backend.. 
+.PP
+.PP
+\fBmolt5\fB \fR\- Optional MolT5 encoder directory used by the CataPro backend.. 
+.PP
+.PP
+\fBgpr\fB \fR\- 
+ Optional GPR association scoring parameters. A default [GPRParameters](cref:T:SMRUCC.genomics.GCModeller.CompilerServices.GPRLink.GPRParameters)
+ instance is used when omitted.
+. 
+.PP
+.PP
+\fBenv\fB \fR\- The R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+The compiled [VirtualCell](cref:T:SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage.v2.VirtualCell) model.
+.PP
+.SH DETAILS
+.PP
+Kinetic parameter prediction is enabled only when a prediction model is supplied.
+ When both model types are provided, LightKcat takes precedence over CataPro.
 .PP
 .SH SEE ALSO
 project

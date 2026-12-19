@@ -1,10 +1,26 @@
 .\" man page create by R# package system.
 .TH PROJECT 1 2000-1月 "load" "load"
 .SH NAME
-load \- 
+load \- Loads a GenBank annotation project from a compressed project file or stream.
 .SH SYNOPSIS
 \fIload(\fBfile\fR as any, 
 [\fB<Environment>\fR]);\fR
+.SH DESCRIPTION
+.PP
+Loads a GenBank annotation project from a compressed project file or stream.
+.PP
+.SH OPTIONS
+.PP
+\fBfile\fB \fR\- A file path or readable stream containing the zipped project data.. 
+.PP
+.PP
+\fBenv\fB \fR\- The R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+The loaded [GenBankProject](cref:T:CellBuilder.GenBankProject) instance, or an R# error message when
+ the input stream cannot be opened.
+.PP
 .SH SEE ALSO
 project
 .SH FILES

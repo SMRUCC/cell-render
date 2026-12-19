@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>metaTraits</title>
+    <title>Predict Phenotypic Traits from Pfam Domain Hits</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
@@ -18,23 +18,30 @@
             </tr>
         </table>
 
-        <h2>metaTraits</h2>
+        <h2>Predict Phenotypic Traits from Pfam Domain Hits</h2>
 
         <h3>Description</h3>
 
-        
+        <p>Reads DIAMOND BLASTP results, extracts Pfam protein domains, loads trait models from a Traitar repository, and predicts phenotypic trait scores.</p>
 
         <h3>Usage</h3>
 
         <div style="width: 100%; padding-left: 3%; color: black;">
             <pre><code class='language-R' style="color: black; font-weight:normal;"><strong>metaTraits</strong>(<i>diamond</i>,
-    <i>localdb</i> = <span style='color: brown;'><strong>'/opt/metaTraits'</strong></span>);</code></pre>
+    <i>traitar</i> = <span style='color: brown;'><strong>'/opt/metaTraits'</strong></span>);</code></pre>
         </div>
 
         <h3>Arguments</h3>
 
         <table>
             
+<dt>diamond</dt>
+<dd><p><p>Character. Path to the DIAMOND BLASTP m8 result file.</p></p></dd>
+
+
+<dt>traitar</dt>
+<dd><p><p>Character or loaded trait model object. Path to the Traitar model repository, or an already loaded model collection. Defaults to \code{"/opt/metaTraits"}.</p></p></dd>
+
         </table>
 
 
@@ -48,7 +55,7 @@
 
         <h3>Value</h3>
 
-        This function has no value returns.
+        <p>A phenotype traits prediction result returned by \code{metaTraits::phenotype_result}.</p>
 
         <h3 style="display: none;">Examples</h3>
 

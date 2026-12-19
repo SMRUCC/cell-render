@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>scan_tfbs_batch</title>
+    <title>Run Batch TFBS Motif Scanning for All Models</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
@@ -18,11 +18,11 @@
             </tr>
         </table>
 
-        <h2>scan_tfbs_batch</h2>
+        <h2>Run Batch TFBS Motif Scanning for All Models</h2>
 
         <h3>Description</h3>
 
-        
+        <p>Scans the TSS upstream sequences of every model in the batch workflow for transcription factor binding site motifs using the supplied motif database. Results are written as \code{tfbs_motifs.csv} inside the \code{tfbs_motif_scanning} workflow workspace, and models with existing output files are skipped.</p>
 
         <h3>Usage</h3>
 
@@ -36,6 +36,17 @@
 
         <table>
             
+<dt>motifs.db</dt>
+<dd><p><p>Character. Directory containing the reference motif models.</p></p></dd>
+
+
+<dt>n.threads</dt>
+<dd><p><p>Integer. Number of threads used for motif scanning. Defaults to 8.</p></p></dd>
+
+
+<dt>motif.pvalcut</dt>
+<dd><p><p>Numeric. P-value cutoff for motif site matches. Defaults to \code{1e-6}.</p></p></dd>
+
         </table>
 
 
@@ -49,7 +60,7 @@
 
         <h3>Value</h3>
 
-        This function has no value returns.
+        <p>\code{invisible(NULL)}. Called for its side effects of writing per-model \code{tfbs_motifs.csv} files.</p>
 
         <h3 style="display: none;">Examples</h3>
 

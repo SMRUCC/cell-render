@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>build the genbank project as a virtual cell model</title>
+    <title>Compiles a GenBank annotation project into a virtual cell model.</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
@@ -18,7 +18,7 @@
             </tr>
         </table>
 
-        <h2>build the genbank project as a virtual cell model</h2>
+        <h2>Compiles a GenBank annotation project into a virtual cell model.</h2>
 
         <h3>Description</h3>
 
@@ -41,22 +41,46 @@
         <table>
             
 <dt>proj</dt>
-<dd><p>[as <a href="/vignettes/clr/CellBuilder/GenBankProject.html">GenBankProject</a>]</p></dd>
+<dd><p>The GenBank annotation project object to compile. [as <a href="/vignettes/clr/CellBuilder/GenBankProject.html">GenBankProject</a>]</p></dd>
 
 
 <dt>datapool</dt>
-<dd><p>[as <a href="/vignettes/clr/CellBuilder/DataRepository.html">DataRepository</a>]</p></dd>
+<dd><p>The reference data repository providing cached metabolic network and pathway data. [as <a href="/vignettes/clr/CellBuilder/DataRepository.html">DataRepository</a>]</p></dd>
 
 
 <dt>vcell.name</dt>
-<dd><p>[as string]</p></dd>
+<dd><p>An optional name for the generated virtual cell model. [as string]</p></dd>
+
+
+<dt>kcat.light.model</dt>
+<dd><p>Optional LightKcat model directory for predicting missing kinetic parameters. [as string]</p></dd>
+
+
+<dt>catapro.models</dt>
+<dd><p>Optional CataPro model directory for predicting missing kinetic parameters. Requires <strong>prot_t5</strong> and <strong>molt5</strong>. [as string]</p></dd>
+
+
+<dt>prot.t5</dt>
+<dd><p>Optional ProtT5 encoder directory used by the CataPro backend. [as string]</p></dd>
+
+
+<dt>molt5</dt>
+<dd><p>Optional MolT5 encoder directory used by the CataPro backend. [as string]</p></dd>
+
+
+<dt>gpr</dt>
+<dd><p>Optional GPR association scoring parameters. A default <a href="cref:T:SMRUCC.genomics.GCModeller.CompilerServices.GPRLink.GPRParameters">GPRParameters</a> instance is used when omitted. [as <a href="/vignettes/clr/SMRUCC/genomics/GCModeller/CompilerServices/GPRLink/GPRParameters.html">GPRParameters</a>]</p></dd>
+
+
+<dt>env</dt>
+<dd><p>The R# runtime environment object. [as <a href="/vignettes/clr/SMRUCC/Rsharp/Runtime/Environment.html">Environment</a>]</p></dd>
 
         </table>
 
 
-        <h3 style="display: none;">Details</h3>
+        <h3 style="display: block;">Details</h3>
 
-        
+        <p>Kinetic parameter prediction is enabled only when a prediction model is supplied. When both model types are provided, LightKcat takes precedence over CataPro.</p>
 
         <h3 style="display: block">Authors</h3>
 
@@ -64,7 +88,7 @@
 
         <h3>Value</h3>
 
-        this function returns data object of type <a href="/vignettes/clr/SMRUCC/genomics/GCModeller/Assembly/GCMarkupLanguage/v2/VirtualCell.html">VirtualCell</a>.<h4>clr value class</h4><ul><li><a href="/vignettes/clr/SMRUCC/genomics/GCModeller/Assembly/GCMarkupLanguage/v2/VirtualCell.html">VirtualCell</a></li></ul>
+        <p>The compiled <a href="cref:T:SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage.v2.VirtualCell">VirtualCell</a> model.</p><h4>clr value class</h4><ul><li><a href="/vignettes/clr/SMRUCC/genomics/GCModeller/Assembly/GCMarkupLanguage/v2/VirtualCell.html">VirtualCell</a></li></ul>
 
         <h3 style="display: none;">Examples</h3>
 

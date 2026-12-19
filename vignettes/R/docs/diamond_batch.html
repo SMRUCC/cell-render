@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>diamond_batch</title>
+    <title>Run Batch DIAMOND BLASTP Searches for All Models</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
@@ -18,11 +18,11 @@
             </tr>
         </table>
 
-        <h2>diamond_batch</h2>
+        <h2>Run Batch DIAMOND BLASTP Searches for All Models</h2>
 
         <h3>Description</h3>
 
-        
+        <p>Iterates over every model directory in the batch workflow, runs Pfam domain analysis and DIAMOND BLASTP searches against the EC number, subcellular localization, transcription factor, KO, and virulence factor reference databases, and writes the resulting m8 files into per-model directories under \code{temp_dir}.</p>
 
         <h3>Usage</h3>
 
@@ -34,12 +34,23 @@
 
         <table>
             
+<dt>diamond.blastp</dt>
+<dd><p><p>A function returned by \code{\link{diamond_interop}} that runs a DIAMOND BLASTP search for a named database.</p></p></dd>
+
+
+<dt>diamond</dt>
+<dd><p><p>Character. Path to the DIAMOND executable.</p></p></dd>
+
+
+<dt>temp.dir</dt>
+<dd><p><p>Character. Root working directory where per-model DIAMOND result directories are created.</p></p></dd>
+
         </table>
 
 
-        <h3 style="display: none;">Details</h3>
+        <h3 style="display: block;">Details</h3>
 
-        
+        <p>When \code{enable_blastp_cache} is \code{TRUE}, existing result files larger than 4 KB are reused and the corresponding searches are skipped.</p>
 
         <h3 style="display: block">Authors</h3>
 
@@ -47,7 +58,7 @@
 
         <h3>Value</h3>
 
-        This function has no value returns.
+        <p>\code{invisible(NULL)}. Called for its side effects of writing the \code{.m8} alignment result files and optionally cached \code{Pfam.csv}.</p>
 
         <h3 style="display: none;">Examples</h3>
 

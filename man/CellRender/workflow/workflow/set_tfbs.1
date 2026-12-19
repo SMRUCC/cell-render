@@ -1,24 +1,30 @@
 .\" man page create by R# package system.
 .TH WORKFLOW 1 2000-1月 "set_tfbs" "set_tfbs"
 .SH NAME
-set_tfbs \- set TFBS site scan match data
+set_tfbs \- Stores transcription factor binding site (TFBS) motif scan matches in the project.
 .SH SYNOPSIS
 \fIset_tfbs(\fBproj\fR as <generic> GenBankProject, 
 \fBtfbs\fR as any, 
 [\fB<Environment>\fR]);\fR
 .SH DESCRIPTION
 .PP
-set TFBS site scan match data
+Stores transcription factor binding site (TFBS) motif scan matches in the project.
 .PP
 .SH OPTIONS
 .PP
-\fBproj\fB \fR\- -. 
+\fBproj\fB \fR\- The GenBank annotation project object to update.. 
 .PP
 .PP
-\fBtfbs\fB \fR\- -. 
+\fBtfbs\fB \fR\- 
+ A collection or stream of [MotifMatch](cref:T:SMRUCC.genomics.Analysis.SequenceTools.SequencePatterns.MotifMatch) records grouped by motif title.
+. 
 .PP
 .PP
-\fBenv\fB \fR\- -. 
+\fBenv\fB \fR\- The R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+The updated project object, or an R# error message when the input stream is invalid.
 .PP
 .SH SEE ALSO
 workflow

@@ -1,13 +1,47 @@
 .\" man page create by R# package system.
 .TH WORKFLOW 1 2000-1月 "set_blastp_result" "set_blastp_result"
 .SH NAME
-set_blastp_result \- 
+set_blastp_result \- Assigns parsed BLASTP hit collections to an annotation group in the project.
 .SH SYNOPSIS
 \fIset_blastp_result(\fBblastp_hits\fR as any, 
 \fBproj\fR as <generic> GenBankProject, 
 \fBgroup\fR as string, 
 \fBvfdb\fR as any = \fB<NULL>\fR, 
 [\fB<Environment>\fR]);\fR
+.SH DESCRIPTION
+.PP
+Assigns parsed BLASTP hit collections to an annotation group in the project.
+.PP
+.SH OPTIONS
+.PP
+\fBblastp_hits\fB \fR\- 
+ A collection or stream of parsed [HitCollection](cref:T:SMRUCC.genomics.Interops.NCBI.Extensions.Tasks.Models.HitCollection) objects produced
+ by DIAMOND BLASTP and grouped by query gene.
+. 
+.PP
+.PP
+\fBproj\fB \fR\- The GenBank annotation project object to update.. 
+.PP
+.PP
+\fBgroup\fB \fR\- 
+ The target annotation group. Supported values are `ec_number`,
+ `subcellular_location`, `transcript_factor`, `ko`, and `vf`.
+. 
+.PP
+.PP
+\fBvfdb\fB \fR\- 
+ Optional virulence factor database records used when **group**
+ is `vf`.
+. 
+.PP
+.PP
+\fBenv\fB \fR\- The R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+`Nothing` on success, or an R# error message when the input stream is
+ invalid or **group** is unsupported.
+.PP
 .SH SEE ALSO
 workflow
 .SH FILES

@@ -1,9 +1,22 @@
 .\" man page create by R# package system.
 .TH WORKFLOW 1 2000-1月 "vf_table" "vf_table"
 .SH NAME
-vf_table \- 
+vf_table \- Gets the virulence factor (VF) annotation records from a GenBank project.
 .SH SYNOPSIS
 \fIvf_table(\fBproj\fR as <generic> GenBankProject);\fR
+.SH DESCRIPTION
+.PP
+Gets the virulence factor (VF) annotation records from a GenBank project.
+.PP
+.SH OPTIONS
+.PP
+\fBproj\fB \fR\- The GenBank annotation project object.. 
+.PP
+.SH VALUE
+.PP
+An array of [VFAnnotation](cref:T:SMRUCC.genomics.Analysis.Metagenome.MetaFunction.VFDB.VFAnnotation) records, or `Nothing` when the
+ project or its annotation set is empty.
+.PP
 .SH SEE ALSO
 workflow
 .SH FILES

@@ -1,17 +1,34 @@
 .\" man page create by R# package system.
 .TH PROJECT 1 2000-1月 "new" "new"
 .SH NAME
-new \- 
+new \- Creates a new GenBank annotation project from GenBank assembly files or objects.
 .SH SYNOPSIS
 \fInew(\fBreplicons\fR as any, 
 \fBstrict\fR as boolean = TRUE, 
 [\fB<Environment>\fR]);\fR
+.SH DESCRIPTION
+.PP
+Creates a new GenBank annotation project from GenBank assembly files or objects.
+.PP
 .SH OPTIONS
 .PP
-\fBreplicons\fB \fR\- a vector of the ncbi genbank object of the genome replicons. 
+\fBreplicons\fB \fR\- 
+ A collection or stream of NCBI GenBank assembly files or parsed replicon objects.
+. 
 .PP
 .PP
-\fBenv\fB \fR\- -. 
+\fBstrict\fB \fR\- 
+ When `True`, invalid input entries cause an error; when `False`,
+ parsing proceeds in a permissive mode. Defaults to `True`.
+. 
+.PP
+.PP
+\fBenv\fB \fR\- The R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+A new [GenBankProject](cref:T:CellBuilder.GenBankProject) instance, or an R# error message when the
+ input stream cannot be parsed.
 .PP
 .SH SEE ALSO
 project

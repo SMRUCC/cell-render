@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>resolve_seq_data</title>
+    <title>Resolve the Reference Sequence Database Directory</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
@@ -18,11 +18,11 @@
             </tr>
         </table>
 
-        <h2>resolve_seq_data</h2>
+        <h2>Resolve the Reference Sequence Database Directory</h2>
 
         <h3>Description</h3>
 
-        
+        <p>Checks whether the candidate directory contains the required reference FASTA files (\code{KO.fasta}, \code{Pfam-A.fas}, \code{TF.fasta}, \code{ec_numbers.fasta}, and \code{subcellular.fasta}). If any file is missing, the function falls back to the default \code{/opt/data/} path.</p>
 
         <h3>Usage</h3>
 
@@ -34,6 +34,9 @@
 
         <table>
             
+<dt>localdb</dt>
+<dd><p><p>Character path to the candidate reference data directory, or \code{NULL} to use the package data directory.</p></p></dd>
+
         </table>
 
 
@@ -47,7 +50,7 @@
 
         <h3>Value</h3>
 
-        This function has no value returns.
+        <p>Character path to the resolved reference sequence data directory.</p>
 
         <h3 style="display: none;">Examples</h3>
 

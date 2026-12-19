@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>clr_diamond</title>
+    <title>Run DIAMOND BLASTP Search via the GCModeller Managed Method</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
@@ -18,11 +18,11 @@
             </tr>
         </table>
 
-        <h2>clr_diamond</h2>
+        <h2>Run DIAMOND BLASTP Search via the GCModeller Managed Method</h2>
 
         <h3>Description</h3>
 
-        
+        <p>Runs a DIAMOND BLASTP search using the managed \pkg{seqtoolkit} binding in fast mode. The function creates a DIAMOND search context and aligns the query sequences against the subject sequences.</p>
 
         <h3>Usage</h3>
 
@@ -34,6 +34,13 @@
 
         <table>
             
+<dt>q</dt>
+<dd><p><p>Query sequences or an object coercible to FASTA sequences supported by \code{seqtoolkit::diamond_search}.</p></p></dd>
+
+
+<dt>s</dt>
+<dd><p><p>Subject sequences or a database object used as the DIAMOND search subject.</p></p></dd>
+
         </table>
 
 
@@ -47,7 +54,7 @@
 
         <h3>Value</h3>
 
-        This function has no value returns.
+        <p>The DIAMOND search result returned by \code{diamond_search}.</p>
 
         <h3 style="display: none;">Examples</h3>
 

@@ -41,10 +41,13 @@ Defaults to \code{Sys.which("diamond")}.
 \fBn.threads\fB \fR\- 24. 
 .PP
 .PP
-\fBsubj\fB \fR\- 'c'('sseqid', 'stitle'). 
+\fBsubj\fB \fR\- 'c'('sseqid', 'stitle'). Character vector specifying the subject title field(s) to
+include in the DIAMOND output format. Defaults to
+\code{c("sseqid", "stitle")}.
 .PP
 .PP
-\fBlocaldb\fB \fR\- '/opt/data'. 
+\fBlocaldb\fB \fR\- '/opt/data'. Character. Directory containing the \code{Pfam-A.fas}
+reference database. Defaults to \code{"/opt/data"}.
 .PP
 .SH VALUE
 .PP
@@ -92,7 +95,7 @@ as part of the annotation workflow, \code{\link{make_blastp_term}}
 for parsing other BLASTP results.
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.pfam_diamond at pfam.R:line 64
+SMRUCC/R#.declare_function.pfam_diamond at pfam.R:line 71
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

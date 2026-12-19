@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>set_kegg_pathways</title>
+    <title>Attaches processed KEGG pathway and reaction data to the reference data repository.</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
@@ -18,11 +18,11 @@
             </tr>
         </table>
 
-        <h2>set_kegg_pathways</h2>
+        <h2>Attaches processed KEGG pathway and reaction data to the reference data repository.</h2>
 
         <h3>Description</h3>
 
-        set_kegg_pathways
+        
 
         <h3>Usage</h3>
 
@@ -34,12 +34,27 @@
 
         <table>
             
+<dt>repo</dt>
+<dd><p>The target reference data repository. [as <a href="/vignettes/clr/CellBuilder/DataRepository.html">DataRepository</a>]</p></dd>
+
+
+<dt>maps</dt>
+<dd><p>A collection or stream of KEGG pathway map objects.</p></dd>
+
+
+<dt>reactions</dt>
+<dd><p>A collection or stream of KEGG reaction objects.</p></dd>
+
+
+<dt>env</dt>
+<dd><p>The R# runtime environment object. [as <a href="/vignettes/clr/SMRUCC/Rsharp/Runtime/Environment.html">Environment</a>]</p></dd>
+
         </table>
 
 
-        <h3 style="display: none;">Details</h3>
+        <h3 style="display: block;">Details</h3>
 
-        
+        <p>Generic pathway maps (map01100, map01110, and map01120) are filtered out before the KEGG pathway data is converted into GPR association reference pathways.</p>
 
         <h3 style="display: block">Authors</h3>
 
@@ -47,7 +62,7 @@
 
         <h3>Value</h3>
 
-        this function returns data object of type <i>any</i> kind.<h4>clr value class</h4><ul><li><i>any</i> kind</li></ul>
+        <p>The repository with pathway data attached, or an R# error message when the input stream is invalid.</p><h4>clr value class</h4><ul><li><i>any</i> kind</li></ul>
 
         <h3 style="display: none;">Examples</h3>
 

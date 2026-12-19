@@ -1,11 +1,25 @@
-﻿.TH DIAMOND_INTEROP 1 2026-12月 "" "diamond_interop"
+﻿.TH DIAMOND_INTEROP 1 2026-12月 "" "Create a Configured DIAMOND BLASTP Helper"
 .SH NAME
 diamond_interop \- diamond_interop()
 .SH SYNOPSIS
 \fIdiamond_interop()\fR
+.SH DESCRIPTION
+.PP
+Reads the \code{n_threads} and \code{diamond} settings from the active
+workflow configuration and returns a helper closure that runs DIAMOND BLASTP
+against a named reference database and writes m8 output.
+.PP
+.SH VALUE
+.PP
+A function \code{diamond_blastp(db, proteins, output)} that executes
+the DIAMOND search and returns \code{invisible(NULL)}.
+.PP
+.SH SEE ALSO
+\code{\link{make_diamond_hits}}, \code{\link{diamond_batch}},
+\code{\link{sequential_batch}}
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.diamond_interop at diamond_interop.R:line 1
+SMRUCC/R#.declare_function.diamond_interop at diamond_interop.R:line 14
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

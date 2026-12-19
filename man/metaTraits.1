@@ -1,20 +1,34 @@
-﻿.TH METATRAITS 1 2026-12月 "" "metaTraits"
+﻿.TH METATRAITS 1 2026-12月 "" "Predict Phenotypic Traits from Pfam Domain Hits"
 .SH NAME
 metaTraits \- metaTraits(diamond,
-    <i>localdb</i> = <span style='color: brown;'><strong>'/opt/metaTraits'</strong></span>)
+    <i>traitar</i> = <span style='color: brown;'><strong>'/opt/metaTraits'</strong></span>)
 .SH SYNOPSIS
 \fImetaTraits(diamond,
-    <i>localdb</i> = <span style='color: brown;'><strong>'/opt/metaTraits'</strong></span>)\fR
+    <i>traitar</i> = <span style='color: brown;'><strong>'/opt/metaTraits'</strong></span>)\fR
+.SH DESCRIPTION
+.PP
+Reads DIAMOND BLASTP results, extracts Pfam protein domains, loads trait
+models from a Traitar repository, and predicts phenotypic trait scores.
+.PP
 .SH OPTIONS
 .PP
-\fBdiamond\fB \fR\- . 
+\fBdiamond\fB \fR\- . Character. Path to the DIAMOND BLASTP m8 result file.
 .PP
 .PP
-\fBlocaldb\fB \fR\- '/opt/metaTraits'. 
+\fBtraitar\fB \fR\- '/opt/metaTraits'. Character or loaded trait model object. Path to the Traitar
+model repository, or an already loaded model collection. Defaults to
+\code{"/opt/metaTraits"}.
 .PP
+.SH VALUE
+.PP
+A phenotype traits prediction result returned by
+\code{metaTraits::phenotype_result}.
+.PP
+.SH SEE ALSO
+\code{\link{make_blastp_term}}
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.metaTraits at metaTraits.R:line 5
+SMRUCC/R#.declare_function.metaTraits at metaTraits.R:line 19
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

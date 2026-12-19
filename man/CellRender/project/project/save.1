@@ -1,11 +1,32 @@
 .\" man page create by R# package system.
 .TH PROJECT 1 2000-1月 "save" "save"
 .SH NAME
-save \- 
+save \- Saves a GenBank annotation project to a compressed project file.
 .SH SYNOPSIS
 \fIsave(\fBproj\fR as <generic> GenBankProject, 
 \fBfile\fR as any, 
 [\fB<Environment>\fR]);\fR
+.SH DESCRIPTION
+.PP
+Saves a GenBank annotation project to a compressed project file.
+.PP
+.SH OPTIONS
+.PP
+\fBproj\fB \fR\- The GenBank annotation project object to save.. 
+.PP
+.PP
+\fBfile\fB \fR\- 
+ A file path or writable stream that receives the zipped project data.
+. 
+.PP
+.PP
+\fBenv\fB \fR\- The R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+`Nothing` on success, or an R# error message when the output stream
+ cannot be opened.
+.PP
 .SH SEE ALSO
 project
 .SH FILES

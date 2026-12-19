@@ -1,4 +1,4 @@
-﻿.TH SCAN_TFBS_BATCH 1 2026-12月 "" "scan_tfbs_batch"
+﻿.TH SCAN_TFBS_BATCH 1 2026-12月 "" "Run Batch TFBS Motif Scanning for All Models"
 .SH NAME
 scan_tfbs_batch \- scan_tfbs_batch(motifs.db,
     <i>n.threads</i> = <span style='color: green;'>8</span>,
@@ -7,6 +7,14 @@ scan_tfbs_batch \- scan_tfbs_batch(motifs.db,
 \fIscan_tfbs_batch(motifs.db,
     <i>n.threads</i> = <span style='color: green;'>8</span>,
     <i>motif.pvalcut</i> = <span style='color: green;'>1E-06</span>)\fR
+.SH DESCRIPTION
+.PP
+Scans the TSS upstream sequences of every model in the batch workflow for
+transcription factor binding site motifs using the supplied motif database.
+Results are written as \code{tfbs_motifs.csv} inside the
+\code{tfbs_motif_scanning} workflow workspace, and models with existing
+output files are skipped.
+.PP
 .SH OPTIONS
 .PP
 \fBmotifs.db\fB \fR\- . 
@@ -17,9 +25,16 @@ scan_tfbs_batch \- scan_tfbs_batch(motifs.db,
 .PP
 \fBmotif.pvalcut\fB \fR\- 1E-06. 
 .PP
+.SH VALUE
+.PP
+\code{invisible(NULL)}. Called for its side effects of writing
+per-model \code{tfbs_motifs.csv} files.
+.PP
+.SH SEE ALSO
+\code{\link{tfbs_motif_scanning}}, \code{\link{make_TRN}}
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.scan_tfbs_batch at tfbs_motif_scanning.R:line 102
+SMRUCC/R#.declare_function.scan_tfbs_batch at tfbs_motif_scanning.R:line 122
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

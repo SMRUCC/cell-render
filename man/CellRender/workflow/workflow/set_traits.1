@@ -1,20 +1,30 @@
 .\" man page create by R# package system.
 .TH WORKFLOW 1 2000-1月 "set_traits" "set_traits"
 .SH NAME
-set_traits \- 
+set_traits \- Stores predicted phenotypic trait results in the project annotation set.
 .SH SYNOPSIS
 \fIset_traits(\fBproj\fR as <generic> GenBankProject, 
 \fBtraits\fR as any, 
 [\fB<Environment>\fR]);\fR
+.SH DESCRIPTION
+.PP
+Stores predicted phenotypic trait results in the project annotation set.
+.PP
 .SH OPTIONS
 .PP
-\fBproj\fB \fR\- -. 
+\fBproj\fB \fR\- The GenBank annotation project object to update.. 
 .PP
 .PP
-\fBtraits\fB \fR\- the phenotype annotation [ReportJSON](cref:T:SMRUCC.genomics.Analysis.metaTraits.Traitar.ReportJSON) result data.. 
+\fBtraits\fB \fR\- 
+ A collection or stream of phenotype prediction records ([ReportJSON](cref:T:SMRUCC.genomics.Analysis.metaTraits.Traitar.ReportJSON)).
+. 
 .PP
 .PP
-\fBenv\fB \fR\- -. 
+\fBenv\fB \fR\- The R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+The updated project object, or an R# error message when the input stream is invalid.
 .PP
 .SH SEE ALSO
 workflow

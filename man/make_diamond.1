@@ -35,6 +35,8 @@ This function expects the following source files to exist in \code{local_db}:
 \item \code{ec_numbers.fasta}
 \item \code{subcellular.fasta}
 \item \code{TF.fasta}
+\item \code{KO.fasta}
+\item \code{VFDB_setB_pro.fas}
 }
 It utilizes \code{system2} to invoke the \code{diamond makedb} command.
 .PP
@@ -52,7 +54,7 @@ make_diamond(local_db = "/path/to/reference/fasta/files")
 to ensure databases exist before running BLASTP searches.
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.make_diamond at make_diamond.R:line 39
+SMRUCC/R#.declare_function.make_diamond at make_diamond.R:line 41
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

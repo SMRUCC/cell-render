@@ -1,24 +1,29 @@
 .\" man page create by R# package system.
 .TH WORKFLOW 1 2000-1月 "save_proteins" "save_proteins"
 .SH NAME
-save_proteins \- extract of the protein fasta sequence data to file
+save_proteins \- Exports the protein sequences of a GenBank project as FASTA data.
 .SH SYNOPSIS
 \fIsave_proteins(\fBproj\fR as <generic> GenBankProject, 
 \fBfile\fR as any, 
 [\fB<Environment>\fR]);\fR
 .SH DESCRIPTION
 .PP
-extract of the protein fasta sequence data to file
+Exports the protein sequences of a GenBank project as FASTA data.
 .PP
 .SH OPTIONS
 .PP
-\fBproj\fB \fR\- -. 
+\fBproj\fB \fR\- The GenBank annotation project object.. 
 .PP
 .PP
-\fBfile\fB \fR\- -. 
+\fBfile\fB \fR\- A file path or writable stream that receives the protein FASTA data.. 
 .PP
 .PP
-\fBenv\fB \fR\- -. 
+\fBenv\fB \fR\- The R# runtime environment object.. 
+.PP
+.SH VALUE
+.PP
+`Nothing` on success, or an R# error message when the output stream
+ cannot be opened.
 .PP
 .SH SEE ALSO
 workflow

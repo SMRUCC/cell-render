@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>set_blastp_result</title>
+    <title>Assigns parsed BLASTP hit collections to an annotation group in the project.</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
@@ -18,11 +18,11 @@
             </tr>
         </table>
 
-        <h2>set_blastp_result</h2>
+        <h2>Assigns parsed BLASTP hit collections to an annotation group in the project.</h2>
 
         <h3>Description</h3>
 
-        set_blastp_result
+        
 
         <h3>Usage</h3>
 
@@ -35,6 +35,25 @@
 
         <table>
             
+<dt>blastp.hits</dt>
+<dd><p>A collection or stream of parsed <a href="cref:T:SMRUCC.genomics.Interops.NCBI.Extensions.Tasks.Models.HitCollection">HitCollection</a> objects produced by DIAMOND BLASTP and grouped by query gene.</p></dd>
+
+
+<dt>proj</dt>
+<dd><p>The GenBank annotation project object to update. [as <a href="/vignettes/clr/CellBuilder/GenBankProject.html">GenBankProject</a>]</p></dd>
+
+
+<dt>group</dt>
+<dd><p>The target annotation group. Supported values are <code>ec_number</code>, <code>subcellular_location</code>, <code>transcript_factor</code>, <code>ko</code>, and <code>vf</code>. [as string]</p></dd>
+
+
+<dt>vfdb</dt>
+<dd><p>Optional virulence factor database records used when <strong>group</strong> is <code>vf</code>.</p></dd>
+
+
+<dt>env</dt>
+<dd><p>The R# runtime environment object. [as <a href="/vignettes/clr/SMRUCC/Rsharp/Runtime/Environment.html">Environment</a>]</p></dd>
+
         </table>
 
 
@@ -48,7 +67,7 @@
 
         <h3>Value</h3>
 
-        this function returns data object of type <i>any</i> kind.<h4>clr value class</h4><ul><li><i>any</i> kind</li></ul>
+        <p><code>Nothing</code> on success, or an R# error message when the input stream is invalid or <strong>group</strong> is unsupported.</p><h4>clr value class</h4><ul><li><i>any</i> kind</li></ul>
 
         <h3 style="display: none;">Examples</h3>
 

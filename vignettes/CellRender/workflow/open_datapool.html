@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>open_datapool</title>
+    <title>Opens a local reference data repository used to build virtual cell models.</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <link rel="stylesheet" type="text/css" href="../../_assets/page.css">
@@ -18,11 +18,11 @@
             </tr>
         </table>
 
-        <h2>open_datapool</h2>
+        <h2>Opens a local reference data repository used to build virtual cell models.</h2>
 
         <h3>Description</h3>
 
-        open_datapool
+        
 
         <h3>Usage</h3>
 
@@ -35,6 +35,13 @@
 
         <table>
             
+<dt>dir</dt>
+<dd><p>The directory containing the cached metabolic network and compound data. [as string]</p></dd>
+
+
+<dt>enzyme.fuzzy</dt>
+<dd><p>Enables fuzzy EC number matching in reaction lookups when <code>True</code>. [as boolean]</p></dd>
+
         </table>
 
 
@@ -48,7 +55,7 @@
 
         <h3>Value</h3>
 
-        this function returns data object of type <a href="/vignettes/clr/CellBuilder/DataRepository.html">DataRepository</a>.<h4>clr value class</h4><ul><li><a href="/vignettes/clr/CellBuilder/DataRepository.html">DataRepository</a></li></ul>
+        <p>A configured <a href="cref:T:CellBuilder.DataRepository">DataRepository</a> instance.</p><h4>clr value class</h4><ul><li><a href="/vignettes/clr/CellBuilder/DataRepository.html">DataRepository</a></li></ul>
 
         <h3 style="display: none;">Examples</h3>
 

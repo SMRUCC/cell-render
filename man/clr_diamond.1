@@ -1,18 +1,33 @@
-﻿.TH CLR_DIAMOND 1 2026-12月 "" "clr_diamond"
+﻿.TH CLR_DIAMOND 1 2026-12月 "" "Run DIAMOND BLASTP Search via the GCModeller Managed Method"
 .SH NAME
 clr_diamond \- clr_diamond(q, s)
 .SH SYNOPSIS
 \fIclr_diamond(q, s)\fR
+.SH DESCRIPTION
+.PP
+Runs a DIAMOND BLASTP search using the managed \pkg{seqtoolkit} binding in
+fast mode. The function creates a DIAMOND search context and aligns the query
+sequences against the subject sequences.
+.PP
 .SH OPTIONS
 .PP
-\fBq\fB \fR\- . 
+\fBq\fB \fR\- . Query sequences or an object coercible to FASTA sequences supported
+by \code{seqtoolkit::diamond_search}.
 .PP
 .PP
-\fBs\fB \fR\- . 
+\fBs\fB \fR\- . Subject sequences or a database object used as the DIAMOND search
+subject.
 .PP
+.SH VALUE
+.PP
+The DIAMOND search result returned by \code{diamond_search}.
+.PP
+.SH SEE ALSO
+\code{\link{make_diamond_hits}} for the workflow step that performs
+batch DIAMOND searches.
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.clr_diamond at clr_diamond.R:line 4
+SMRUCC/R#.declare_function.clr_diamond at clr_diamond.R:line 20
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

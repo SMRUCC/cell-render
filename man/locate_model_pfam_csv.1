@@ -1,17 +1,28 @@
-﻿.TH LOCATE_MODEL_PFAM_CSV 1 2026-12月 "" "locate_model_pfam_csv"
+﻿.TH LOCATE_MODEL_PFAM_CSV 1 2026-12月 "internal" "Locate the Pfam Annotation Table for a Model"
 .SH NAME
 locate_model_pfam_csv \- locate_model_pfam_csv(
     <i>model.id</i> = <span style='color: blue !important;'>NULL</span>)
 .SH SYNOPSIS
 \fIlocate_model_pfam_csv(
     <i>model.id</i> = <span style='color: blue !important;'>NULL</span>)\fR
+.SH DESCRIPTION
+.PP
+Searches the \code{make_genbank_proj} workspace and workflow temporary
+directories for the \code{Pfam.csv} file associated with a model.
+.PP
 .SH OPTIONS
 .PP
 \fBmodel.id\fB \fR\- NULL. 
 .PP
+.SH VALUE
+.PP
+Character file path to \code{Pfam.csv}, or \code{NULL} if not found.
+.PP
+.SH SEE ALSO
+\code{\link{make_go_annotation}}, \code{\link{annotate_pfam_go}}
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.locate_model_pfam_csv at make_go_annotation.R:line 88
+SMRUCC/R#.declare_function.locate_model_pfam_csv at make_go_annotation.R:line 108
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

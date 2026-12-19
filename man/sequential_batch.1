@@ -1,4 +1,4 @@
-﻿.TH SEQUENTIAL_BATCH 1 2026-12月 "" "sequential_batch"
+﻿.TH SEQUENTIAL_BATCH 1 2026-12月 "" "Run the Virtual Cell Modelling Workflow Sequentially for Multiple GenBank Files"
 .SH NAME
 sequential_batch \- sequential_batch(src,
     <i>outputdir</i> = <span style='color: brown;'><strong>'./'</strong></span>,
@@ -7,19 +7,37 @@ sequential_batch \- sequential_batch(src,
 \fIsequential_batch(src,
     <i>outputdir</i> = <span style='color: brown;'><strong>'./'</strong></span>,
     <i>args</i> = 'list'())\fR
+.SH DESCRIPTION
+.PP
+Processes every GenBank source file in the configured source directory one
+after another: initializes each project, extracts sequences, runs DIAMOND
+BLASTP annotation and Pfam-based GO annotation, computes metaTraits, and
+compiles the final virtual cell model. This mode uses less memory than the
+parallel batch workflow.
+.PP
 .SH OPTIONS
 .PP
-\fBsrc\fB \fR\- . 
+\fBsrc\fB \fR\- . Character. Path to the directory containing GenBank source files,
+or a single GenBank file path.
 .PP
 .PP
-\fBoutputdir\fB \fR\- './'. 
+\fBoutputdir\fB \fR\- './'. Character. Root directory for workflow temporary files,
+release projects, and generated models. Defaults to \code{"./"}.
 .PP
 .PP
-\fBargs\fB \fR\- 'list'(). 
+\fBargs\fB \fR\- 'list'(). Optional list of additional workflow configuration values.
 .PP
+.SH VALUE
+.PP
+\code{invisible(NULL)}. Called for its side effects of writing project
+files, annotation tables, and model XML files.
+.PP
+.SH SEE ALSO
+\code{\link{modelling_cellgraph}}, \code{\link{make_genbank_proj_file}},
+\code{\link{make_blastp_term}}, \code{\link{compile_model}}
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.sequential_batch at sequential_batch.R:line 1
+SMRUCC/R#.declare_function.sequential_batch at sequential_batch.R:line 22
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026
