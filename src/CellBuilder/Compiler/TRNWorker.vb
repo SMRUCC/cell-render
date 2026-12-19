@@ -9,6 +9,7 @@ Imports SMRUCC.genomics.GCModeller.Assembly.GCMarkupLanguage.v2
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model.Cellular
 Imports SMRUCC.genomics.GCModeller.ModellingEngine.Model.Cellular.Vector
+Imports SMRUCC.genomics.Interops.NCBI.Extensions
 Imports SMRUCC.genomics.Interops.NCBI.Extensions.LocalBLAST.Application.BBH
 Imports SMRUCC.genomics.Interops.NCBI.Extensions.Pipeline
 Imports SMRUCC.genomics.Model.OperonMapper
@@ -73,7 +74,8 @@ Public Class TRNWorker
                     .peptide_chains = {translate_id},
                     .protein_id = protein_id,
                     .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm"),
-                    .goTerms = gene.GO
+                    .goTerms = gene.GO,
+                    .koTerm = gene.KO
                 })
             Else
                 Select Case gene.type
@@ -93,7 +95,8 @@ Public Class TRNWorker
                             .peptide_chains = {translate_id},
                             .protein_id = protein_id,
                             .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm"),
-                            .goTerms = gene.GO
+                            .goTerms = gene.GO,
+                            .koTerm = gene.KO
                         })
                     Case "rRNA"
                         Dim rRNA = Strings.Trim(gene.commonName) _
@@ -148,7 +151,8 @@ Public Class TRNWorker
                 .type = gene_type,
                 .amino_acid = residues,
                 .nucleotide_base = bases,
-                .protein_id = If(residues Is Nothing, Nothing, {residues.name})
+                .protein_id = If(residues Is Nothing, Nothing, {residues.name}),
+                .goTerms = gene.GO
             }
 
             Yield (gene.replicon_accessionID, model)
