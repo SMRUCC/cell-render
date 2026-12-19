@@ -215,7 +215,11 @@ Module workflow
     End Function
 
     <ExportAPI("set_blastp_result")>
-    Public Function set_blastp_result(<RRawVectorArgument> blastp_hits As Object, proj As GenBankProject, group As String, Optional env As Environment = Nothing) As Object
+    Public Function set_blastp_result(<RRawVectorArgument> blastp_hits As Object, proj As GenBankProject, group As String,
+                                      <RRawVectorArgument(GetType(VFDBInfo))>
+                                      Optional vfdb As Object = Nothing,
+                                      Optional env As Environment = Nothing) As Object
+
         Dim pull As PipeIterator(Of HitCollection) = pipeline.Stream(Of HitCollection)(blastp_hits, env)
 
         If pull.isError Then
@@ -231,8 +235,19 @@ Module workflow
             Case "subcellular_location" : Call proj.SetSubcellularLocation(protein_hits)
             Case "transcript_factor" : Call proj.SetTranscriptFactors(protein_hits)
             Case "ko" : Call proj.SetKEGG(protein_hits)
-            Case "vf" : Call proj.SetVFHits(protein_hits)
+            Case "vf"
+                Dim pulldata As PipeIterator(Of VFDBInfo) = pipeline.Stream(Of VFDBInfo)(vfdb, env)
 
+                If pulldata.isError Then
+                    Return pulldata.getError
+                End If
+
+                Call proj.SetVFHits(protein_hits, pulldata _
+                         .GroupBy(Function(v) v.VFID) _
+                         .ToDictionary(Function(v) v.Key,
+                                       Function(vg)
+                                           Return vg.First
+                                       End Function))
             Case Else
                 Return RInternal.debug.stop($"unknown annotation group of '{group}'", env)
         End Select
