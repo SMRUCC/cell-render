@@ -136,6 +136,8 @@ const modelling_cellgraph = function(src, outputdir = NULL,
         # config run workflow
         WorkflowRender::run(registry = CellRender::annotation_workflow, debug = debug);
         WorkflowRender::finalize();
+
+        biosafety_overview(release_dir = file.path(workdir_root, "release"));
     }
 
     invisible(NULL);
