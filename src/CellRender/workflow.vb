@@ -8,6 +8,7 @@ Imports Microsoft.VisualBasic.Data.Framework
 Imports Microsoft.VisualBasic.Linq
 Imports Microsoft.VisualBasic.Scripting.MetaData
 Imports Microsoft.VisualBasic.Text.Xml.Models
+Imports SMRUCC.genomics.Analysis.Metagenome.MetaFunction.VFDB
 Imports SMRUCC.genomics.Analysis.metaTraits.Traitar
 Imports SMRUCC.genomics.Analysis.SequenceTools.SequencePatterns
 Imports SMRUCC.genomics.Assembly.KEGG.DBGET.bGetObject
@@ -31,6 +32,7 @@ Imports RInternal = SMRUCC.Rsharp.Runtime.Internal
 ''' annotation workflow
 ''' </summary>
 <Package("workflow")>
+<RTypeExport("vfdb", GetType(VFDBInfo))>
 Module workflow
 
     ''' <summary>

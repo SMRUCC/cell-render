@@ -1,7 +1,9 @@
 ﻿Imports System.Runtime.CompilerServices
+Imports System.Text.RegularExpressions
 Imports CellBuilder
 Imports Microsoft.VisualBasic.ComponentModel.Collection
 Imports Microsoft.VisualBasic.Linq
+Imports SMRUCC.genomics.Analysis.Metagenome.MetaFunction.VFDB
 Imports SMRUCC.genomics.ComponentModel.Annotation
 Imports SMRUCC.genomics.Interops.NCBI.Extensions
 Imports SMRUCC.genomics.Interops.NCBI.Extensions.Pipeline
@@ -106,7 +108,16 @@ Public Module SetBlastResult
     End Sub
 
     <Extension>
-    Public Sub SetVFHits(proj As GenBankProject, protein_hits As HitCollection())
-
+    Public Sub SetVFHits(proj As GenBankProject, protein_hits As HitCollection(), vfdb As Dictionary(Of String, VFDBInfo))
+        proj.annotations.vf_hits = protein_hits
+        proj.annotations.vf = protein_hits _
+            .Select(Function(hits)
+                        Return RankTerm.RankTopTerm(hits, makeTerm:=Function(a)
+                                                                        Return a.tag.Match("VF\d+", RegexOptions.Singleline)
+                                                                    End Function)
+                    End Function) _
+            .IteratesALL _
+            .MakeVFAnnotation(vfdb) _
+            .ToArray
     End Sub
 End Module
