@@ -4,7 +4,7 @@ modelling_cellgraph \- modelling_cellgraph(src,
     <i>outputdir</i> = <span style='color: blue !important;'>NULL</span>,
     <i>name</i> = <span style='color: blue !important;'>NULL</span>,
     <i>up.len</i> = <span style='color: green;'>150</span>,
-    <i>localdb</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>localdb</i> = <span style='color: brown;'><strong>'/opt/data'</strong></span>,
     <i>diamond</i> = 'Sys.which'('diamond'),
     <i>domain</i> = 'c'('bacteria', 'plant', 'animal', 'fungi'),
     <i>builds</i> = 'c'('TRN_network', 'Metabolic_network'),
@@ -14,7 +14,7 @@ modelling_cellgraph \- modelling_cellgraph(src,
     <i>batch.mode</i> = 'c'('batch', 'sequential'),
     <i>n.threads</i> = <span style='color: green;'>32</span>,
     <i>pfam2go</i> = <span style='color: blue !important;'>NULL</span>,
-    <i>kcat.light.model</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>kcat.light.model</i> = <span style='color: brown;'><strong>'/opt/kcat_light_model'</strong></span>,
     <i>catapro.models</i> = <span style='color: blue !important;'>NULL</span>,
     <i>prot.t5</i> = <span style='color: blue !important;'>NULL</span>,
     <i>molt5</i> = <span style='color: blue !important;'>NULL</span>,
@@ -24,7 +24,7 @@ modelling_cellgraph \- modelling_cellgraph(src,
     <i>outputdir</i> = <span style='color: blue !important;'>NULL</span>,
     <i>name</i> = <span style='color: blue !important;'>NULL</span>,
     <i>up.len</i> = <span style='color: green;'>150</span>,
-    <i>localdb</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>localdb</i> = <span style='color: brown;'><strong>'/opt/data'</strong></span>,
     <i>diamond</i> = 'Sys.which'('diamond'),
     <i>domain</i> = 'c'('bacteria', 'plant', 'animal', 'fungi'),
     <i>builds</i> = 'c'('TRN_network', 'Metabolic_network'),
@@ -34,7 +34,7 @@ modelling_cellgraph \- modelling_cellgraph(src,
     <i>batch.mode</i> = 'c'('batch', 'sequential'),
     <i>n.threads</i> = <span style='color: green;'>32</span>,
     <i>pfam2go</i> = <span style='color: blue !important;'>NULL</span>,
-    <i>kcat.light.model</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>kcat.light.model</i> = <span style='color: brown;'><strong>'/opt/kcat_light_model'</strong></span>,
     <i>catapro.models</i> = <span style='color: blue !important;'>NULL</span>,
     <i>prot.t5</i> = <span style='color: blue !important;'>NULL</span>,
     <i>molt5</i> = <span style='color: blue !important;'>NULL</span>,
@@ -65,7 +65,7 @@ Only used in single-project mode. Defaults to \code{"virtual_cell"}.
 \fBup.len\fB \fR\- 150. 
 .PP
 .PP
-\fBlocaldb\fB \fR\- NULL. 
+\fBlocaldb\fB \fR\- '/opt/data'. 
 .PP
 .PP
 \fBdiamond\fB \fR\- 'Sys.which'('diamond'). 
@@ -95,7 +95,7 @@ Only used in single-project mode. Defaults to \code{"virtual_cell"}.
 \fBpfam2go\fB \fR\- NULL. 
 .PP
 .PP
-\fBkcat.light.model\fB \fR\- NULL. 
+\fBkcat.light.model\fB \fR\- '/opt/kcat_light_model'. 
 .PP
 .PP
 \fBcatapro.models\fB \fR\- NULL. 

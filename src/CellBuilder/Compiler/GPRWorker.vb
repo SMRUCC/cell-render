@@ -36,6 +36,8 @@ Public Class GPRWorker
     Sub New(proj As GenBankProject, registry As IDataRegistry, Optional kineticsOptions As KineticsPredictionOptions = Nothing)
         Dim pathways As GPRLink.Pathway() = registry.GetPathways.ToArray
 
+        Call "make GPR assignment linker!".info
+
         Me.proj = proj
         Me.registry = registry
         Me.worker = New MetabolicAssociator(New GPRParameters, proj.gene_table, pathways)

@@ -126,7 +126,7 @@ declare namespace CellRender {
      * @param outputdir default value Is ``null``.
      * @param name default value Is ``null``.
      * @param up_len default value Is ``150``.
-     * @param localdb default value Is ``null``.
+     * @param localdb default value Is ``/opt/data``.
      * @param diamond default value Is ``Call "Sys.which"("diamond")``.
      * @param domain default value Is ``Call "c"("bacteria",
      *       "plant",
@@ -139,7 +139,7 @@ declare namespace CellRender {
      * @param batch_mode default value Is ``Call "c"("batch", "sequential")``.
      * @param n_threads default value Is ``32``.
      * @param pfam2go default value Is ``null``.
-     * @param kcat_light_model default value Is ``null``.
+     * @param kcat_light_model default value Is ``/opt/kcat_light_model``.
      * @param catapro_models default value Is ``null``.
      * @param prot_t5 default value Is ``null``.
      * @param molt5 default value Is ``null``.

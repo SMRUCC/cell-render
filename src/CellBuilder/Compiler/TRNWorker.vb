@@ -230,6 +230,8 @@ Public Class TRNWorker
             Call replicons.Add(genomics)
         Next
 
+        Call "create genome model success".info
+
         Return New Genome With {
             .replicons = replicons.ToArray,
             .proteins = proteins.ToArray,
