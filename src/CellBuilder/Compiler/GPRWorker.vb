@@ -1,4 +1,5 @@
-﻿Imports Microsoft.VisualBasic.ComponentModel.Collection
+﻿Imports Microsoft.VisualBasic.ApplicationServices.Terminal.ProgressBar.Tqdm
+Imports Microsoft.VisualBasic.ComponentModel.Collection
 Imports Microsoft.VisualBasic.Language
 Imports Microsoft.VisualBasic.Linq
 Imports Microsoft.VisualBasic.Math.Scripting.MathExpression
@@ -186,10 +187,12 @@ Public Class GPRWorker
 
         Dim missing_enzyme As New List(Of String)
         Dim model As Value(Of v2.Enzyme) = Value(Of v2.Enzyme).Default
+        Dim bar As ProgressBar = Nothing
 
-        For Each enzyme As ECNumberAnnotation In From e As ECNumberAnnotation
-                                                 In enzymes.Values
-                                                 Where e.Score > enzyme_cutoff
+        For Each enzyme As ECNumberAnnotation In TqdmWrapper.WrapIterator(From e As ECNumberAnnotation
+                                                                          In enzymes.Values
+                                                                          Where e.Score > enzyme_cutoff, bar:=bar)
+            Call bar.SetLabel(enzyme.ToString)
 
             If (model = LinkEnzyme(enzyme, missing_enzyme, transporter, membraneTransport, network, ec_numbers)) IsNot Nothing Then
                 Call enzymeModels.Add(model)
@@ -197,7 +200,11 @@ Public Class GPRWorker
         Next
 
         If Not proj.gaps_filling.IsNullOrEmpty Then
-            For Each gap_fill In proj.gaps_filling
+            Call "make metabolic enzyme gap filling".debug
+
+            For Each gap_fill In TqdmWrapper.Wrap(proj.gaps_filling, bar:=bar)
+                Call bar.SetLabel(gap_fill.Key & " " & gap_fill.Value.GetJson)
+
                 For Each ec_number As String In gap_fill.Value
                     Dim enzyme As New ECNumberAnnotation With {.gene_id = gap_fill.Key, .EC = ec_number}
 
@@ -266,6 +273,7 @@ Public Class GPRWorker
                 New Dictionary(Of String, WebJSON.Reaction)
             )
 
+            Call $"start next iteraction for expend metabolic network, pending {pending.Count} metabolites.".debug
             Call cache.Add(mol_id, expansions.Values.ToArray)
 
             For Each r As WebJSON.Reaction In expansions.Values
@@ -279,12 +287,16 @@ Public Class GPRWorker
             Next
         Loop
 
-        For Each groupdata In cache.Values.IteratesALL.GroupBy(Function(a) a.guid)
+        Dim bar As ProgressBar = Nothing
+
+        For Each groupdata In TqdmWrapper.WrapIterator(cache.Values.IteratesALL.GroupBy(Function(a) a.guid), bar:=bar)
             Dim reaction As WebJSON.Reaction = groupdata.First
             Dim hash_id As String = reaction.guid
             Dim left = MakeSubstrates(reaction.left).ToArray
             Dim right = MakeSubstrates(reaction.right).ToArray
             Dim lr As Double() = {0, 5}
+
+            Call bar.SetLabel(reaction.ToString)
 
             If reaction.reversible Then
                 lr = {5, 5}
@@ -318,7 +330,9 @@ Public Class GPRWorker
     End Function
 
     Private Iterator Function CreateEnzymaticNetwork(network As Dictionary(Of String, WebJSON.Reaction), ec_numbers As Dictionary(Of String, List(Of String))) As IEnumerable(Of Reaction)
-        For Each a As WebJSON.Reaction In network.Values
+        Call "create enzymatic network.".debug
+
+        For Each a As WebJSON.Reaction In TqdmWrapper.Wrap(network.Values)
             Dim hash_id As String = a.guid
             Dim left = MakeSubstrates(a.left).ToArray
             Dim right = MakeSubstrates(a.right).ToArray
