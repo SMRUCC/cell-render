@@ -25,8 +25,7 @@ const resolve_pfam2go_file = function() {
     let candidates = c(
         file.path(@datadir, "pfam2go.txt"),
         file.path(@datadir, "pfam", "pfam2go.txt"),
-        file.path(@datadir, "..", "..", "GCModeller", "data", "pfam", "pfam2go.txt"),
-        "G:/GCModeller/data/pfam/pfam2go.txt"
+        system.file("data/pfam/pfam2go.txt", package = "GCModeller"),
     );
 
     for(let path in candidates) {

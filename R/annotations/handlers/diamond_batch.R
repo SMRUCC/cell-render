@@ -24,7 +24,7 @@ const diamond_batch = function(diamond_blastp, diamond, temp_dir) {
         let ko_out = file.path(model_dir, "ko.m8");
         let vf_out = file.path(model_dir, "vf.m8");
 
-        if (file.size(protein_pfam) < check_size) {
+        if ((file.size(protein_pfam) < check_size) || !enable_blastp_cache) {
             # no cache data
             # run process
             pfam_diamond(
@@ -35,25 +35,22 @@ const diamond_batch = function(diamond_blastp, diamond, temp_dir) {
             
         }        
         
-        if (enable_blastp_cache) {                
-            let check_cache =  (file.size(ec_out) > check_size) 
-                            && (file.size(cc_out) > check_size) 
-                            && (file.size(tf_out) > check_size) 
-                            && (file.size(ko_out) > check_size) 
-                            && (file.size(vf_out) > check_size)
-            ;
-
-            if (check_cache) {
-                next;
-            }
-        }
-
         # then run diamond blastp search against the reference database
-        diamond_blastp("ec_number", proteins, output = ec_out);
-        diamond_blastp("subcellular", proteins, output = cc_out);
-        diamond_blastp("transcript_factor",proteins, output = tf_out);
-        diamond_blastp("ko",proteins, output = ko_out);
-        diamond_blastp("vf", proteins, output = vf_out);
+        if ((file.size(ec_out) < check_size) || !enable_blastp_cache) {                
+            diamond_blastp("ec_number", proteins, output = ec_out);
+        }
+        if ((file.size(cc_out) < check_size) || !enable_blastp_cache) {
+            diamond_blastp("subcellular", proteins, output = cc_out);
+        }
+        if ((file.size(tf_out) < check_size) || !enable_blastp_cache) {
+            diamond_blastp("transcript_factor",proteins, output = tf_out);
+        }
+        if ((file.size(ko_out) < check_size) || !enable_blastp_cache) {
+            diamond_blastp("ko",proteins, output = ko_out);
+        }
+        if ((file.size(vf_out) < check_size) || !enable_blastp_cache) {
+            diamond_blastp("vf", proteins, output = vf_out);
+        }
 
         message(`[${model_id}] diamond blastp search job done!`);
     }

@@ -93,6 +93,7 @@ const make_diamond_hits = function(app, context) {
         diamond_blastp("subcellular", proteins, "subcellular.m8");
         diamond_blastp("transcript_factor",proteins, "transcript_factor.m8");
         diamond_blastp("ko",proteins, "ko.m8");
+        diamond_blastp("vf",proteins, "vf.m8");
     }
 
     # restore the workdir finally.
