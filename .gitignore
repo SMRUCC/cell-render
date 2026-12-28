@@ -385,3 +385,6 @@ data/molecules.jsonl
 data/subcellular.json
 data/Pfam-A.fas
 test/go_annotation_test/output/model.xml
+
+# local build scratch directory
+.buildtmp/
