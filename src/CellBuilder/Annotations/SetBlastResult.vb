@@ -30,8 +30,10 @@ Public Module SetBlastResult
     End Sub
 
     <Extension>
-    Public Sub SetSubcellularLocation(proj As GenBankProject, protein_hits As HitCollection())
-        proj.annotations.transporter = protein_hits
+    Public Sub SetSubcellularLocation(proj As GenBankProject, protein_hits As HitCollection(), Optional domain As String = "bacteria")
+        Dim filtered As HitCollection() = protein_hits.FilterHits(domain)
+
+        proj.annotations.transporter = filtered
         proj.annotations.membrane_proteins = proj.annotations.transporter _
             .Select(Function(hits) RankTerm.RankTopTerm(hits)) _
             .IteratesALL _

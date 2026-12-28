@@ -283,6 +283,11 @@ Module workflow
     ''' Optional QS signal molecule reference records used when <paramref name="group"/>
     ''' is <c>qs</c>.
     ''' </param>
+    ''' <param name="domain">
+    ''' The organism domain used to filter subcellular localization terms when
+    ''' <paramref name="group"/> is <c>subcellular_location</c>. Supported values are
+    ''' <c>bacteria</c>, <c>plant</c>, <c>animal</c>, and <c>fungi</c>.
+    ''' </param>
     ''' <param name="env">The R# runtime environment object.</param>
     ''' <returns>
     ''' <c>Nothing</c> on success, or an R# error message when the input stream is
@@ -296,6 +301,7 @@ Module workflow
                                       Optional qs_metadata As Object = Nothing,
                                       <RRawVectorArgument(GetType(QSReference))>
                                       Optional qs_reference As Object = Nothing,
+                                      Optional domain As String = "bacteria",
                                       Optional env As Environment = Nothing) As Object
 
         Dim pull As PipeIterator(Of HitCollection) = pipeline.Stream(Of HitCollection)(blastp_hits, env)
@@ -310,7 +316,7 @@ Module workflow
 
         Select Case Strings.LCase(group)
             Case "ec_number" : Call proj.SetECNumber(protein_hits)
-            Case "subcellular_location" : Call proj.SetSubcellularLocation(protein_hits)
+            Case "subcellular_location" : Call proj.SetSubcellularLocation(protein_hits, If(String.IsNullOrWhiteSpace(domain), "bacteria", domain))
             Case "transcript_factor" : Call proj.SetTranscriptFactors(protein_hits)
             Case "ko" : Call proj.SetKEGG(protein_hits)
             Case "vf"

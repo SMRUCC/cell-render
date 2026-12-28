@@ -9,6 +9,7 @@ set_blastp_result \- Assigns parsed BLASTP hit collections to an annotation grou
 \fBvfdb\fR as any = \fB<NULL>\fR, 
 \fBqs_metadata\fR as any = \fB<NULL>\fR, 
 \fBqs_reference\fR as any = \fB<NULL>\fR, 
+\fBdomain\fR as string = "bacteria", 
 [\fB<Environment>\fR]);\fR
 .SH DESCRIPTION
 .PP
@@ -47,6 +48,13 @@ Assigns parsed BLASTP hit collections to an annotation group in the project.
 \fBqs_reference\fB \fR\- 
  Optional QS signal molecule reference records used when **group**
  is `qs`.
+. 
+.PP
+.PP
+\fBdomain\fB \fR\- 
+ The organism domain used to filter subcellular localization terms when
+ **group** is `subcellular_location`. Supported values are
+ `bacteria`, `plant`, `animal`, and `fungi`.
 . 
 .PP
 .PP

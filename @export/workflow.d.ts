@@ -89,13 +89,18 @@ declare namespace workflow {
      *  is `qs`.
      * 
      * + default value Is ``null``.
+     * @param domain The organism domain used to filter subcellular localization terms when
+     *  **group** is `subcellular_location`. Supported values are
+     *  `bacteria`, `plant`, `animal`, and `fungi`.
+     * 
+     * + default value Is ``'bacteria'``.
      * @param env The R# runtime environment object.
      * 
      * + default value Is ``null``.
      * @return `Nothing` on success, or an R# error message when the input stream is
      *  invalid or **group** is unsupported.
    */
-   function set_blastp_result(blastp_hits: any, proj: object, group: string, vfdb?: any, qs_metadata?: any, qs_reference?: any, env?: object): any;
+   function set_blastp_result(blastp_hits: any, proj: object, group: string, vfdb?: any, qs_metadata?: any, qs_reference?: any, domain?: string, env?: object): any;
    /**
     * assign the GO annotation terms into the genbank annotation project.
     * 

@@ -65,6 +65,11 @@ const make_blastp_term = function(proj_file, model_dir) {
     # from the corresponding package data csv files 
     let qs_refer    = load.csv(file.path(@datadir, "QS/QS_signal_molecule_reference.csv"), type = "qs_reference");
     let qs_metadata = load.csv(file.path(@datadir, "QS/metadata.csv"), type = "qs_metadata");
+    let domain      = get_config("domain");
+
+    if (is.null(domain)) {
+        domain = "bacteria";
+    }
 
     #' Write a BLASTP Hit Stream into the Project Annotation Session
     #'
@@ -74,22 +79,27 @@ const make_blastp_term = function(proj_file, model_dir) {
     #'
     #' @return \code{invisible(NULL)}. Called for its side effect of updating the
     #'   project annotation session.
-    let write_proj_session = function(blastp_result, key, vfdb = NULL, qs_metadata = NULL, qs_reference = NULL) {
+    let write_proj_session = function(blastp_result, key, vfdb = NULL, qs_metadata = NULL, qs_reference = NULL, domain = NULL) {
         # write the blastp annotation terms result
         # into the current project session
         let terms = blastp_result |> diamond_hitgroups();
 
         if (key == "qs") {
             set_blastp_result(terms, proj, key, qs_metadata = qs_metadata, qs_reference = qs_reference);
-        } else {
-            set_blastp_result(terms, proj, key, vfdb = vfdb);
+            return(invisible(NULL));
         }
+        if (key == "subcellular_location") {
+            set_blastp_result(terms, proj, key, domain = domain);
+            return(invisible(NULL));
+        }
+
+        set_blastp_result(terms, proj, key, vfdb = vfdb);
     }    
 
     # ec number terms for build the metabolic network
     write_proj_session(ec_number, "ec_number");
     # subcellular location terms for build the transmembrane network
-    write_proj_session(subcellular, "subcellular_location");
+    write_proj_session(subcellular, "subcellular_location", domain = domain);
     # tf list term hits for build the gene expression transcription regulation network
     write_proj_session(tf_list, "transcript_factor");
     write_proj_session(ko_list, "ko");

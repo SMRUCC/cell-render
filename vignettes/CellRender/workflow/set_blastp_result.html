@@ -30,7 +30,8 @@
             <pre><code class='language-R' style="color: black; font-weight:normal;"><strong>set_blastp_result</strong>(<i>blastp.hits</i>, <i>proj</i>, <i>group</i>,
     <i>vfdb</i> = <span style='color: blue !important;'>NULL</span>,
     <i>qs.metadata</i> = <span style='color: blue !important;'>NULL</span>,
-    <i>qs.reference</i> = <span style='color: blue !important;'>NULL</span>);</code></pre>
+    <i>qs.reference</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>domain</i> = <span style='color: brown;'><strong>"bacteria"</strong></span>);</code></pre>
         </div>
 
         <h3>Arguments</h3>
@@ -59,6 +60,10 @@
 
 <dt>qs.reference</dt>
 <dd><p>Optional QS signal molecule reference records used when <strong>group</strong> is <code>qs</code>.</p></dd>
+
+
+<dt>domain</dt>
+<dd><p>The organism domain used to filter subcellular localization terms when <strong>group</strong> is <code>subcellular_location</code>. Supported values are <code>bacteria</code>, <code>plant</code>, <code>animal</code>, and <code>fungi</code>. [as string]</p></dd>
 
 
 <dt>env</dt>
