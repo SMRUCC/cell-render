@@ -61,6 +61,10 @@ const make_blastp_term = function(proj_file, model_dir) {
     let qs_list     = read_m8(file.path(model_dir, "qs.m8"));
     let proj        = project::load(proj_file);
     let vfdb        = load.csv(file.path(@datadir, "VFs.csv"), type = "vfdb");
+    # load .NET clr array of the QSReference/QSMetadata
+    # from the corresponding package data csv files 
+    let qs_refer    = load.csv(file.path(@datadir, "QS/QS_signal_molecule_reference.csv"), type = "qs_reference");
+    let qs_metadata = load.csv(file.path(@datadir, "QS/metadata.csv"), type = "qs_metadata");
 
     #' Write a BLASTP Hit Stream into the Project Annotation Session
     #'
