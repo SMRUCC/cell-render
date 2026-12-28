@@ -44,6 +44,7 @@ const make_diamond = function(local_db, diamond = Sys.which("diamond")) {
     let tf_db = file.path(local_db, "TF.fasta");
     let ko_db = file.path(local_db, "KO.fasta");
     let vf_db = file.path(local_db, "VFDB_setB_pro.fas");
+    let qs_db = file.path(@datadir, "QS/nr.faa");
 
     diamond <- unlist(diamond);
 
@@ -54,6 +55,7 @@ const make_diamond = function(local_db, diamond = Sys.which("diamond")) {
         system2(diamond, c("makedb","--in",tf_db, "--db", "transcript_factor"), shell=TRUE);
         system2(diamond, c("makedb","--in",ko_db, "--db", "ko"), shell=TRUE);
         system2(diamond, c("makedb","--in",vf_db, "--db", "vf"), shell=TRUE);
+        system2(diamond, c("makedb","--in",qs_db, "--db", "qs"), shell=TRUE);
     } else {
         # run debug on windows
         message("[windows_debug] Skip of make diamond database...");
