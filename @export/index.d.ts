@@ -55,6 +55,12 @@ declare namespace CellRender {
    */
    function diamond_batch(diamond_blastp: any, diamond: any, temp_dir: any): object;
    /**
+   */
+   function diamond_blastp_options(db: any): object;
+   /**
+   */
+   function diamond_cache_signature(localdb: any, proteins: any): object;
+   /**
      * @param workdir default value Is ``./``.
      * @param union_contigs default value Is ``250``.
    */

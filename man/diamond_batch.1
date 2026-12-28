@@ -28,15 +28,16 @@ under \code{temp_dir}.
 .PP
 .SH DETAILS
 .PP
-When \code{enable_blastp_cache} is \code{TRUE}, existing result files larger
-than 4 KB are reused and the corresponding searches are skipped.
+When \code{enable_blastp_cache} is \code{TRUE}, existing result files are
+reused only when the cached search signature matches the current reference
+databases, query sequences and quality filter settings.
 .PP
 .SH SEE ALSO
 \code{\link{make_diamond_hits}}, \code{\link{pfam_diamond}},
 \code{\link{diamond_interop}}
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.diamond_batch at diamond_batch.R:line 26
+SMRUCC/R#.declare_function.diamond_batch at diamond_batch.R:line 27
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

@@ -2,9 +2,9 @@
 #'
 #' @description
 #' Generates DIAMOND binary databases (\code{.dmnd}) from source FASTA files.
-#' This utility function constructs three specific databases required for
-#' the annotation workflow: Enzyme Commission (EC) numbers, Subcellular
-#' locations, and Transcription Factors.
+#' This utility function constructs the reference databases required for the
+#' annotation workflow: EC numbers, subcellular locations, transcription
+#' factors, KO, virulence factors and quorum sensing proteins.
 #'
 #' @param local_db A character string specifying the directory path where
 #'   the source FASTA files are located.
@@ -24,7 +24,9 @@
 #'   \item \code{KO.fasta}
 #'   \item \code{VFDB_setB_pro.fas}
 #' }
-#' It utilizes \code{system2} to invoke the \code{diamond makedb} command.
+#' It utilizes \code{system2} to invoke the \code{diamond makedb} command and
+#' checks the command exit status so that a failed database build is not
+#' silently reused.
 #'
 #' @seealso \code{\link{make_diamond_hits}} which calls this function
 #'   to ensure databases exist before running BLASTP searches.
@@ -50,12 +52,21 @@ const make_diamond = function(local_db, diamond = Sys.which("diamond")) {
 
     if ((Sys.info()[['sysname']]) != "Win32NT") {
         # run production on linux
-        system2(diamond, c("makedb","--in",enzyme_db, "--db", "ec_number"), shell=TRUE);
-        system2(diamond, c("makedb","--in",cc_location, "--db", "subcellular"), shell=TRUE);
-        system2(diamond, c("makedb","--in",tf_db, "--db", "transcript_factor"), shell=TRUE);
-        system2(diamond, c("makedb","--in",ko_db, "--db", "ko"), shell=TRUE);
-        system2(diamond, c("makedb","--in",vf_db, "--db", "vf"), shell=TRUE);
-        system2(diamond, c("makedb","--in",qs_db, "--db", "qs"), shell=TRUE);
+        let build_db = function(in_fasta, db) {
+            message(`make diamond database: ${db}`);
+            let status = system2(diamond, c("makedb","--in",in_fasta, "--db", db), shell=TRUE);
+
+            if (status != 0) {
+                stop(sprintf("DIAMOND makedb failed for database '%s' with exit code: %s", db, status));
+            }
+        }
+
+        build_db(enzyme_db, "ec_number");
+        build_db(cc_location, "subcellular");
+        build_db(tf_db, "transcript_factor");
+        build_db(ko_db, "ko");
+        build_db(vf_db, "vf");
+        build_db(qs_db, "qs");
     } else {
         # run debug on windows
         message("[windows_debug] Skip of make diamond database...");

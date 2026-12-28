@@ -1,0 +1,24 @@
+﻿.TH DIAMOND_BLASTP_OPTIONS 1 2026-12月 "internal" "Quality Filter Cutoffs for DIAMOND BLASTP Searches"
+.SH NAME
+diamond_blastp_options \- diamond_blastp_options(db)
+.SH SYNOPSIS
+\fIdiamond_blastp_options(db)\fR
+.SH DESCRIPTION
+.PP
+Returns the minimum sequence identity, query coverage and maximum E-value
+used to filter DIAMOND BLASTP hits for each annotation reference database.
+.PP
+.SH OPTIONS
+.PP
+\fBdb\fB \fR\- . Character. Name of the reference database.
+.PP
+.SH VALUE
+.PP
+A list with \code{min_id}, \code{min_qcov} and \code{max_evalue}.
+.PP
+.SH FILES
+.PP
+SMRUCC/R#.declare_function.diamond_blastp_options at diamond_interop.R:line 49
+.PP
+.SH COPYRIGHT
+Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

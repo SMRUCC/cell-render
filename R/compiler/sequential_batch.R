@@ -29,6 +29,7 @@ const sequential_batch = function(src, outputdir = "./", args = list()) {
     let enable_blastp_cache = as.logical(get_config("enable_blastp_cache"));
     # reference database dir path
     let localdb = get_config("localdb");  
+    let diamond = get_config("diamond");
     let diamond_blastp = diamond_interop(); 
     let gems_library_mode = as.logical(get_config("gems_library_mode"));
     let gemlib_dir = get_config("gem_libout");
@@ -76,6 +77,8 @@ const sequential_batch = function(src, outputdir = "./", args = list()) {
         let ec_out = file.path(model_dir, "ec_number.m8");
         let cc_out = file.path(model_dir, "subcellular.m8");
         let tf_out = file.path(model_dir, "transcript_factor.m8");
+        let ko_out = file.path(model_dir, "ko.m8");
+        let vf_out = file.path(model_dir, "vf.m8");
         let qs_out = file.path(model_dir, "qs.m8");
         let check_size = 4[KB];
         
@@ -89,22 +92,36 @@ const sequential_batch = function(src, outputdir = "./", args = list()) {
             );
             
         }        
-        
-        let check_cache =  (file.size(ec_out) > check_size) 
+
+        let stamp_file = file.path(model_dir, "diamond.cache");
+        let expected_stamp = diamond_cache_signature(localdb, proteins);
+        let cache_ok = enable_blastp_cache && file.exists(stamp_file);
+        if (cache_ok) {
+            let cached_stamp = paste(readLines(stamp_file), collapse = "|");
+            cache_ok <- cached_stamp == expected_stamp;
+        }
+
+        let check_cache = cache_ok 
+                        && (file.size(ec_out) > check_size) 
                         && (file.size(cc_out) > check_size) 
                         && (file.size(tf_out) > check_size)
+                        && (file.size(ko_out) > check_size)
+                        && (file.size(vf_out) > check_size)
+                        && (file.size(qs_out) > check_size)
         ;
 
-        check_cache <- enable_blastp_cache && check_cache;
-
-        if (!check_cache ) {    
+        if (!check_cache) {    
             message("run diamond blastp search!");
 
             # then run diamond blastp search against the reference database
             diamond_blastp("ec_number", proteins, output = ec_out);
             diamond_blastp("subcellular", proteins, output = cc_out);
             diamond_blastp("transcript_factor",proteins, output = tf_out);
+            diamond_blastp("ko", proteins, output = ko_out);
+            diamond_blastp("vf", proteins, output = vf_out);
             diamond_blastp("qs", proteins, output = qs_out);
+
+            writeLines(expected_stamp, con = stamp_file);
         }
 
         message(`[${model_id}] diamond blastp search job done!`);

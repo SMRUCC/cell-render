@@ -1,0 +1,31 @@
+﻿.TH DIAMOND_CACHE_SIGNATURE 1 2026-12月 "internal" "Build the Cache Signature for DIAMOND Search Results"
+.SH NAME
+diamond_cache_signature \- diamond_cache_signature(localdb, proteins)
+.SH SYNOPSIS
+\fIdiamond_cache_signature(localdb, proteins)\fR
+.SH DESCRIPTION
+.PP
+Computes a signature string from the DIAMOND search parameters and the
+reference database/query file sizes. The signature is stored beside the
+DIAMOND m8 outputs and is used to invalidate stale cached alignments when
+the search settings or input files change.
+.PP
+.SH OPTIONS
+.PP
+\fBlocaldb\fB \fR\- . Character. Directory of the reference FASTA databases.
+.PP
+.PP
+\fBproteins\fB \fR\- . Character. Path to the query protein FASTA file.
+.PP
+.SH VALUE
+.PP
+A single character string identifying the current search settings.
+.PP
+.SH SEE ALSO
+\code{\link{diamond_interop}}, \code{\link{diamond_batch}}
+.SH FILES
+.PP
+SMRUCC/R#.declare_function.diamond_cache_signature at diamond_interop.R:line 16
+.PP
+.SH COPYRIGHT
+Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026

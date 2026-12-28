@@ -10,9 +10,9 @@ make_diamond \- make_diamond(local.db,
 
 
 Generates DIAMOND binary databases (\code{.dmnd}) from source FASTA files.
-This utility function constructs three specific databases required for
-the annotation workflow: Enzyme Commission (EC) numbers, Subcellular
-locations, and Transcription Factors.
+This utility function constructs the reference databases required for the
+annotation workflow: EC numbers, subcellular locations, transcription
+factors, KO, virulence factors and quorum sensing proteins.
 .PP
 .SH OPTIONS
 .PP
@@ -38,7 +38,9 @@ This function expects the following source files to exist in \code{local_db}:
 \item \code{KO.fasta}
 \item \code{VFDB_setB_pro.fas}
 }
-It utilizes \code{system2} to invoke the \code{diamond makedb} command.
+It utilizes \code{system2} to invoke the \code{diamond makedb} command and
+checks the command exit status so that a failed database build is not
+silently reused.
 .PP
 .SH EXAMPLES
 .PP
@@ -54,7 +56,7 @@ make_diamond(local_db = "/path/to/reference/fasta/files")
 to ensure databases exist before running BLASTP searches.
 .SH FILES
 .PP
-SMRUCC/R#.declare_function.make_diamond at make_diamond.R:line 41
+SMRUCC/R#.declare_function.make_diamond at make_diamond.R:line 43
 .PP
 .SH COPYRIGHT
 Copyright © xieguigang <xie.guigang@gcmodeller.org>, MIT License Licensed 2026
