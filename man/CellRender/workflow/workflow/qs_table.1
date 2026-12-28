@@ -1,0 +1,25 @@
+.\" man page create by R# package system.
+.TH WORKFLOW 1 2000-1月 "qs_table" "qs_table"
+.SH NAME
+qs_table \- Gets the quorum sensing (QS) annotation records from a GenBank project.
+.SH SYNOPSIS
+\fIqs_table(\fBproj\fR as <generic> GenBankProject);\fR
+.SH DESCRIPTION
+.PP
+Gets the quorum sensing (QS) annotation records from a GenBank project.
+.PP
+.SH OPTIONS
+.PP
+\fBproj\fB \fR\- The GenBank annotation project object.. 
+.PP
+.SH VALUE
+.PP
+An array of [QSAnnotation](cref:T:CellBuilder.QSAnnotation) records, or `Nothing` when the
+ project or its annotation set is empty.
+.PP
+.SH SEE ALSO
+workflow
+.SH FILES
+.PP
+CellRender.dll
+.PP

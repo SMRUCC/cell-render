@@ -46,6 +46,15 @@ declare namespace workflow {
    */
    function open_datapool(dir: string, enzyme_fuzzy?: boolean): object;
    /**
+    * Gets the quorum sensing (QS) annotation records from a GenBank project.
+    * 
+    * 
+     * @param proj The GenBank annotation project object.
+     * @return An array of [QSAnnotation](cref:T:CellBuilder.QSAnnotation) records, or `Nothing` when the
+     *  project or its annotation set is empty.
+   */
+   function qs_table(proj: object): object;
+   /**
     * Exports the protein sequences of a GenBank project as FASTA data.
     * 
     * 
@@ -66,9 +75,18 @@ declare namespace workflow {
      *  by DIAMOND BLASTP and grouped by query gene.
      * @param proj The GenBank annotation project object to update.
      * @param group The target annotation group. Supported values are `ec_number`,
-     *  `subcellular_location`, `transcript_factor`, `ko`, and `vf`.
+     *  `subcellular_location`, `transcript_factor`, `ko`,
+     *  `vf`, and `qs`.
      * @param vfdb Optional virulence factor database records used when **group**
      *  is `vf`.
+     * 
+     * + default value Is ``null``.
+     * @param qs_metadata Optional QS protein metadata records used when **group**
+     *  is `qs`.
+     * 
+     * + default value Is ``null``.
+     * @param qs_reference Optional QS signal molecule reference records used when **group**
+     *  is `qs`.
      * 
      * + default value Is ``null``.
      * @param env The R# runtime environment object.
@@ -77,7 +95,7 @@ declare namespace workflow {
      * @return `Nothing` on success, or an R# error message when the input stream is
      *  invalid or **group** is unsupported.
    */
-   function set_blastp_result(blastp_hits: any, proj: object, group: string, vfdb?: any, env?: object): any;
+   function set_blastp_result(blastp_hits: any, proj: object, group: string, vfdb?: any, qs_metadata?: any, qs_reference?: any, env?: object): any;
    /**
     * assign the GO annotation terms into the genbank annotation project.
     * 

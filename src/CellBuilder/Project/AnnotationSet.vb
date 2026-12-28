@@ -23,6 +23,7 @@ Public Class AnnotationSet
     Public Property tf_hits As HitCollection()
     Public Property ko_hits As HitCollection()
     Public Property vf_hits As HitCollection()
+    Public Property qs_hits As HitCollection()
 #End Region
 
     Public Property operons As AnnotatedOperon()
@@ -38,6 +39,7 @@ Public Class AnnotationSet
 
     Public Property ko As RankTerm()
     Public Property vf As VFAnnotation()
+    Public Property qs As QSAnnotation()
 
     Public Property traits As ReportJSON()
 

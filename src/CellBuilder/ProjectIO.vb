@@ -92,6 +92,7 @@ Public Module ProjectIO
         Dim transport_blast As HitCollection() = zip.LoadHitCollection("/localblast/transporter.jsonl").ToArray
         Dim ko_blast As HitCollection() = zip.LoadHitCollection("/localblast/ko_blast.jsonl").ToArray
         Dim vf_blast As HitCollection() = zip.LoadHitCollection("/localblast/vf_blast.jsonl").ToArray
+        Dim qs_blast As HitCollection() = zip.LoadHitCollection("/localblast/qs_blast.jsonl").ToArray
         Dim traits As ReportJSON() = zip.loadJSONL(Of ReportJSON)("/traits.jsonl").ToArray
 
         Dim operons As AnnotatedOperon() = zip.readObjects(Of AnnotatedOperon)("/localblast/operons.jsonl").ToArray
@@ -101,6 +102,7 @@ Public Module ProjectIO
         Dim membranes As RankTerm() = zip.readObjects(Of RankTerm)("/localblast/membrane_factors.jsonl").ToArray
         Dim ko As RankTerm() = zip.readObjects(Of RankTerm)("/localblast/ko.jsonl").ToArray
         Dim vf As VFAnnotation() = zip.readObjects(Of VFAnnotation)("/localblast/vf.jsonl").ToArray
+        Dim qs As QSAnnotation() = zip.readObjects(Of QSAnnotation)("/localblast/qs.jsonl").ToArray
 
         Dim tfbs_groups = tfbs _
             .Where(Function(a) Not a.title Is Nothing) _
@@ -124,7 +126,9 @@ Public Module ProjectIO
             .ko = ko,
             .ko_hits = ko_blast,
             .vf = vf,
-            .vf_hits = vf_blast
+            .vf_hits = vf_blast,
+            .qs = qs,
+            .qs_hits = qs_blast
         }
 
         Return New GenBankProject With {
@@ -163,6 +167,7 @@ Public Module ProjectIO
         Call fs.WriteLines(annos.tf_hits.SafeQuery.Select(Function(q) q.GetJson), "/localblast/tf_hits.jsonl")
         Call fs.WriteLines(annos.ko_hits.SafeQuery.Select(Function(q) q.GetJson), "/localblast/ko_blast.jsonl")
         Call fs.WriteLines(annos.vf_hits.SafeQuery.Select(Function(q) q.GetJson), "/localblast/vf_blast.jsonl")
+        Call fs.WriteLines(annos.qs_hits.SafeQuery.Select(Function(q) q.GetJson), "/localblast/qs_blast.jsonl")
 
         Call fs.WriteLines(annos.ec_numbers.SafeQuery.Select(Function(e) e.Value.GetJson), "/localblast/ec_numbers.jsonl")
         Call fs.WriteLines(annos.transcript_factors.SafeQuery.Select(Function(e) e.GetJson), "/localblast/transcript_factors.jsonl")
@@ -174,6 +179,7 @@ Public Module ProjectIO
         Call fs.WriteLines(annos.membrane_proteins.SafeQuery.Select(Function(e) e.GetJson), "/localblast/membrane_factors.jsonl")
         Call fs.WriteLines(annos.ko.SafeQuery.Select(Function(e) e.GetJson), "/localblast/ko.jsonl")
         Call fs.WriteLines(annos.vf.SafeQuery.Select(Function(e) e.GetJson), "/localblast/vf.jsonl")
+        Call fs.WriteLines(annos.qs.SafeQuery.Select(Function(e) e.GetJson), "/localblast/qs.jsonl")
 
         Return True
     End Function

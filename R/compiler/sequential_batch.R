@@ -76,6 +76,7 @@ const sequential_batch = function(src, outputdir = "./", args = list()) {
         let ec_out = file.path(model_dir, "ec_number.m8");
         let cc_out = file.path(model_dir, "subcellular.m8");
         let tf_out = file.path(model_dir, "transcript_factor.m8");
+        let qs_out = file.path(model_dir, "qs.m8");
         let check_size = 4[KB];
         
         if (file.size(protein_pfam) < check_size) {
@@ -103,6 +104,7 @@ const sequential_batch = function(src, outputdir = "./", args = list()) {
             diamond_blastp("ec_number", proteins, output = ec_out);
             diamond_blastp("subcellular", proteins, output = cc_out);
             diamond_blastp("transcript_factor",proteins, output = tf_out);
+            diamond_blastp("qs", proteins, output = qs_out);
         }
 
         message(`[${model_id}] diamond blastp search job done!`);

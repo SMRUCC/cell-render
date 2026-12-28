@@ -46,6 +46,13 @@ Public Class TRNWorker
         Dim transporter As Dictionary(Of String, RankTerm) = Compiler.ProteinLocations(annoSet.membrane_proteins)
         Dim missing_seqs As New List(Of String)
         Dim ec_numbers = annoSet.ec_numbers
+        Dim qsAnnotations As Dictionary(Of String, QSAnnotation) = annoSet.qs _
+            .SafeQuery _
+            .GroupBy(Function(qs) qs.query_id) _
+            .ToDictionary(Function(g) g.Key,
+                          Function(g)
+                              Return g.OrderByDescending(Function(qs) qs.score).First
+                          End Function)
 
         Call $"processing compile of {nt.Count} genes!".debug
 
@@ -57,6 +64,9 @@ Public Class TRNWorker
             Dim translate_id As String = If(gene.ProteinId, gene.locus_id & "_translate")
             Dim isTF As Boolean = tfs.ContainsKey(gene.locus_id)
             Dim ec As ECNumberAnnotation = ec_numbers.TryGetValue(gene.locus_id)
+            Dim qs As QSAnnotation = Nothing
+
+            Call qsAnnotations.TryGetValue(gene.locus_id, qs)
 
             If nt_seq = "" Then
                 Call missing_seqs.Add(nt_seq)
@@ -78,7 +88,8 @@ Public Class TRNWorker
                     .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm"),
                     .goTerms = gene.GO,
                     .koTerm = gene.KO,
-                    .vfid = gene.db_xrefs.TryGetValue("vfdb")
+                    .vfid = gene.db_xrefs.TryGetValue("vfdb"),
+                    .qs = QuorumSensingModel(qs)
                 })
             Else
                 Select Case gene.type
@@ -100,7 +111,8 @@ Public Class TRNWorker
                             .cellular_location = If(transporter.ContainsKey(gene.locus_id), transporter(gene.locus_id).term, "Cytoplasm"),
                             .goTerms = gene.GO,
                             .koTerm = gene.KO,
-                            .vfid = gene.db_xrefs.TryGetValue("vfdb")
+                            .vfid = gene.db_xrefs.TryGetValue("vfdb"),
+                            .qs = QuorumSensingModel(qs)
                         })
                     Case "rRNA"
                         Dim rRNA = Strings.Trim(gene.commonName) _
@@ -292,6 +304,18 @@ Public Class TRNWorker
             .replicons = replicons.ToArray,
             .proteins = proteins.ToArray,
             .regulations = regulationNetwork.ToArray
+        }
+    End Function
+
+    Private Shared Function QuorumSensingModel(qs As QSAnnotation) As QuorumSensing
+        If qs Is Nothing Then
+            Return Nothing
+        End If
+
+        Return New QuorumSensing With {
+            .qs_system = qs.qs_system,
+            .signal_class = qs.signal_class,
+            .molecule = qs.signal_molecule
         }
     End Function
 

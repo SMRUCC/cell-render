@@ -242,6 +242,23 @@ Module workflow
     End Function
 
     ''' <summary>
+    ''' Gets the quorum sensing (QS) annotation records from a GenBank project.
+    ''' </summary>
+    ''' <param name="proj">The GenBank annotation project object.</param>
+    ''' <returns>
+    ''' An array of <see cref="QSAnnotation"/> records, or <c>Nothing</c> when the
+    ''' project or its annotation set is empty.
+    ''' </returns>
+    <ExportAPI("qs_table")>
+    Public Function qs_table(proj As GenBankProject) As QSAnnotation()
+        If proj Is Nothing OrElse proj.annotations Is Nothing Then
+            Return Nothing
+        Else
+            Return proj.annotations.qs.SafeQuery.ToArray
+        End If
+    End Function
+
+    ''' <summary>
     ''' Assigns parsed BLASTP hit collections to an annotation group in the project.
     ''' </summary>
     ''' <param name="blastp_hits">
@@ -251,11 +268,20 @@ Module workflow
     ''' <param name="proj">The GenBank annotation project object to update.</param>
     ''' <param name="group">
     ''' The target annotation group. Supported values are <c>ec_number</c>,
-    ''' <c>subcellular_location</c>, <c>transcript_factor</c>, <c>ko</c>, and <c>vf</c>.
+    ''' <c>subcellular_location</c>, <c>transcript_factor</c>, <c>ko</c>,
+    ''' <c>vf</c>, and <c>qs</c>.
     ''' </param>
     ''' <param name="vfdb">
     ''' Optional virulence factor database records used when <paramref name="group"/>
     ''' is <c>vf</c>.
+    ''' </param>
+    ''' <param name="qs_metadata">
+    ''' Optional QS protein metadata records used when <paramref name="group"/>
+    ''' is <c>qs</c>.
+    ''' </param>
+    ''' <param name="qs_reference">
+    ''' Optional QS signal molecule reference records used when <paramref name="group"/>
+    ''' is <c>qs</c>.
     ''' </param>
     ''' <param name="env">The R# runtime environment object.</param>
     ''' <returns>
@@ -266,6 +292,10 @@ Module workflow
     Public Function set_blastp_result(<RRawVectorArgument> blastp_hits As Object, proj As GenBankProject, group As String,
                                       <RRawVectorArgument(GetType(VFDBInfo))>
                                       Optional vfdb As Object = Nothing,
+                                      <RRawVectorArgument(GetType(QSMetadata))>
+                                      Optional qs_metadata As Object = Nothing,
+                                      <RRawVectorArgument(GetType(QSReference))>
+                                      Optional qs_reference As Object = Nothing,
                                       Optional env As Environment = Nothing) As Object
 
         Dim pull As PipeIterator(Of HitCollection) = pipeline.Stream(Of HitCollection)(blastp_hits, env)
@@ -296,6 +326,36 @@ Module workflow
                                        Function(vg)
                                            Return vg.First
                                        End Function))
+            Case "qs"
+                If qs_metadata Is Nothing Then
+                    Return RInternal.debug.stop("the QS metadata table is required for annotation group 'qs'", env)
+                ElseIf qs_reference Is Nothing Then
+                    Return RInternal.debug.stop("the QS signal molecule reference table is required for annotation group 'qs'", env)
+                End If
+
+                Dim pullMetadata As PipeIterator(Of QSMetadata) = pipeline.Stream(Of QSMetadata)(qs_metadata, env)
+                Dim pullReference As PipeIterator(Of QSReference) = pipeline.Stream(Of QSReference)(qs_reference, env)
+
+                If pullMetadata.isError Then
+                    Return pullMetadata.getError
+                ElseIf pullReference.isError Then
+                    Return pullReference.getError
+                End If
+
+                Dim metadataIndex As Dictionary(Of String, QSMetadata) = pullMetadata _
+                    .Where(Function(m) Not String.IsNullOrEmpty(m.seq_id)) _
+                    .GroupBy(Function(m) m.seq_id, StringComparer.OrdinalIgnoreCase) _
+                    .ToDictionary(Function(g) g.Key,
+                                  Function(g) g.First,
+                                  StringComparer.OrdinalIgnoreCase)
+                Dim referenceIndex As Dictionary(Of String, QSReference) = pullReference _
+                    .Where(Function(r) Not String.IsNullOrEmpty(r.qs_system)) _
+                    .GroupBy(Function(r) r.qs_system, StringComparer.OrdinalIgnoreCase) _
+                    .ToDictionary(Function(g) g.Key,
+                                  Function(g) g.First,
+                                  StringComparer.OrdinalIgnoreCase)
+
+                Call proj.SetQSHits(protein_hits, metadataIndex, referenceIndex)
             Case Else
                 Return RInternal.debug.stop($"unknown annotation group of '{group}'", env)
         End Select

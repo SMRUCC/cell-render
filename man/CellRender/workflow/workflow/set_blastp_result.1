@@ -7,6 +7,8 @@ set_blastp_result \- Assigns parsed BLASTP hit collections to an annotation grou
 \fBproj\fR as <generic> GenBankProject, 
 \fBgroup\fR as string, 
 \fBvfdb\fR as any = \fB<NULL>\fR, 
+\fBqs_metadata\fR as any = \fB<NULL>\fR, 
+\fBqs_reference\fR as any = \fB<NULL>\fR, 
 [\fB<Environment>\fR]);\fR
 .SH DESCRIPTION
 .PP
@@ -25,13 +27,26 @@ Assigns parsed BLASTP hit collections to an annotation group in the project.
 .PP
 \fBgroup\fB \fR\- 
  The target annotation group. Supported values are `ec_number`,
- `subcellular_location`, `transcript_factor`, `ko`, and `vf`.
+ `subcellular_location`, `transcript_factor`, `ko`,
+ `vf`, and `qs`.
 . 
 .PP
 .PP
 \fBvfdb\fB \fR\- 
  Optional virulence factor database records used when **group**
  is `vf`.
+. 
+.PP
+.PP
+\fBqs_metadata\fB \fR\- 
+ Optional QS protein metadata records used when **group**
+ is `qs`.
+. 
+.PP
+.PP
+\fBqs_reference\fB \fR\- 
+ Optional QS signal molecule reference records used when **group**
+ is `qs`.
 . 
 .PP
 .PP

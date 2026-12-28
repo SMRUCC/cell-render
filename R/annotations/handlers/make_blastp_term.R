@@ -74,13 +74,16 @@ const make_blastp_term = function(proj_file, model_dir) {
     #'
     #' @return \code{invisible(NULL)}. Called for its side effect of updating the
     #'   project annotation session.
-    let write_proj_session = function(blastp_result, key) {
+    let write_proj_session = function(blastp_result, key, vfdb = NULL, qs_metadata = NULL, qs_reference = NULL) {
         # write the blastp annotation terms result
         # into the current project session
-        blastp_result
-        |> diamond_hitgroups 
-        |> set_blastp_result(proj, key, vfdb = vfdb)
-        ;
+        let terms = blastp_result |> diamond_hitgroups();
+
+        if (key == "qs") {
+            set_blastp_result(terms, proj, key, qs_metadata = qs_metadata, qs_reference = qs_reference);
+        } else {
+            set_blastp_result(terms, proj, key, vfdb = vfdb);
+        }
     }    
 
     # ec number terms for build the metabolic network
@@ -91,16 +94,21 @@ const make_blastp_term = function(proj_file, model_dir) {
     write_proj_session(tf_list, "transcript_factor");
     write_proj_session(ko_list, "ko");
     write_proj_session(vf_list, "vf");
+    # quorum sensing annotation terms
+    write_proj_session(qs_list, "qs", qs_metadata = qs_metadata, qs_reference = qs_refer);
 
     let enzymes = enzyme_table(proj);
+    let qs_list_out = qs_table(proj);
     let enzyme_file = file.path(dirname(proj_file), "enzymes.csv");
     let vf_file = file.path(dirname(proj_file), "VFDB.csv");
+    let qs_file = file.path(dirname(proj_file), "QS.csv");
 
     vf_list = vf_table(proj);
 
     # export enzyme annotation table file
     write.csv(enzymes, file = enzyme_file, silent = TRUE);
     write.csv(vf_list, file = vf_file, silent = TRUE);
+    write.csv(qs_list_out, file = qs_file, silent = TRUE);
 
     # save project file
     project::save(proj, file = proj_file);

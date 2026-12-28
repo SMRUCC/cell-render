@@ -10,6 +10,7 @@ annotation workflow
 + [save_proteins](workflow/save_proteins.1) Exports the protein sequences of a GenBank project as FASTA data.
 + [enzyme_table](workflow/enzyme_table.1) Gets the enzyme annotation records from a GenBank project.
 + [vf_table](workflow/vf_table.1) Gets the virulence factor (VF) annotation records from a GenBank project.
++ [qs_table](workflow/qs_table.1) Gets the quorum sensing (QS) annotation records from a GenBank project.
 + [set_blastp_result](workflow/set_blastp_result.1) Assigns parsed BLASTP hit collections to an annotation group in the project.
 + [set_traits](workflow/set_traits.1) Stores predicted phenotypic trait results in the project annotation set.
 + [set_tfbs](workflow/set_tfbs.1) Stores transcription factor binding site (TFBS) motif scan matches in the project.

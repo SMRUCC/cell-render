@@ -137,4 +137,37 @@ Public Module SetBlastResult
             End If
         Next
     End Sub
+
+    <Extension>
+    Public Sub SetQSHits(proj As GenBankProject,
+                         protein_hits As HitCollection(),
+                         qs_metadata As Dictionary(Of String, QSMetadata),
+                         qs_reference As Dictionary(Of String, QSReference))
+        proj.annotations.qs_hits = protein_hits
+        proj.annotations.qs = protein_hits _
+            .SafeQuery _
+            .Select(Function(hits)
+                        Return QSAnnotation.Create(hits, qs_metadata, qs_reference)
+                    End Function) _
+            .Where(Function(a) Not a Is Nothing) _
+            .ToArray
+
+        Dim qsIndex As Dictionary(Of String, QSAnnotation) = proj.annotations.qs _
+            .GroupBy(Function(a) a.query_id) _
+            .ToDictionary(Function(a) a.Key,
+                          Function(a)
+                              Return a.OrderByDescending(Function(i) i.score).First
+                          End Function)
+
+        For Each gene As GeneTable In proj.gene_table.SafeQuery
+            If qsIndex.ContainsKey(gene.locus_id) Then
+                If gene.db_xrefs Is Nothing Then
+                    gene.db_xrefs = New Dictionary(Of String, String)
+                End If
+
+                gene.db_xrefs("qs") = qsIndex(gene.locus_id).qs_system
+                gene.db_xrefs("qs_id") = qsIndex(gene.locus_id).qs_id
+            End If
+        Next
+    End Sub
 End Module

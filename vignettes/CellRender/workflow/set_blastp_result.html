@@ -28,7 +28,9 @@
 
         <div style="width: 100%; padding-left: 3%; color: black;">
             <pre><code class='language-R' style="color: black; font-weight:normal;"><strong>set_blastp_result</strong>(<i>blastp.hits</i>, <i>proj</i>, <i>group</i>,
-    <i>vfdb</i> = <span style='color: blue !important;'>NULL</span>);</code></pre>
+    <i>vfdb</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>qs.metadata</i> = <span style='color: blue !important;'>NULL</span>,
+    <i>qs.reference</i> = <span style='color: blue !important;'>NULL</span>);</code></pre>
         </div>
 
         <h3>Arguments</h3>
@@ -44,11 +46,19 @@
 
 
 <dt>group</dt>
-<dd><p>The target annotation group. Supported values are <code>ec_number</code>, <code>subcellular_location</code>, <code>transcript_factor</code>, <code>ko</code>, and <code>vf</code>. [as string]</p></dd>
+<dd><p>The target annotation group. Supported values are <code>ec_number</code>, <code>subcellular_location</code>, <code>transcript_factor</code>, <code>ko</code>, <code>vf</code>, and <code>qs</code>. [as string]</p></dd>
 
 
 <dt>vfdb</dt>
 <dd><p>Optional virulence factor database records used when <strong>group</strong> is <code>vf</code>.</p></dd>
+
+
+<dt>qs.metadata</dt>
+<dd><p>Optional QS protein metadata records used when <strong>group</strong> is <code>qs</code>.</p></dd>
+
+
+<dt>qs.reference</dt>
+<dd><p>Optional QS signal molecule reference records used when <strong>group</strong> is <code>qs</code>.</p></dd>
 
 
 <dt>env</dt>
