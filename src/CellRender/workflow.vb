@@ -1,5 +1,4 @@
 ﻿Imports System.IO
-Imports System.Linq
 Imports System.Runtime.CompilerServices
 Imports CellBuilder
 Imports Microsoft.VisualBasic.CommandLine.Reflection
@@ -33,6 +32,8 @@ Imports RInternal = SMRUCC.Rsharp.Runtime.Internal
 ''' </summary>
 <Package("workflow")>
 <RTypeExport("vfdb", GetType(VFDBInfo))>
+<RTypeExport("qs_reference", GetType(QSReference))>
+<RTypeExport("qs_metadata", GetType(QSMetadata))>
 Module workflow
 
     ''' <summary>
