@@ -1,0 +1,16 @@
+﻿qs_system,signal_molecule_class,representative_molecule,molecular_formula,monoisotopic_mass,cas_number,kegg_id,kegg_name,pubchem_cid,chebi_id,role,notes
+AHL,N-acyl-homoserine lactone,3-Oxo-C12-HSL (N-(3-oxododecanoyl)-L-homoserine lactone),C16H27NO4,297.1940,168982-69-2,C21201,N-3-Oxo-dodecanoyl-L-homoserine lactone,3246941,CHEBI:44534,primary,LasI signal of Pseudomonas aeruginosa
+AHL,N-acyl-homoserine lactone,3-Oxo-C6-HSL (N-(3-oxohexanoyl)homoserine lactone),C10H15NO4,213.1001,76924-95-3,C11839,N-(3-Oxohexanoyl)homoserine lactone,119133,CHEBI:29640,alternative,SinI/LuxI-family signal; racemic form
+AHL,N-acyl-homoserine lactone,3-Oxo-C8-HSL (N-(3-oxooctanoyl)-L-homoserine lactone),C12H19NO4,241.1314,147795-39-9,C11841,N-(3-Oxooctanoyl)homoserine lactone,127293,CHEBI:43778,alternative,
+AHL,N-acyl-homoserine lactone,C4-HSL (N-butanoyl-L-homoserine lactone),C8H13NO3,171.0895,67605-85-0,C11837,N-Butyryl-L-homoserine lactone,10130163,CHEBI:29643,alternative,RhlI signal of Pseudomonas aeruginosa
+AI-2,Autoinducer-2 (AI-2),Autoinducer-2 (AI-2; DPD-derived furanone borate),C5H10BO7,193.0520,406683-36-1,C16421,AI-2; Autoinducer 2,446576,CHEBI:40646,primary,AI-2 family of interconvertible DPD-derived molecules
+AIP,Autoinducing peptide (AIP),AIP-I (autoinducing peptide I; Staphylococcus aureus),C43H60N8O13S2,960.3721,200010-29-3,,,10306730,,primary,Cyclic thiolactone peptide; no KEGG entry
+CSP,Competence-stimulating peptide (CSP),CSP-1 (competence-stimulating peptide 1; Streptococcus pneumoniae),C108H166N30O30,2363.2386,438620-89-4,,,16140220,,primary,Peptide signal; no KEGG entry
+ComX,ComX competence pheromone,ComX competence pheromone (Bacillus subtilis),,,,,,,,primary,No CAS/KEGG/PubChem/ChEBI record
+PapR,PapR peptide (PapR-PlcR system),PapR peptide (sequence ADLPFEF; Bacillus thuringiensis),,,,C21239,PapR peptide,,,primary,Heptapeptide; KEGG entry lists the sequence
+DSF,Diffusible signal factor (DSF),cis-11-Methyl-2-dodecenoic acid (DSF),C13H24O2,212.1776,677354-23-3,C18206,cis-11-Methyl-2-dodecenoic acid,11469920,CHEBI:81585,primary,DSF family of cis-2-unsaturated fatty acids
+AI-3,Autoinducer-3 (AI-3),Autoinducer-3 (AI-3); structure not fully defined,,,,,,,,primary,No public database record for AI-3 itself
+AI-3,Autoinducer-3 (AI-3),Epinephrine (adrenaline),C9H13NO3,183.0895,51-43-4,C00788,L-Adrenaline; Epinephrine,5816,CHEBI:28918,co-signal,Host adrenergic signal sensed by QseC
+AI-3,Autoinducer-3 (AI-3),Norepinephrine (noradrenaline),C8H11NO3,169.0739,51-41-2,C00547,L-Noradrenaline; Norepinephrine,439260,CHEBI:18357,co-signal,Host adrenergic signal sensed by QseC
+CAI-1,Cholerae autoinducer-1 (CAI-1),CAI-1 ((S)-3-hydroxytridecan-4-one),C13H26O2,214.1933,361445-27-4,C16640,CAI-1; Cholerae autoinducer-1,53262910,CHEBI:80629,primary,
+PQS,Pseudomonas quinolone signal (PQS),PQS (2-heptyl-3-hydroxy-4(1H)-quinolone),C16H21NO2,259.1572,521313-35-9,C11848,2-Heptyl-3-hydroxy-quinolone,2763159,CHEBI:29472,primary,
