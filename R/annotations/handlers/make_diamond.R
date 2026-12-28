@@ -39,12 +39,12 @@
 #' @keywords internal
 #' @export
 const make_diamond = function(local_db, diamond = Sys.which("diamond")) {
-    let enzyme_db = file.path(local_db,"ec_numbers.fasta");
+    let enzyme_db   = file.path(local_db,"ec_numbers.fasta");
     let cc_location = file.path(local_db, "subcellular.fasta");
-    let tf_db = file.path(local_db, "TF.fasta");
-    let ko_db = file.path(local_db, "KO.fasta");
-    let vf_db = file.path(local_db, "VFDB_setB_pro.fas");
-    let qs_db = file.path(@datadir, "QS/nr.faa");
+    let tf_db       = file.path(local_db, "TF.fasta");
+    let ko_db       = file.path(local_db, "KO.fasta");
+    let vf_db       = file.path(local_db, "VFDB_setB_pro.fas");
+    let qs_db       = file.path(@datadir, "QS/nr.faa");
 
     diamond <- unlist(diamond);
 

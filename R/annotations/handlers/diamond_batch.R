@@ -24,7 +24,7 @@
 #'
 #' @export
 const diamond_batch = function(diamond_blastp, diamond, temp_dir) {
-    let source_dir = WorkflowRender::workspace("make_genbank_proj");
+    let source_dir          = WorkflowRender::workspace("make_genbank_proj");
     let enable_blastp_cache = as.logical(get_config("enable_blastp_cache"));
 
     const check_size = 4[KB];
@@ -47,6 +47,7 @@ const diamond_batch = function(diamond_blastp, diamond, temp_dir) {
         let tf_out = file.path(model_dir, "transcript_factor.m8");
         let ko_out = file.path(model_dir, "ko.m8");
         let vf_out = file.path(model_dir, "vf.m8");
+        let qs_out = file.path(model_dir, "qs.m8");
 
         if ((file.size(protein_pfam) < check_size) || !enable_blastp_cache) {
             # no cache data
@@ -74,6 +75,9 @@ const diamond_batch = function(diamond_blastp, diamond, temp_dir) {
         }
         if ((file.size(vf_out) < check_size) || !enable_blastp_cache) {
             diamond_blastp("vf", proteins, output = vf_out);
+        }
+        if ((file.size(qs_out) < check_size) || !enable_blastp_cache) {
+            diamond_blastp("qs", proteins, output = qs_out);
         }
 
         message(`[${model_id}] diamond blastp search job done!`);

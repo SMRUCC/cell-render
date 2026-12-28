@@ -53,13 +53,14 @@
 #' @export
 const make_blastp_term = function(proj_file, model_dir) {
     # read the diamond blastp result files from the model worker dir
-    let ec_number = read_m8(file.path(model_dir, "ec_number.m8"));
+    let ec_number   = read_m8(file.path(model_dir, "ec_number.m8"));
     let subcellular = read_m8(file.path(model_dir, "subcellular.m8"));
-    let tf_list = read_m8(file.path(model_dir, "transcript_factor.m8"));
-    let ko_list = read_m8(file.path(model_dir, "ko.m8"));
-    let vf_list = read_m8(file.path(model_dir, "vf.m8"));
-    let proj = project::load(proj_file);
-    let vfdb = load.csv(file.path(@datadir, "VFs.csv"), type = "vfdb");
+    let tf_list     = read_m8(file.path(model_dir, "transcript_factor.m8"));
+    let ko_list     = read_m8(file.path(model_dir, "ko.m8"));
+    let vf_list     = read_m8(file.path(model_dir, "vf.m8"));
+    let qs_list     = read_m8(file.path(model_dir, "qs.m8"));
+    let proj        = project::load(proj_file);
+    let vfdb        = load.csv(file.path(@datadir, "VFs.csv"), type = "vfdb");
 
     #' Write a BLASTP Hit Stream into the Project Annotation Session
     #'
