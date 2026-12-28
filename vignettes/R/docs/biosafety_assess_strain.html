@@ -22,7 +22,7 @@
 
         <h3>Description</h3>
 
-        <p>Reads the \code{metaTraits.csv} phenotype annotation table and the \code{VFDB.csv} virulence factor annotation table from a strain result folder under the workflow \code{release} directory, evaluates the biosafety of the strain from its predicted \code{biosafety level} and virulence factor categories, and writes a Markdown assessment report into the same strain folder.</p>
+        <p>Reads the \code{metaTraits.csv} phenotype annotation table, the \code{VFDB.csv} virulence factor annotation table and the \code{enzymes.csv} metabolic enzyme annotation table from a strain result folder under the workflow \code{release} directory, obtains the organism scientific name from the \code{builder.gcproj} project file, evaluates the biosafety of the strain from its predicted \code{biosafety level} and virulence factor categories, and writes a Markdown assessment report into the same strain folder.</p>
 
         <h3>Usage</h3>
 
@@ -36,7 +36,7 @@
         <table>
             
 <dt>strain.dir</dt>
-<dd><p><p>Character. Path to a single strain result folder inside the \code{release} directory. The folder must contain \code{metaTraits.csv} and \code{VFDB.csv}.</p></p></dd>
+<dd><p><p>Character. Path to a single strain result folder inside the \code{release} directory. The folder must contain \code{metaTraits.csv}, \code{VFDB.csv} and \code{enzymes.csv}.</p></p></dd>
 
 
 <dt>report.file</dt>
@@ -47,7 +47,7 @@
 
         <h3 style="display: block;">Details</h3>
 
-        <p>The assessment combines two sources of evidence: \itemize{ \item \strong{Biosafety level}: the predicted \code{biosafety level} row in \code{metaTraits.csv}, together with its confidence and the probability mass of higher biosafety levels parsed from the model \code{votes} vector. \item \strong{Virulence factors}: the VFDB annotation categories in \code{VFDB.csv}. \code{Exotoxin}, \code{Effector delivery system}, \code{Invasion} and \code{Immune modulation} are treated as high-risk virulence factor categories for food and drug functional strain screening. }</p>
+        <p>The assessment combines the following evidence: \itemize{ \item \strong{Scientific name}: the organism scientific name is read from the GenBank project file \code{builder.gcproj} via \code{project::load()} and \code{scientific_name()}. \item \strong{Biosafety level}: the predicted \code{biosafety level} row in \code{metaTraits.csv}, together with its confidence and the probability mass of higher biosafety levels parsed from the model \code{votes} vector. \item \strong{Virulence factor and metabolic enzyme overlap}: genes that are annotated as both virulence factors in \code{VFDB.csv} and metabolic enzymes in \code{enzymes.csv} (matched by \code{query_id} / \code{gene_id}) are treated as likely mis-annotated virulence factors. All VFDB records for these overlapping genes are removed before the virulence factor assessment. \item \strong{Virulence factors}: the retained VFDB annotation categories in \code{VFDB.csv}. \code{Exotoxin}, \code{Effector delivery system}, \code{Invasion} and \code{Immune modulation} are treated as high-risk virulence factor categories for food and drug functional strain screening. }</p>
 
         <h3 style="display: block">Authors</h3>
 
@@ -55,7 +55,7 @@
 
         <h3>Value</h3>
 
-        <p>A \code{list} summarizing the assessment result, including the predicted biosafety level, confidence, probability of a higher biosafety level, virulence factor counts, risk level, screening decision and the generated report path. The Markdown report is also written to \code{report_file}.</p>
+        <p>A \code{list} summarizing the assessment result, including the predicted biosafety level, confidence, probability of a higher biosafety level, raw and filtered virulence factor counts, metabolic enzyme overlap statistics, risk level, screening decision and the generated report path. The Markdown report is also written to \code{report_file}.</p>
 
         <h3 style="display: none;">Examples</h3>
 
